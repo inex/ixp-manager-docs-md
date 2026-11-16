@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3011,21 +3011,21 @@
 <h1 id="starting-sflow-to-rrd-handler">Starting sflow-to-rrd-handler<a class="headerlink" href="#starting-sflow-to-rrd-handler" title="Permanent link"></a></h1>
 <p>The <code>tools/runtime/sflow/sflow-to-rrd-handler</code> command processes the output from sflowtool and injects it into the RRD archive.  This command should be configured to start on system bootup.</p>
 <p>If you are running on FreeBSD, this command can be started on system bootup by copying the <code>tools/runtime/sflow/sflow_rrd_handler</code> script into <code>/usr/local/etc/rc.d</code> and modifying the <code>/etc/rc.conf</code> command to include:</p>
-<div class="highlight"><pre><span></span><code>sflow_bgp_handler_enable=&quot;YES&quot;
+<div class="highlight"><pre><span></span><code>sflow_bgp_handler_enable="YES"
 </code></pre></div>
 <h1 id="displaying-the-graphs">Displaying the Graphs<a class="headerlink" href="#displaying-the-graphs" title="Permanent link"></a></h1>
 <p>The IXP Manager web GUI requires access to the sflow p2p .rrd files over http or https.  This means that the sflow server must run a web server (e.g. Apache), and the IXP Manager GUI must be configured with the URL of the RRD archive on the sflow server.</p>
-<p>Assuming that <code>ixpmanager.conf</code> is configured to use <code>/data/ixpmatrix</code> for the RRD directory, these files can be server over HTTP using the following Apache configuration <em>(please consider appropriate access security - </em><em>this example assumes an internal host on an internal network</em><em>)</em>:</p>
+<p>Assuming that <code>ixpmanager.conf</code> is configured to use <code>/data/ixpmatrix</code> for the RRD directory, these files can be server over HTTP using the following Apache configuration <em>(please consider appropriate access security - <strong>this example assumes an internal host on an internal network</strong>)</em>:</p>
 <div class="highlight"><pre><span></span><code>Alias /grapher-sflow /data/ixpmatrix
-&lt;Directory &quot;/data/ixpmatrix&quot;&gt;
+&lt;Directory "/data/ixpmatrix"&gt;
         Options None
         Require all granted 
 &lt;/Directory&gt;
 </code></pre></div>
 <p>The IXP Manager <code>.env</code> file must be configured with parameters both to enable sflow and to provide the front-end with the HTTP URL of the back-end server.  Assuming that the sflow p2p server has IP address 10.0.0.1, then the following lines should be added to <code>.env</code>:</p>
-<div class="highlight"><pre><span></span><code>GRAPHER_BACKENDS=&quot;mrtg|sflow|smokeping&quot;
+<div class="highlight"><pre><span></span><code>GRAPHER_BACKENDS="mrtg|sflow|smokeping"
 GRAPHER_BACKEND_SFLOW_ENABLED=true
-GRAPHER_BACKEND_SFLOW_ROOT=&quot;http://10.0.0.1/grapher-sflow&quot;
+GRAPHER_BACKEND_SFLOW_ROOT="http://10.0.0.1/grapher-sflow"
 </code></pre></div>
 <!--
 # Sflowtool fanout
@@ -3071,9 +3071,9 @@ If IXP Manager is configured with more than one component which requires an sflo
 </ol>
 <p>The JSON output is structured as per the following example:</p>
 <div class="highlight"><pre><span></span><code>{
-    &quot;infrastructure id&quot;: {
-        &quot;vlan tag&quot;: {
-            &quot;mac address&quot;: &quot;vlan interface id&quot;,
+    "infrastructure id": {
+        "vlan tag": {
+            "mac address": "vlan interface id",
             ...
         },
         ...
@@ -3199,10 +3199,10 @@ If IXP Manager is configured with more than one component which requires an sflo
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

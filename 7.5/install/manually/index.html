@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3275,7 +3275,7 @@ apt-get<span class="w"> </span>dist-upgrade
 apt-get<span class="w"> </span>install<span class="w"> </span>-yq<span class="w"> </span>ubuntu-minimal<span class="w"> </span>openssl<span class="w"> </span>wget<span class="w"> </span>net-tools
 
 <span class="c1"># We need PHP 8.4 for IXP Manager v7 and we need to get this from</span>
-<span class="c1"># Ondrej&#39;s super PPA:</span>
+<span class="c1"># Ondrej's super PPA:</span>
 apt-get<span class="w"> </span>install<span class="w"> </span>-yq<span class="w"> </span>software-properties-common
 add-apt-repository<span class="w"> </span>-y<span class="w"> </span>ppa:ondrej/php
 
@@ -3311,8 +3311,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>key:generate
 </code></pre></div>
 <h2 id="database-setup">Database Setup<a class="headerlink" href="#database-setup" title="Permanent link"></a></h2>
 <p>Use whatever means you like to create a database and user for IXP Manager. For example:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;&lt;pick a password!&gt;&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'&lt;pick a password!&gt;'</span><span class="p">;</span>
 <span class="k">GRANT</span><span class="w"> </span><span class="k">SUPER</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="p">;</span>
 <span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="p">;</span>
 <span class="k">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
@@ -3337,16 +3337,16 @@ DB_PASSWORD=&lt;the password you picked above!&gt;
 <p>First, create the password for the initial admin user. The following will create a secure random password and set a bash environment variable so it can be used by the set-up wizard:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 <span class="nb">source</span><span class="w"> </span>.env
-<span class="nv">IXPM_ADMIN_PW</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="nv">IXPM_ADMIN_PW</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="nb">echo</span><span class="w"> </span>Your<span class="w"> </span>password<span class="w"> </span>is:<span class="w"> </span><span class="nv">$IXPM_ADMIN_PW</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">IXP_SETUP_ADMIN_PASSWORD</span><span class="o">=</span><span class="nv">$IXPM_ADMIN_PW</span>
 </code></pre></div>
 <p>Then run the following:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>ixp-manager:setup-wizard<span class="w"> </span>--ixp-shortname<span class="o">=</span><span class="s2">&quot;&lt;ixp&gt;&quot;</span><span class="w">   </span><span class="se">\</span>
-<span class="w">  </span>--admin-name<span class="o">=</span><span class="s2">&quot;&lt;Your Name&gt;&quot;</span><span class="w">                                   </span><span class="se">\</span>
-<span class="w">  </span>--admin-username<span class="o">=</span><span class="s2">&quot;&lt;Your Desired Username&gt;&quot;</span><span class="w">                   </span><span class="se">\</span>
-<span class="w">  </span>--admin-email<span class="o">=</span><span class="s2">&quot;&lt;Your Email&gt;&quot;</span><span class="w">                                 </span><span class="se">\</span>
-<span class="w">  </span>--asn<span class="o">=</span><span class="s2">&quot;&lt;your IXP&#39;s asn&gt;&quot;</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>ixp-manager:setup-wizard<span class="w"> </span>--ixp-shortname<span class="o">=</span><span class="s2">"&lt;ixp&gt;"</span><span class="w">   </span><span class="se">\</span>
+<span class="w">  </span>--admin-name<span class="o">=</span><span class="s2">"&lt;Your Name&gt;"</span><span class="w">                                   </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="o">=</span><span class="s2">"&lt;Your Desired Username&gt;"</span><span class="w">                   </span><span class="se">\</span>
+<span class="w">  </span>--admin-email<span class="o">=</span><span class="s2">"&lt;Your Email&gt;"</span><span class="w">                                 </span><span class="se">\</span>
+<span class="w">  </span>--asn<span class="o">=</span><span class="s2">"&lt;your IXP's asn&gt;"</span><span class="w"> </span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -3373,7 +3373,7 @@ chmod<span class="w"> </span>-R<span class="w"> </span>u+rwX<span class="w">    
 <span class="w">    </span><span class="nb">ServerAdmin</span><span class="w"> </span>webmaster@localhost
 <span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span>${IXPROOT}/public
 <span class="w">    </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">${IXPROOT}/public</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nb">Header</span><span class="w"> </span>Set<span class="w"> </span>X-Frame-Options<span class="w"> </span><span class="s2">&quot;DENY&quot;</span>
+<span class="w">        </span><span class="nb">Header</span><span class="w"> </span>Set<span class="w"> </span>X-Frame-Options<span class="w"> </span><span class="s2">"DENY"</span>
 <span class="w">        </span><span class="nb">Options</span><span class="w"> </span>FollowSymLinks
 <span class="w">        </span><span class="nb">AllowOverride</span><span class="w"> </span><span class="k">None</span>
 <span class="w">        </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>granted
@@ -3514,10 +3514,10 @@ service<span class="w"> </span>apache2<span class="w"> </span>restart
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

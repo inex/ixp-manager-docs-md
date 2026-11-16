@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3118,10 +3118,10 @@
 <p>And example of the JSON response returned is:</p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;192.0.2.67&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;hostname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cherrie.example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;arpa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;67.2.0.192.in-addr.arpa.&quot;</span>
+<span class="w">        </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.0.2.67"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cherrie.example.com"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"arpa"</span><span class="p">:</span><span class="w"> </span><span class="s2">"67.2.0.192.in-addr.arpa."</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">]</span>
@@ -3137,22 +3137,22 @@
 <p>When scripting, we would normally pull the JSON object using something like:</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#! /usr/bin/env bash</span>
 
-<span class="nv">KEY</span><span class="o">=</span><span class="s2">&quot;your-ixp-manager-api-key&quot;</span>
-<span class="nv">URL</span><span class="o">=</span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/dns/arpa&quot;</span>
-<span class="nv">VLANIDS</span><span class="o">=</span><span class="s2">&quot;1 2&quot;</span>
-<span class="nv">PROTOCOLS</span><span class="o">=</span><span class="s2">&quot;4 6&quot;</span>
+<span class="nv">KEY</span><span class="o">=</span><span class="s2">"your-ixp-manager-api-key"</span>
+<span class="nv">URL</span><span class="o">=</span><span class="s2">"https://ixp.example.com/admin/api/v4/dns/arpa"</span>
+<span class="nv">VLANIDS</span><span class="o">=</span><span class="s2">"1 2"</span>
+<span class="nv">PROTOCOLS</span><span class="o">=</span><span class="s2">"4 6"</span>
 
 <span class="k">for</span><span class="w"> </span>v<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$VLANIDS</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$PROTOCOLS</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 
-<span class="w">        </span><span class="nv">cmd</span><span class="o">=</span><span class="s2">&quot;/usr/local/bin/curl --fail -s             \</span>
-<span class="s2">            -H \&quot;X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">\&quot;       \</span>
+<span class="w">        </span><span class="nv">cmd</span><span class="o">=</span><span class="s2">"/usr/local/bin/curl --fail -s             \</span>
+<span class="s2">            -H \"X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">\"       \</span>
 <span class="s2">            </span><span class="si">${</span><span class="nv">URL</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">v</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">p</span><span class="si">}</span><span class="s2">                           \</span>
-<span class="s2">                &gt;/tmp/dns-arpa-vlanid</span><span class="nv">$v</span><span class="s2">-ipv</span><span class="nv">$p</span><span class="s2">.json.</span><span class="nv">$$</span><span class="s2">&quot;</span>
+<span class="s2">                &gt;/tmp/dns-arpa-vlanid</span><span class="nv">$v</span><span class="s2">-ipv</span><span class="nv">$p</span><span class="s2">.json.</span><span class="nv">$$</span><span class="s2">"</span>
 <span class="w">        </span><span class="nb">eval</span><span class="w"> </span><span class="nv">$cmd</span>
 
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;ERROR: non-zero return from DNS ARPA API call for vlan ID </span><span class="nv">$v</span><span class="s2"> with protocol </span><span class="nv">$p</span><span class="s2">&quot;</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ERROR: non-zero return from DNS ARPA API call for vlan ID </span><span class="nv">$v</span><span class="s2"> with protocol </span><span class="nv">$p</span><span class="s2">"</span>
 <span class="w">            </span><span class="k">continue</span>
 <span class="w">        </span><span class="k">fi</span>
 
@@ -3202,7 +3202,7 @@ cp<span class="w"> </span>resources/views/api/v4/dns/bind.foil.php<span class="w
 <p>The following variables are available for each element of the <code>$t-&gt;arpa</code> array (essentially the same as the JSON object above): <code>enabled, hostname, address, arpa</code>. See above for a description.</p>
 <p>The actual code in the bundled ISC Bind sample is as simple as:</p>
 <div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">foreach</span><span class="p">(</span> <span class="nv">$t</span><span class="o">-&gt;</span><span class="na">arpa</span> <span class="k">as</span> <span class="nv">$a</span> <span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
-<span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$a</span><span class="p">[</span><span class="s1">&#39;arpa&#39;</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">    IN      PTR     </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$a</span><span class="p">[</span><span class="s1">&#39;hostname&#39;</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">.</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$a</span><span class="p">[</span><span class="s1">'arpa'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">    IN      PTR     </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$a</span><span class="p">[</span><span class="s1">'hostname'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">.</span>
 <span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
 </code></pre></div>
 <h3 id="sample-script">Sample Script<a class="headerlink" href="#sample-script" title="Permanent link"></a></h3>
@@ -3338,10 +3338,10 @@ $INCLUDE zones/reverse-vlan-12-ipv4.include
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

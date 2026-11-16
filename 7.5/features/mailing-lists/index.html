@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3148,25 +3148,25 @@ cp<span class="w"> </span>config/mailinglists.php.dist<span class="w"> </span>co
 <ol>
 <li>
 <p>Enable the mailing list functionality by setting this to true:</p>
-<div class="highlight"><pre><span></span><code><span class="x">// Set the following to &#39;true&#39; to enable mailing list functionality:</span>
-<span class="x">&#39;enabled&#39; =&gt; true,</span>
+<div class="highlight"><pre><span></span><code><span class="x">// Set the following to 'true' to enable mailing list functionality:</span>
+<span class="x">'enabled' =&gt; true,</span>
 </code></pre></div>
 <p>If this is not set to true, the user will not be offered subscription options and the CLI/API commands will not execute.</p>
 </li>
 <li>
 <p>Configure the available mailing list(s) in the <code>lists</code> array. Here is an example:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&#39;lists&#39; =&gt; [</span>
-<span class="x">    &#39;members&#39; =&gt; [</span>
-<span class="x">        &#39;name&#39;    =&gt; &quot;Members&#39; Mailing List&quot;,</span>
-<span class="x">        &#39;desc&#39;    =&gt; &quot;A longer description as presented in IXP Manager.&quot;,</span>
-<span class="x">        &#39;email&#39;   =&gt; &quot;members@example.com&quot;,</span>
-<span class="x">        &#39;archive&#39; =&gt; &quot;https://www.example.com/mailman/private/members/&quot;,</span>
+<div class="highlight"><pre><span></span><code><span class="x">'lists' =&gt; [</span>
+<span class="x">    'members' =&gt; [</span>
+<span class="x">        'name'    =&gt; "Members' Mailing List",</span>
+<span class="x">        'desc'    =&gt; "A longer description as presented in IXP Manager.",</span>
+<span class="x">        'email'   =&gt; "members@example.com",</span>
+<span class="x">        'archive' =&gt; "https://www.example.com/mailman/private/members/",</span>
 <span class="x">    ],</span>
-<span class="x">    &#39;tech&#39; =&gt; [</span>
-<span class="x">        &#39;name&#39;    =&gt; &quot;Tech/Operations Mailing List&quot;,</span>
-<span class="x">        &#39;desc&#39;    =&gt; &quot;A longer description as presented in IXP Manager.&quot;,</span>
-<span class="x">        &#39;email&#39;   =&gt; &quot;tech@example.com&quot;,</span>
-<span class="x">        &#39;archive&#39; =&gt; &quot;https://www.example.com/mailman/private/tech/&quot;,</span>
+<span class="x">    'tech' =&gt; [</span>
+<span class="x">        'name'    =&gt; "Tech/Operations Mailing List",</span>
+<span class="x">        'desc'    =&gt; "A longer description as presented in IXP Manager.",</span>
+<span class="x">        'email'   =&gt; "tech@example.com",</span>
+<span class="x">        'archive' =&gt; "https://www.example.com/mailman/private/tech/",</span>
 <span class="x">    ],</span>
 <span class="x">],</span>
 </code></pre></div>
@@ -3175,12 +3175,12 @@ cp<span class="w"> </span>config/mailinglists.php.dist<span class="w"> </span>co
 </li>
 <li>
 <p>Paths to Mailman commands. These will be used in the API/CLI elements later:</p>
-<div class="highlight"><pre><span></span><code><span class="x">&#39;mailman&#39; =&gt; [</span>
-<span class="x">    &#39;cmds&#39; =&gt; [</span>
-<span class="x">        &#39;list_members&#39;   =&gt; &quot;/usr/local/mailman/bin/list_members&quot;,</span>
-<span class="x">        &#39;add_members&#39;    =&gt; &quot;/usr/local/mailman/bin/add_members -r - -w n -a n&quot;,</span>
-<span class="x">        &#39;remove_members&#39; =&gt; &quot;/usr/local/mailman/bin/remove_members -f - -n -N&quot;,</span>
-<span class="x">        &#39;changepw&#39;       =&gt; &quot;/usr/local/mailman/bin/withlist -q -l -r changepw&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="x">'mailman' =&gt; [</span>
+<span class="x">    'cmds' =&gt; [</span>
+<span class="x">        'list_members'   =&gt; "/usr/local/mailman/bin/list_members",</span>
+<span class="x">        'add_members'    =&gt; "/usr/local/mailman/bin/add_members -r - -w n -a n",</span>
+<span class="x">        'remove_members' =&gt; "/usr/local/mailman/bin/remove_members -f - -n -N",</span>
+<span class="x">        'changepw'       =&gt; "/usr/local/mailman/bin/withlist -q -l -r changepw"</span>
 <span class="x">    ]</span>
 <span class="x">]</span>
 </code></pre></div>
@@ -3214,18 +3214,18 @@ cp<span class="w"> </span>config/mailinglists.php.dist<span class="w"> </span>co
 <p>Use the initialisation function for new IXP Manager users (or initial set up of the mailing list feature) which updates IXP Manager with all currently subscribed mailing list members:</p>
 <div class="highlight"><pre><span></span><code>/path/to/mailman/bin/list_members<span class="w"> </span>members<span class="w"> </span>&gt;/tmp/ml-members.txt
 curl<span class="w"> </span>-f<span class="w"> </span>--data-urlencode<span class="w"> </span>addresses@/tmp/ml-members.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">&quot;</span><span class="w"> </span>-X<span class="w"> </span>POST
-<span class="w">    </span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/mailing-list/init/members&quot;</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-X<span class="w"> </span>POST
+<span class="w">    </span><span class="s2">"https://ixp.example.com/admin/api/v4/mailing-list/init/members"</span>
 rm<span class="w"> </span>/tmp/ml-members.txt
 </code></pre></div>
 <p>Pipe all subscribed users to the <code>add_members</code> Mailman script:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-f<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">&quot;</span><span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/mailing-list/subscribers/members&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-f<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"https://ixp.example.com/admin/api/v4/mailing-list/subscribers/members"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>/path/to/mailman/bin/add_members<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-w<span class="w"> </span>n<span class="w"> </span>-a<span class="w"> </span>n<span class="w"> </span>members<span class="w"> </span>&gt;/dev/null
 </code></pre></div>
 <p>Pipe all users who are unsubscribed to the <code>remove_members</code> Mailman script:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-f<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">&quot;</span><span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/mailing-list/unsubscribed/members&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-f<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"https://ixp.example.com/admin/api/v4/mailing-list/unsubscribed/members"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>/path/to/mailman/bin/remove_members<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span>-n<span class="w"> </span>-N<span class="w"> </span>members<span class="w"> </span>&gt;/dev/null
 </code></pre></div>
 <h2 id="how-to-implement">How to Implement<a class="headerlink" href="#how-to-implement" title="Permanent link"></a></h2>
@@ -3356,10 +3356,10 @@ rm<span class="w"> </span>/tmp/ml-members.txt
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

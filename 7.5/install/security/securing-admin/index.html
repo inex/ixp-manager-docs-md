@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -2984,9 +2984,9 @@
     ServerAdmin webmaster@localhost
     DocumentRoot /srv/ixpmanager/public
 
-    Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;
-    Header always set Content-Security-Policy &quot;frame-ancestors &#39;none&#39;;&quot;
-    Header always set X-Frame-Options &quot;DENY&quot;
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Content-Security-Policy "frame-ancestors 'none';"
+    Header always set X-Frame-Options "DENY"
 
     &lt;Directory /srv/ixpmanager/public&gt;
         Options FollowSymLinks
@@ -3002,7 +3002,7 @@
     &lt;/Directory&gt;
 
     # This clause is the new element that restricts access to /admin
-    &lt;Location &quot;/admin/&quot;&gt;
+    &lt;Location "/admin/"&gt;
         # Use a custom error page so as not to confuse legitimate users
         ErrorDocument 403 /403-admin.html
 
@@ -3045,9 +3045,9 @@ server {
     listen [::]:443 ssl http2;
     server_name portal.example.net;
 
-    add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
-    add_header Content-Security-Policy &quot;frame-ancestors &#39;none&#39;;&quot; always;
-    add_header X-Frame-Options &quot;DENY&quot; always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header Content-Security-Policy "frame-ancestors 'none';" always;
+    add_header X-Frame-Options "DENY" always;
 
     ssl_certificate                 /etc/letsencrypt/live/portal.example.net/fullchain.pem;
     ssl_certificate_key             /etc/letsencrypt/live/portal.example.net/privkey.pem;
@@ -3078,9 +3078,9 @@ server {
         # With php7.0-fpm:
         fastcgi_pass unix:/run/php/php8.4-fpm.sock;
 
-        add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
-        add_header Content-Security-Policy &quot;frame-ancestors &#39;none&#39;;&quot; always;
-        add_header X-Frame-Options &quot;DENY&quot; always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Content-Security-Policy "frame-ancestors 'none';" always;
+        add_header X-Frame-Options "DENY" always;
     }
 }
 </code></pre></div>
@@ -3089,12 +3089,12 @@ server {
 <div class="highlight"><pre><span></span><code>acl adminaccess {
 
     # Known safe IP addresses
-    &quot;127.0.0.0/8&quot;;
-    &quot;192.0.2.0/28&quot;;
-    &quot;192.0.2.128/27&quot;;
+    "127.0.0.0/8";
+    "192.0.2.0/28";
+    "192.0.2.128/27";
 
-    &quot;2001:db8:0:100::/64&quot;;
-    &quot;2001:db8:0:101::/64&quot;;
+    "2001:db8:0:100::/64";
+    "2001:db8:0:101::/64";
 }
 </code></pre></div>
 <p><strong>2. Secure access</strong></p>
@@ -3104,29 +3104,29 @@ server {
 
 
     # assume IXP manager is served from portal.example.net:
-    if (req.http.host == &quot;portal.example.net&quot;) {
+    if (req.http.host == "portal.example.net") {
 
         # Do not allow crawlers access the looking glass:
-        if (req.url ~ &quot;^/lg/?&quot; &amp;&amp; req.http.User-Agent ~ &quot;(?i)(googlebot|ClaudeBot|Amazonbot|DataForSeoBot|AhrefsBot|DotBot|PetalBot|bingbot|SemrushBot|msnbot|YandexBot|GPTBot|SeznamBot)&quot; ) {
-            return (synth (403, &quot;No bot crawling please&quot;));
+        if (req.url ~ "^/lg/?" &amp;&amp; req.http.User-Agent ~ "(?i)(googlebot|ClaudeBot|Amazonbot|DataForSeoBot|AhrefsBot|DotBot|PetalBot|bingbot|SemrushBot|msnbot|YandexBot|GPTBot|SeznamBot)" ) {
+            return (synth (403, "No bot crawling please"));
         }
 
         # point this to your IXP Manager server
         set req.backend_hint = ixpmanager;
 
         # secured URLs
-        if (req.url ~ &quot;^/admin/?&quot; ) {
+        if (req.url ~ "^/admin/?" ) {
 
             # Allow if from known safe IP addresses
-            if (req.http.X-Forwarded-Proto != &quot;https&quot; &amp;&amp; client.ip ~ mgmtaccess) {
+            if (req.http.X-Forwarded-Proto != "https" &amp;&amp; client.ip ~ mgmtaccess) {
                 return(pipe);
-            } else if (req.http.X-Forwarded-Proto == &quot;https&quot; &amp;&amp; std.ip(req.http.X-Real-IP,&quot;0.0.0.0&quot;) ~ mgmtaccess) {
+            } else if (req.http.X-Forwarded-Proto == "https" &amp;&amp; std.ip(req.http.X-Real-IP,"0.0.0.0") ~ mgmtaccess) {
                 return(pipe);
             }
 
             # Otherwise, send our custom 403
-            set req.http.X-Override-Status = &quot;403&quot;;
-            set req.url = &quot;/403-admin.html&quot;;
+            set req.http.X-Override-Status = "403";
+            set req.url = "/403-admin.html";
             return (hash);
         }
 
@@ -3146,7 +3146,7 @@ server {
 
         # Caching policy for this special response
         set beresp.ttl = 0s;
-        set beresp.uncacheable = true;          // deliver but don&#39;t store
+        set beresp.uncacheable = true;          // deliver but don't store
         return (deliver);
     }
 
@@ -3265,10 +3265,10 @@ server {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

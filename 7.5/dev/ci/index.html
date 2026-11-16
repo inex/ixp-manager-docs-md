@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3141,8 +3141,8 @@
 <p>Testing assumes <a href="https://github.com/inex/IXP-Manager/blob/main/data/ci/ci_test_db_data.sql"><em>known good sample data</em></a> which contains a small mix of customers with different configuration options. The files generated from this database are tested against <a href="https://github.com/inex/IXP-Manager/tree/main/data/ci/known-good">known good</a> configuration files. You first need to create a database, add a database user, and then configure a <code>.env</code> file for testing (see <a href="https://github.com/inex/IXP-Manager/blob/main/.env.ci">the one used here</a>).</p>
 <p>The PHPUnit tests will automatically migrate the database schema and seed it with the <a href="https://github.com/inex/IXP-Manager/blob/main/data/ci/ci_test_db_data.sql">known good sample data</a>. Once the database is created and configured in the .env file, no further action is required.</p>
 <p>In MySQL:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
-<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;somepassword&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'somepassword'</span><span class="p">;</span>
 <span class="k">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
 </code></pre></div>
 <p>Create your <code>.env</code> for testing, such as:</p>
@@ -3262,7 +3262,7 @@ OK<span class="w"> </span><span class="o">(</span><span class="m">371</span><spa
 <span class="w">  </span>Duration:<span class="w"> </span><span class="m">117</span>.17s
 </code></pre></div>
 <p>If you want to exclude the browser based tests, just exclude that directory as follows:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>./vendor/bin/phpunit<span class="w"> </span>--filter<span class="w"> </span><span class="s1">&#39;/^((?!Tests\\Browser).)*$/&#39;</span>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>./vendor/bin/phpunit<span class="w"> </span>--filter<span class="w"> </span><span class="s1">'/^((?!Tests\\Browser).)*$/'</span>
 PHPUnit<span class="w"> </span><span class="m">11</span>.5.34<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
 
 Runtime:<span class="w">       </span>PHP<span class="w"> </span><span class="m">8</span>.4.11
@@ -3280,19 +3280,19 @@ Time:<span class="w"> </span><span class="m">02</span>:57.036,<span class="w"> <
 OK<span class="w"> </span><span class="o">(</span><span class="m">372</span><span class="w"> </span>tests,<span class="w"> </span><span class="m">3081</span><span class="w"> </span>assertions<span class="o">)</span>
 </code></pre></div>
 <p>You can also limit tests to specific test suites:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --testsuite &#39;Dusk / Browser Test Suite&#39;
-$ ./vendor/bin/phpunit --testsuite &#39;Docstore Test Suite&#39;
-$ ./vendor/bin/phpunit --testsuite &#39;IXP Manager Test Suite&#39;
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --testsuite 'Dusk / Browser Test Suite'
+$ ./vendor/bin/phpunit --testsuite 'Docstore Test Suite'
+$ ./vendor/bin/phpunit --testsuite 'IXP Manager Test Suite'
 </code></pre></div>
 <p>Or specific test directories:</p>
 <div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit tests/API
 $ ./vendor/bin/phpunit tests/Utils
 </code></pre></div>
 <p>Or a specific class:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter &#39;ApiKeyControllerTest&#39;
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter 'ApiKeyControllerTest'
 </code></pre></div>
 <p>Or a specific test method:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter &#39;MrtgTest::testMrtgConfigurationGeneration&#39;
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter 'MrtgTest::testMrtgConfigurationGeneration'
 </code></pre></div>
 <h2 id="running-psalm-static-code-analysis">Running Psalm Static Code Analysis<a class="headerlink" href="#running-psalm-static-code-analysis" title="Permanent link"></a></h2>
 <p>This is very easy if you've following the above <code>composer install --dev</code> step:</p>
@@ -3325,7 +3325,7 @@ Analyzing<span class="w"> </span>files...
 <ul>
 <li>Drop and recreate the database:
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="k">DROP</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span>
-<span class="w">    </span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
 </code></pre></div></li>
 <li>Run the old migrations
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>./artisan<span class="w"> </span>migrate
@@ -3454,10 +3454,10 @@ Analyzing<span class="w"> </span>files...
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

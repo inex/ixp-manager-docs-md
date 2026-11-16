@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3058,7 +3058,7 @@
 <p>An an authoritative nameserver is generally going to accept all packets on 53/UDP from anywhere, you should disable connection tracking for udp DNS packets. You can do this with iptables per the following snippet:</p>
 <div class="highlight"><pre><span></span><code>*raw
 
-# Don&#39;t track DNS
+# Don't track DNS
 -A PREROUTING -p udp -m udp --dport 53 -j CT --notrack
 -A PREROUTING -p udp -m udp --sport 53 -j CT --notrack
 -A OUTPUT     -p udp -m udp --dport 53 -j CT --notrack
@@ -3088,19 +3088,19 @@ COMMIT
 <span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enX0</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;192.0.2.7/24&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;2001:db8:18:9::7/64&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"192.0.2.7/24"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"2001:db8:18:9::7/64"</span>
 <span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;default&quot;</span>
-<span class="w">        </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;192.0.2.1&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;default&quot;</span>
-<span class="w">        </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2001:db8:18:9::1&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">"default"</span>
+<span class="w">        </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="s">"192.0.2.1"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">"default"</span>
+<span class="w">        </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="s">"2001:db8:18:9::1"</span>
 <span class="w">      </span><span class="nt">accept-ra</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">ipv6-privacy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">enX1</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;198.51.100.6/24&quot;</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;2001:db8::6/64&quot;</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"198.51.100.6/24"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"2001:db8::6/64"</span>
 <span class="w">      </span><span class="nt">accept-ra</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">      </span><span class="nt">ipv6-privacy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
@@ -3118,14 +3118,14 @@ COMMIT
 <span class="s">  ethernets:</span>
 <span class="s">    lo:</span>
 <span class="s">      addresses:</span>
-<span class="s">        - &quot;192.175.48.1/32&quot;</span>
-<span class="s">        - &quot;192.175.48.6/32&quot;</span>
-<span class="s">        - &quot;192.175.48.42/32&quot;</span>
-<span class="s">        - &quot;192.31.196.1/32&quot;</span>
-<span class="s">        - &quot;2620:4f:8000::1/128&quot;</span>
-<span class="s">        - &quot;2620:4f:8000::6/128&quot;</span>
-<span class="s">        - &quot;2620:4f:8000::42/128&quot;</span>
-<span class="s">        - &quot;2001:4:112::1/128&quot;</span>
+<span class="s">        - "192.175.48.1/32"</span>
+<span class="s">        - "192.175.48.6/32"</span>
+<span class="s">        - "192.175.48.42/32"</span>
+<span class="s">        - "192.31.196.1/32"</span>
+<span class="s">        - "2620:4f:8000::1/128"</span>
+<span class="s">        - "2620:4f:8000::6/128"</span>
+<span class="s">        - "2620:4f:8000::42/128"</span>
+<span class="s">        - "2001:4:112::1/128"</span>
 
 <span class="s">END_YAML</span>
 
@@ -3137,7 +3137,7 @@ chmod<span class="w"> </span>go-rwx<span class="w"> </span>/etc/netplan/70-as112
 <p>And you can view, and test, them such as:</p>
 <div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>lo
 
-ping<span class="w"> </span><span class="m">192</span>.31.196.1<span class="w"> </span><span class="c1"># you&#39;re looking for a fraction of a ms response time!</span>
+ping<span class="w"> </span><span class="m">192</span>.31.196.1<span class="w"> </span><span class="c1"># you're looking for a fraction of a ms response time!</span>
 </code></pre></div>
 <h3 id="sysctl-settings-for-as112">sysctl Settings for AS112<a class="headerlink" href="#sysctl-settings-for-as112" title="Permanent link"></a></h3>
 <p>Because we will be generating a secure BGP configuration with RPKI, it is possible that some peers may learn our prefixes, but we will not learn theirs. In that event, responses will go via the default gateway, rather than the peering LAN. We may also have more than a single peering interface, which could provide multiple routes for the same prefix. To ensure responses are not blocked by the automatically-enabled reverse-path-filter, we disable it. We also enable ip routing and, in addition to the netplan file above, also disable various ipv6 autoconf settings by creating a sysctl file as follows:</p>
@@ -3213,7 +3213,7 @@ dig txt hostname.as112.net @192.175.48.1
 <div class="highlight"><pre><span></span><code>apt-get<span class="w"> </span>update
 apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>apt-transport-https<span class="w"> </span>ca-certificates<span class="w"> </span>wget
 wget<span class="w"> </span>-O<span class="w"> </span>/usr/share/keyrings/cznic-labs-pkg.gpg<span class="w"> </span>https://pkg.labs.nic.cz/gpg
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;deb [signed-by=/usr/share/keyrings/cznic-labs-pkg.gpg] https://pkg.labs.nic.cz/bird2 noble main&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/apt/sources.list.d/cznic-labs-bird2.list<span class="w"> </span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"deb [signed-by=/usr/share/keyrings/cznic-labs-pkg.gpg] https://pkg.labs.nic.cz/bird2 noble main"</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/apt/sources.list.d/cznic-labs-bird2.list<span class="w"> </span>
 apt-get<span class="w"> </span>update
 apt-get<span class="w"> </span>install<span class="w"> </span>bird2
 </code></pre></div>
@@ -3227,9 +3227,9 @@ wget<span class="w"> </span>-O<span class="w"> </span>ixpm-reconfigure-as112-bir
 chmod<span class="w"> </span>a+x<span class="w"> </span>ixpm-reconfigure-as112-bird2.sh
 </code></pre></div>
 <p>Now edit <code>ixpm-reconfigure-as112-bird2.sh</code> and set the three variables at the start:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">APIKEY</span><span class="o">=</span><span class="s2">&quot;your-api-key&quot;</span>
-<span class="nv">URLROOT</span><span class="o">=</span><span class="s2">&quot;https://ixp.example.com&quot;</span>
-<span class="nv">ALLOWED_HANDLES</span><span class="o">=</span><span class="s2">&quot;as112-ipv4 as112-ipv6&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nv">APIKEY</span><span class="o">=</span><span class="s2">"your-api-key"</span>
+<span class="nv">URLROOT</span><span class="o">=</span><span class="s2">"https://ixp.example.com"</span>
+<span class="nv">ALLOWED_HANDLES</span><span class="o">=</span><span class="s2">"as112-ipv4 as112-ipv6"</span>
 </code></pre></div>
 <p>You can now use this script to download a configuration, and start BIRD for our two AS112 instances as follows:</p>
 <div class="highlight"><pre><span></span><code>/usr/local/sbin/ixpm-reconfigure-as112-bird2.sh<span class="w"> </span>-h<span class="w"> </span>as112-ipv4
@@ -3368,10 +3368,10 @@ chmod<span class="w"> </span>a+x<span class="w"> </span>ixpm-reconfigure-as112-b
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

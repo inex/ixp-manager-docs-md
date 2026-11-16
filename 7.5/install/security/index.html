@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3270,13 +3270,13 @@ MEMCACHED_PORT=11211
 <h3 id="transition-settings">Transition Settings<a class="headerlink" href="#transition-settings" title="Permanent link"></a></h3>
 <p>Prepending web requests with <code>/admin</code> should not cause any issues. However, IXPs that consume a number of the API endpoints may not be able to repoint them all to their newer <code>/admin</code> versions in a single maintenance window. </p>
 <p>For this reason, IXP Manager v7.1.0 will ship with these API endpoints available under both <code>/api/v4/...</code> and <code>/admin/api/v4/...</code>. Any requests to <code>/api/v4/...</code> will be logged and these can be grepped as follows:</p>
-<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;UNPREPENDED/DEPRECATED&#39;</span>
+<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>grep<span class="w"> </span><span class="s1">'UNPREPENDED/DEPRECATED'</span>
 <span class="o">[</span><span class="m">2026</span>-02-15<span class="w"> </span><span class="m">10</span>:10:20<span class="o">]</span><span class="w"> </span>local.NOTICE:<span class="w"> </span>UNPREPENDED/DEPRECATED<span class="w"> </span>usage<span class="w"> </span>of<span class="w"> </span>API<span class="w"> </span>request<span class="w"> </span>api/v4/nagios/switches/2<span class="w"> </span>from<span class="w"> </span><span class="m">127</span>.0.0.1
 <span class="o">[</span><span class="m">2026</span>-02-15<span class="w"> </span><span class="m">10</span>:27:01<span class="o">]</span><span class="w"> </span>local.NOTICE:<span class="w"> </span>UNPREPENDED/DEPRECATED<span class="w"> </span>usage<span class="w"> </span>of<span class="w"> </span>API<span class="w"> </span>request<span class="w"> </span>api/v4/router/gen-config/as112-cork-ipv4<span class="w"> </span>from<span class="w"> </span><span class="m">127</span>.0.0.1
 <span class="o">[</span><span class="m">2026</span>-02-15<span class="w"> </span><span class="m">10</span>:27:07<span class="o">]</span><span class="w"> </span>local.NOTICE:<span class="w"> </span>UNPREPENDED/DEPRECATED<span class="w"> </span>usage<span class="w"> </span>of<span class="w"> </span>API<span class="w"> </span>request<span class="w"> </span>api/v4/router/gen-config/as112-lan1-ipv4<span class="w"> </span>from<span class="w"> </span><span class="m">127</span>.0.0.1
 </code></pre></div>
 <p>You can further refine this to something like:</p>
-<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;UNPREPENDED/DEPRECATED&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $11 &quot;\t&quot; $9}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'UNPREPENDED/DEPRECATED'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $11 "\t" $9}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
 <span class="w">   </span><span class="m">4</span><span class="w"> </span><span class="m">127</span>.0.0.1<span class="w">  </span>api/v4/nagios/switches/2
 <span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="m">127</span>.0.0.1<span class="w">  </span>api/v4/router/gen-config/as112-cork-ipv4
 <span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="m">127</span>.0.0.1<span class="w">  </span>api/v4/router/gen-config/as112-lan1-ipv4
@@ -3291,12 +3291,12 @@ MEMCACHED_PORT=11211
 <p>In v7.3.0 IXP Manager started generating warnings in log files about use of API Keys via GET parameters, and a setting was added to allow enabling/disabling the feature. The practice is discouraged as GET parameters are included in webserver logs by default.</p>
 <p>In v7.4.0 the setting allowing the feature <strong>is disabled by default</strong></p>
 <p>You can search for ongoing usage of this authentication method.</p>
-<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;API KEY in GET&#39;</span>
+<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>cat<span class="w"> </span>storage/logs/laravel.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'API KEY in GET'</span>
 <span class="o">[</span><span class="m">2026</span>-07-20<span class="w"> </span><span class="m">17</span>:19:20<span class="o">]</span><span class="w"> </span>vagrant.NOTICE:<span class="w"> </span>DEPRECATED<span class="w"> </span>usage<span class="w"> </span>of<span class="w"> </span>API<span class="w"> </span>Key<span class="w"> </span><span class="k">in</span><span class="w"> </span>GET<span class="w"> </span>parameter<span class="w"> </span><span class="o">(</span>API<span class="w"> </span>Key<span class="w"> </span>ID:<span class="w"> </span><span class="m">2</span><span class="o">)</span>:<span class="w"> </span>api/v4/test<span class="w"> </span>from<span class="w"> </span>::1
 <span class="o">[</span><span class="m">2026</span>-07-20<span class="w"> </span><span class="m">17</span>:19:20<span class="o">]</span><span class="w"> </span>vagrant.NOTICE:<span class="w"> </span>DEPRECATED<span class="w"> </span>usage<span class="w"> </span>of<span class="w"> </span>API<span class="w"> </span>Key<span class="w"> </span><span class="k">in</span><span class="w"> </span>GET<span class="w"> </span>parameter<span class="w"> </span><span class="o">(</span>API<span class="w"> </span>Token<span class="w"> </span>Identifier:<span class="w"> </span>iqLw1OF50aPU<span class="o">)</span>:<span class="w"> </span>api/v4/test<span class="w"> </span>from<span class="w"> </span>::1
 </code></pre></div>
 <p>And analyse usage of API keys in this way using the following command which outputs 1) the number of occurrences, 2) the api key ID for legacy keys, or the token identifier for new API keys, 3) the URI fragment, and 4) the IP address which originated the request.</p>
-<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;API Key in GET&#39;</span><span class="w"> </span>storage/logs/laravel.log<span class="w">  </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;s/.*\(([^:]*:\s*)?([^)]*)\):\s*([^ ]+)\s+from\s+(.*)/\2\t\3\t\4/&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+<div class="highlight"><pre><span></span><code>/srv/ixpmanager<span class="w"> </span>$<span class="w"> </span>grep<span class="w"> </span><span class="s1">'API Key in GET'</span><span class="w"> </span>storage/logs/laravel.log<span class="w">  </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/.*\(([^:]*:\s*)?([^)]*)\):\s*([^ ]+)\s+from\s+(.*)/\2\t\3\t\4/'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
 <span class="w">      </span><span class="m">1</span><span class="w"> </span><span class="m">14</span><span class="w">  </span>api/v4/test<span class="w"> </span><span class="m">127</span>.0.0.1
 <span class="w">      </span><span class="m">4</span><span class="w"> </span><span class="m">2</span><span class="w">   </span>api/v4/test<span class="w"> </span>::1
 <span class="w">     </span><span class="m">24</span><span class="w"> </span><span class="m">6</span><span class="w">   </span>api/v4/test<span class="w"> </span><span class="m">127</span>.0.0.1
@@ -3324,10 +3324,10 @@ serve HTTPS. Setting a long <code>max-age</code> (e.g., 31536000 = 1 year) is st
 </blockquote>
 <h4 id="hsts-examples">HSTS Examples<a class="headerlink" href="#hsts-examples" title="Permanent link"></a></h4>
 <div class="highlight"><pre><span></span><code># For apache2. Run `a2enmod headers` first. Add this inside your VirtualHost block.
-Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </code></pre></div>
 <div class="highlight"><pre><span></span><code># For nginx. Add this inside your server { ... } block
-add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 </code></pre></div>
 <h3 id="x-frame-options-and-content-security-policy-frame-ancestors">X-Frame-Options and Content Security Policy frame-ancestors<a class="headerlink" href="#x-frame-options-and-content-security-policy-frame-ancestors" title="Permanent link"></a></h3>
 <p>When a web application like IXP Manager is allowed to be embedded in an <code>iframe</code> by other websites, it may be
@@ -3338,7 +3338,7 @@ whether the website is allowed to be embedded, and refuse to display the website
 <h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link"></a></h4>
 <p>This example Apache configuration permits IXP Manager to only be embedded by other pages on the same origin, that is, the
 same domain, protocol, and port.</p>
-<div class="highlight"><pre><span></span><code>Header always set Content-Security-Policy &quot;frame-ancestors &#39;self&#39;;&quot;
+<div class="highlight"><pre><span></span><code>Header always set Content-Security-Policy "frame-ancestors 'self';"
 Header always set X-Frame-Options SAMEORIGIN
 </code></pre></div>
 
@@ -3453,10 +3453,10 @@ Header always set X-Frame-Options SAMEORIGIN
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

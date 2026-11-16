@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -3182,10 +3182,10 @@
 <p>First make sure that the Former configuration file (<code>config/former.php</code>) is correctly configured:</p>
 <div class="highlight"><pre><span></span><code><span class="x">// Whether checkboxes should always be present in the POST data,</span>
 <span class="x">// no matter if you checked them or not</span>
-<span class="x">&#39;push_checkboxes&#39;         =&gt; true,</span>
+<span class="x">'push_checkboxes'         =&gt; true,</span>
 
 <span class="x">// The value a checkbox will have in the POST array if unchecked</span>
-<span class="x">&#39;unchecked_value&#39;         =&gt; 0,</span>
+<span class="x">'unchecked_value'         =&gt; 0,</span>
 </code></pre></div>
 <h3 id="view">View<a class="headerlink" href="#view" title="Permanent link"></a></h3>
 <p>The following is the structure of a checkbox input:</p>
@@ -3198,12 +3198,12 @@
 <li><code>-&gt;blockHelp( "help text”)</code> will be the help text of the checkbox.</li>
 </ul>
 <p><strong>Note:</strong> in this example the checkbox will be unchecked:</p>
-<div class="highlight"><pre><span></span><code><span class="x">Former::checkbox( &#39;checkbox-name&#39; )</span>
-<span class="x">    -&gt;id( &#39;checkbox-id&#39; )</span>
-<span class="x">    -&gt;label( &#39;my-label&#39; )</span>
-<span class="x">    -&gt;text( &#39;my-text&#39; )</span>
+<div class="highlight"><pre><span></span><code><span class="x">Former::checkbox( 'checkbox-name' )</span>
+<span class="x">    -&gt;id( 'checkbox-id' )</span>
+<span class="x">    -&gt;label( 'my-label' )</span>
+<span class="x">    -&gt;text( 'my-text' )</span>
 <span class="x">    -&gt;value( 1 )</span>
-<span class="x">    -&gt;blockHelp( &quot;Help text” );</span>
+<span class="x">    -&gt;blockHelp( "Help text” );</span>
 </code></pre></div>
 <p>To check a checkbox by default add the following function to the checkbox structure above:</p>
 <div class="highlight"><pre><span></span><code><span class="x">    -&gt;check()</span>
@@ -3215,31 +3215,31 @@
 <h3 id="controller">Controller<a class="headerlink" href="#controller" title="Permanent link"></a></h3>
 <p>You can populate a form via the controller with the function <code>Former::populate()</code> by the usual method of passing an array of values:</p>
 <div class="highlight"><pre><span></span><code><span class="x">Former::populate([</span>
-<span class="x">    &#39;my-checkbox&#39; =&gt; $object-&gt;isChecked() ? 1 : 0,</span>
+<span class="x">    'my-checkbox' =&gt; $object-&gt;isChecked() ? 1 : 0,</span>
 <span class="x">]);</span>
 </code></pre></div>
 <h2 id="markdown-textarea">Markdown Textarea<a class="headerlink" href="#markdown-textarea" title="Permanent link"></a></h2>
 <p><strong>IXP Manager</strong> uses the library <a href="https://github.com/erusev/parsedown">Parsedown</a> (a Markdown parser and renderer) to format resource notes for display along with previews while editing. <a href="https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet">Here are some examples</a> of how to use Markdown.</p>
 <h3 id="view_1">View<a class="headerlink" href="#view_1" title="Permanent link"></a></h3>
 <p>You will have to use the following HTML structure to be able to add markdown to your textarea :</p>
-<p><div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-group&quot;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;notes&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;control-label col-lg-2 col-sm-4&quot;</span><span class="p">&gt;</span>Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;col-sm-8&quot;</span><span class="p">&gt;</span>
-        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;nav nav-tabs&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;active&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-body-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#body&quot;</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<p><div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-group"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"notes"</span> <span class="na">class</span><span class="o">=</span><span class="s">"control-label col-lg-2 col-sm-4"</span><span class="p">&gt;</span>Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"col-sm-8"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"nav nav-tabs"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span> <span class="na">class</span><span class="o">=</span><span class="s">"active"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-body-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#body"</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-preview-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#preview&quot;</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-preview-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#preview"</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
         <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
         <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
-        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-content&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane active&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;body&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-control&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;font-family:monospace;&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;20&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;notes&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;notes&quot;</span><span class="p">&gt;</span><span class="cp">&lt;?= $note_value ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-content"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane active"</span> <span class="na">id</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-control"</span> <span class="na">style</span><span class="o">=</span><span class="s">"font-family:monospace;"</span> <span class="na">rows</span><span class="o">=</span><span class="s">"20"</span> <span class="na">id</span><span class="o">=</span><span class="s">"notes"</span> <span class="na">name</span><span class="o">=</span><span class="s">"notes"</span><span class="p">&gt;</span><span class="cp">&lt;?= $note_value ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;preview&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;well well-preview&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;background: rgb(255,255,255);&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane"</span> <span class="na">id</span><span class="o">=</span><span class="s">"preview"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"well well-preview"</span> <span class="na">style</span><span class="o">=</span><span class="s">"background: rgb(255,255,255);"</span><span class="p">&gt;</span>
                     Loading...
                 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -3251,28 +3251,28 @@
 The <code>href="#body"</code> from <code>&lt;a id="tab-link-body" class="tab-link-body-note" href="#body"&gt;Body&lt;/a&gt;</code> have to match with the <code>id="body"</code> from <code>&lt;div role="tabpanel" class="tab-pane active" id="body"&gt;</code>.</p>
 <p>The same for <code>&lt;a  id="tab-link-preview" class="tab-link-preview-note" href="#preview"&gt;Preview&lt;/a&gt;</code> and <code>&lt;div role="tabpanel" class="tab-pane" id="preview"&gt;</code>.</p>
 <p>If you want to add <strong>more than one</strong> textarea with markdown to your page you will have to make sure that the HTML ID of the inputs are different like on the following example :</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-group&quot;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;notes&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;control-label col-lg-2 col-sm-4&quot;</span><span class="p">&gt;</span>Public Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;col-sm-8&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-group"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"notes"</span> <span class="na">class</span><span class="o">=</span><span class="s">"control-label col-lg-2 col-sm-4"</span><span class="p">&gt;</span>Public Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"col-sm-8"</span><span class="p">&gt;</span>
 
-        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;nav nav-tabs&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;active&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-body-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#body1&quot;</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"nav nav-tabs"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span> <span class="na">class</span><span class="o">=</span><span class="s">"active"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-body-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#body1"</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-preview-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#preview1&quot;</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-preview-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#preview1"</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
         <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
 
         <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
 
-        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-content&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane active&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;body1&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-control&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;font-family:monospace;&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;20&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;notes&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;notes&quot;</span><span class="p">&gt;</span><span class="cp">&lt;?= $t-&gt;notes ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;help-block&quot;</span><span class="p">&gt;</span>These notes are visible (but not editable) to the member. You can use markdown here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-content"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane active"</span> <span class="na">id</span><span class="o">=</span><span class="s">"body1"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-control"</span> <span class="na">style</span><span class="o">=</span><span class="s">"font-family:monospace;"</span> <span class="na">rows</span><span class="o">=</span><span class="s">"20"</span> <span class="na">id</span><span class="o">=</span><span class="s">"notes"</span> <span class="na">name</span><span class="o">=</span><span class="s">"notes"</span><span class="p">&gt;</span><span class="cp">&lt;?= $t-&gt;notes ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"help-block"</span><span class="p">&gt;</span>These notes are visible (but not editable) to the member. You can use markdown here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;preview1&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;well well-preview&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;background: rgb(255,255,255);&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane"</span> <span class="na">id</span><span class="o">=</span><span class="s">"preview1"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"well well-preview"</span> <span class="na">style</span><span class="o">=</span><span class="s">"background: rgb(255,255,255);"</span><span class="p">&gt;</span>
                     Loading...
                 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -3284,29 +3284,29 @@ The <code>href="#body"</code> from <code>&lt;a id="tab-link-body" class="tab-lin
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
 
-<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-group&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-group"</span><span class="p">&gt;</span>
 
-    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;private_notes&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;control-label col-lg-2 col-sm-4&quot;</span><span class="p">&gt;</span>Private Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;col-sm-8&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"private_notes"</span> <span class="na">class</span><span class="o">=</span><span class="s">"control-label col-lg-2 col-sm-4"</span><span class="p">&gt;</span>Private Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"col-sm-8"</span><span class="p">&gt;</span>
 
-        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;nav nav-tabs&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;active&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-body-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#body2&quot;</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"nav nav-tabs"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span> <span class="na">class</span><span class="o">=</span><span class="s">"active"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-body-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#body2"</span><span class="p">&gt;</span>Body<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;presentation&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-link-preview-note&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#preview2&quot;</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>    
+            <span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"presentation"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-link-preview-note"</span> <span class="na">href</span><span class="o">=</span><span class="s">"#preview2"</span><span class="p">&gt;</span>Preview<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>    
             <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
         <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
 
         <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
 
-        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-content&quot;</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane active&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;body2&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;form-control&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;font-family:monospace;&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;20&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;private_notes&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;private_notes&quot;</span><span class="p">&gt;</span><span class="cp">&lt;?= $t-&gt;private_notes ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;help-block&quot;</span><span class="p">&gt;</span>These notes are <span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;</span>NOT<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;</span> visible to the member. You can use markdown here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-content"</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane active"</span> <span class="na">id</span><span class="o">=</span><span class="s">"body2"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-control"</span> <span class="na">style</span><span class="o">=</span><span class="s">"font-family:monospace;"</span> <span class="na">rows</span><span class="o">=</span><span class="s">"20"</span> <span class="na">id</span><span class="o">=</span><span class="s">"private_notes"</span> <span class="na">name</span><span class="o">=</span><span class="s">"private_notes"</span><span class="p">&gt;</span><span class="cp">&lt;?= $t-&gt;private_notes ?&gt;</span><span class="p">&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"help-block"</span><span class="p">&gt;</span>These notes are <span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;</span>NOT<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;</span> visible to the member. You can use markdown here.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;tabpanel&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tab-pane&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;preview2&quot;</span><span class="p">&gt;</span>
-                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;well well-preview&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;background: rgb(255,255,255);&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">role</span><span class="o">=</span><span class="s">"tabpanel"</span> <span class="na">class</span><span class="o">=</span><span class="s">"tab-pane"</span> <span class="na">id</span><span class="o">=</span><span class="s">"preview2"</span><span class="p">&gt;</span>
+                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"well well-preview"</span> <span class="na">style</span><span class="o">=</span><span class="s">"background: rgb(255,255,255);"</span><span class="p">&gt;</span>
                     Loading...
                 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
             <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -3430,10 +3430,10 @@ The <code>href="#body"</code> from <code>&lt;a id="tab-link-body" class="tab-lin
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
