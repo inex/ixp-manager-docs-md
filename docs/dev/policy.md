@@ -81,7 +81,7 @@ Internally, we use the following approved development tools:
 
 1. [PHPStorm](https://www.jetbrains.com/phpstorm/) as the primary integrated development environment (IDE), including [Laravel Idea](https://plugins.jetbrains.com/plugin/13441-laravel-idea).
 2. [Visual Studio Code](https://code.visualstudio.com/) as a secondary IDE.
-3. AI-assisted development tools and IDE features within the JetBrains/PHPStorm ecosystem (Junie, Air, AI Assistant), and any local models.  
+3. AI-assisted development tools and IDE features within the JetBrains/PHPStorm ecosystem (Junie, Air, AI Assistant), Anthropic's Claude and any local models.  
 4. Command line editors (joe, nano, vi).
 5. [Laravel Herd](https://herd.laravel.com/), a native Laravel and PHP development environment for macOS. It includes PHP, Composer, NPM, Nginx, Redis, MySQL, SMTP catchers, etc.
 6. [TablePlus](https://tableplus.com/), a modern and native GUI tool for relational databases.
