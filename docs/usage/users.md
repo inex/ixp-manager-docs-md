@@ -125,6 +125,4 @@ The purpose of this is for both development and for support staff to replicate i
 
 ## Passwords and Password Hashing
 
-All passwords are stored as bcrypt with a cost >=10.
-
-Administrative users are unable to set a user's password. User's can set (and reset) their passwords via their *Profile* page or using the password reset functionality.
+This section has been moved to [Authentication | Passwords](./authentication.md#passwords)
