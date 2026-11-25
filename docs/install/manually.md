@@ -33,12 +33,14 @@ apt-get update
 apt-get dist-upgrade
 
 # ensure basic tools are installed
-apt-get install -yq ubuntu-minimal openssl wget net-tools
+apt-get install -yq ubuntu-minimal openssl wget curl net-tools lsb-release ca-certificates curl
 
 # We need PHP 8.4 for IXP Manager v7 and we need to get this from
 # Ondrej's super PPA:
-apt-get install -yq software-properties-common
-add-apt-repository -y ppa:ondrej/php
+curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+dpkg -i /tmp/debsuryorg-archive-keyring.deb
+sh -c 'echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list'
+apt-get update
 
 # Install the LAMP stack
 apt install -qy apache2 php8.4 php8.4-intl php8.4-rrd php8.4-cgi php8.4-cli \
@@ -46,7 +48,7 @@ apt install -qy apache2 php8.4 php8.4-intl php8.4-rrd php8.4-cgi php8.4-cli \
     mysql-client php8.4-mysql memcached snmp php8.4-mbstring php8.4-xml php8.4-gd        \
     php8.4-bcmath bgpq3 php8.4-memcache unzip php8.4-zip git php8.4-yaml                 \
     php8.4-ds libconfig-general-perl libnetaddr-ip-perl mrtg  libconfig-general-perl     \
-    libnetaddr-ip-perl rrdtool librrds-perl curl  
+    libnetaddr-ip-perl rrdtool librrds-perl
 ```
 
 As Ubuntu 24.04 LTS comes with PHP 8.3 installed, we need Ondřej Surý's excellent [Ubuntu PHP PPA](https://launchpad.net/~ondrej/+archive/ubuntu/php). Perhaps consider [buying him a pint](https://deb.sury.org/#donate)). 
@@ -188,7 +190,7 @@ Here is a sample virtual hosts file for IXP Manager (replace `{$IXPROOT}` as app
     ServerAdmin webmaster@localhost
     DocumentRoot ${IXPROOT}/public
     <Directory ${IXPROOT}/public>
-        Header Set X-Frame-Options "DENY"
+        Header Set X-Frame-Options "SAMEORIGIN"
         Options FollowSymLinks
         AllowOverride None
         Require all granted
