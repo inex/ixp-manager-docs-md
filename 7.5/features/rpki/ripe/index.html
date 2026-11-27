@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -2958,7 +2958,7 @@
 <p>RIPE provides CentOS7 RPMs for production builds but as we tend to use Ubuntu LTS for our servers, we will describe an installation using the generic builds here. You can read RIPE's <a href="https://github.com/RIPE-NCC/rpki-validator-3/wiki/RIPE-NCC-RPKI-Validator-3-Production">CentOS7 installation details here</a> and their <a href="https://github.com/RIPE-NCC/rpki-validator-3/wiki/Running-the-generic-builds">own generic install details here</a> (which are the ones we worked from for these Ubuntu 18.04 LTS instructions).</p>
 <p>We use a standard Ubuntu 18.04 installation (selecting the minimal virtual server option), 2 vCPUs, 2GB RAM, 10GB LVM hard drive.</p>
 <p>We will use a non-root user to run the daemons:</p>
-<div class="highlight"><pre><span></span><code>useradd<span class="w"> </span>-c<span class="w"> </span><span class="s1">'RIPE NCC RPKI Validator'</span><span class="w"> </span>-d<span class="w"> </span>/srv/ripe-rpki-validator<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>useradd<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;RIPE NCC RPKI Validator&#39;</span><span class="w"> </span>-d<span class="w"> </span>/srv/ripe-rpki-validator<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-m<span class="w"> </span>-s<span class="w"> </span>/bin/bash<span class="w"> </span>-u<span class="w"> </span><span class="m">1100</span><span class="w"> </span>ripe
 </code></pre></div>
 <p>Download and extract the latest production releases <a href="https://ftp.ripe.net/tools/rpki/validator3/prod/generic/">from here</a>:</p>
@@ -3034,7 +3034,7 @@ su<span class="w"> </span>-<span class="w"> </span>ripe
 <span class="s">Environment=JAVA_CMD=/usr/bin/java</span>
 <span class="s">ExecStart=/srv/ripe-rpki-validator/rpki-validator-3/rpki-validator-3.sh</span>
 
-<span class="s"># prevent restart in case there's a problem</span>
+<span class="s"># prevent restart in case there&#39;s a problem</span>
 <span class="s"># with the database or binding to socket</span>
 <span class="s">RestartPreventExitStatus=7</span>
 
@@ -3057,7 +3057,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;ENDL &gt;/etc/systemd/system/
 <span class="s">Environment=JAVA_CMD=/usr/bin/java</span>
 <span class="s">ExecStart=/srv/ripe-rpki-validator/rpki-rtr-server-3/rpki-rtr-server.sh</span>
 
-<span class="s"># prevent restart in case there's a problem</span>
+<span class="s"># prevent restart in case there&#39;s a problem</span>
 <span class="s"># with the database or binding to socket</span>
 <span class="s">RestartPreventExitStatus=7</span>
 
@@ -3187,10 +3187,10 @@ cat<span class="w"> </span>/var/log/syslog<span class="w"> </span><span class="p
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["tabs"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

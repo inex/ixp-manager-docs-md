@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3342,7 +3342,7 @@
 </ul>
 <p>Leave public access available, own your own data, ensure it's validity and advertise it!</p>
 <p>If you must disable public access but would still like to provide IX-F (or others) with access, you can set a static access key in your <code>.env</code> file such as:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_ACCESS_KEY="super-secret-access-key"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_ACCESS_KEY=&quot;super-secret-access-key&quot;
 </code></pre></div>
 <p>and then provide the URL in the format:</p>
 <div class="highlight"><pre><span></span><code>https://ixp.example.com/api/v4/member-export/ixf/1.0?access_key=super-secret-access-key
@@ -3365,104 +3365,104 @@
 </details>
 <p>For example, a switch object typically looks like:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"swi1-kcp1-2"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"colo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Equinix DB2 (Kilcarbery)"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dublin"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IE"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"pdb_facility_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">178</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Arista"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DCS-7280SR-48C6"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"software"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EOS 4.24.3M"</span>
+<span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;swi1-kcp1-2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;colo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Equinix DB2 (Kilcarbery)&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Dublin&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;country&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IE&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;pdb_facility_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">178</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;manufacturer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Arista&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DCS-7280SR-48C6&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;software&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EOS 4.24.3M&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>If, for example, you need to exclude the model and software version, you can add the following to your <code>.env</code> file:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="model|software"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH=&quot;model|software&quot;
 </code></pre></div>
 <p>which will yield:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"swi1-kcp1-2"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"colo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Equinix DB2 (Kilcarbery)"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dublin"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IE"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"pdb_facility_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">178</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Arista"</span>
+<span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;swi1-kcp1-2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;colo&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Equinix DB2 (Kilcarbery)&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Dublin&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;country&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IE&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;pdb_facility_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">178</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;manufacturer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Arista&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>As you can see, the configuration option is the set of identifiers you want to exclude (<code>model</code> and <code>software</code>) separated with the pipe symbol. Different combinations are possible - here are some examples:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="software"
-IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="model|software"
-IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH=&quot;software&quot;
+IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH=&quot;model|software&quot;
+IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH=&quot;city|model|software&quot;
 </code></pre></div>
 <p>You <strong>should not</strong> exclude the <code>id</code> as these is referred to in the member interface list.</p>
 <p>You can exclude detail for the IXP object:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"shortname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INEX LAN1"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Internet Neutral Exchange Association Limited by Guarantee"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IE"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https:\/\/www.inex.ie\/"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"peeringdb_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"ixf_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"ixp_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"support_email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"operations@example.com"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"support_contact_hours"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"emergency_email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"operations@example.com"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"emergency_contact_hours"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24x7"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"billing_contact_hours"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8x5"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"billing_email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accounts@example.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;shortname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INEX LAN1&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Internet Neutral Exchange Association Limited by Guarantee&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;country&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IE&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https:\/\/www.inex.ie\/&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;peeringdb_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ixf_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ixp_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;support_email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;operations@example.com&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;support_contact_hours&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;24x7&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;emergency_email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;operations@example.com&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;emergency_contact_hours&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;24x7&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;billing_contact_hours&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8x5&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;billing_email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;accounts@example.com&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>with the option:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_IXP="name|url"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_IXP=&quot;name|url&quot;
 </code></pre></div>
 <p>You <strong>should not</strong> exclude any of the IDs (<code>peeringdb_id</code>, <code>ixf_id</code> and <code>ixp_id</code>) as these is referred to else where in the document and required externally when using the data.</p>
 <p>You can exclude member detail:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"asnum"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"member_since"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2009-01-13T00:00:00Z"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http:\/\/www.pch.net\/"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Packet Clearing House DNS"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"peering_policy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"member_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"peering"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;asnum&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;member_since&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2009-01-13T00:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http:\/\/www.pch.net\/&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Packet Clearing House DNS&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;peering_policy&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;open&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;member_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;peering&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>with the option:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_MEMBER="peering_policy|member_type"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_MEMBER=&quot;peering_policy|member_type&quot;
 </code></pre></div>
 <p>And finally, you can include member VLAN/protocol detail:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">"ipv4"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"185.6.36.60"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"as_macro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AS-PCH"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"routeserver"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mac_addresses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">"00:xx:yy:11:22:33"</span>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;ipv4&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;185.6.36.60&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;as_macro&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AS-PCH&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;routeserver&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;mac_addresses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">&quot;00:xx:yy:11:22:33&quot;</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"max_prefix"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
+<span class="w">    </span><span class="nt">&quot;max_prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
 <span class="p">},</span>
-<span class="nt">"ipv6"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2001:7f8:18::60"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"as_macro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AS-PCH"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"routeserver"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"mac_addresses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">"00:xx:yy:11:22:33"</span>
+<span class="nt">&quot;ipv6&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2001:7f8:18::60&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;as_macro&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AS-PCH&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;routeserver&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;mac_addresses&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">&quot;00:xx:yy:11:22:33&quot;</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"max_prefix"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
+<span class="w">    </span><span class="nt">&quot;max_prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>with the option:</p>
-<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_INTINFO="mac_addresses|routeserver"
+<div class="highlight"><pre><span></span><code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_INTINFO=&quot;mac_addresses|routeserver&quot;
 </code></pre></div>
 <p>Please note that the <code>IXP_API_JSONEXPORTSCHEMA_EXCLUDE_INTINFO</code> affects <strong>both</strong> the ipv4 and ipv6 clauses.</p>
 <h3 id="excluding-members">Excluding Members<a class="headerlink" href="#excluding-members" title="Permanent link"></a></h3>
 <p>You can exclude members by ASN or by <a href="../../usage/customer-tags/">tag</a> by setting the following <code>.env</code> option:</p>
 <div class="highlight"><pre><span></span><code># Exclude members with certain AS numbers
-# IXP_API_JSONEXPORTSCHEMA_EXCLUDE_ASNUM="65001|65002|65003"
+# IXP_API_JSONEXPORTSCHEMA_EXCLUDE_ASNUM=&quot;65001|65002|65003&quot;
 
 # Exclude members with certain tags
-# IXP_API_JSONEXPORTSCHEMA_EXCLUDE_TAGS="tag1|tag2"
+# IXP_API_JSONEXPORTSCHEMA_EXCLUDE_TAGS=&quot;tag1|tag2&quot;
 </code></pre></div>
 <p>The following are enabled by default to prevent exporting test customers:</p>
 <div class="highlight"><pre><span></span><code># Exclude documentation ASNs (64496 - 64511, 65536 - 65551)
@@ -3473,15 +3473,15 @@ IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
 </code></pre></div>
 <h3 id="including-ixp-manager-specific-data">Including IXP Manager Specific Data<a class="headerlink" href="#including-ixp-manager-specific-data" title="Permanent link"></a></h3>
 <p>If you pass <code>withtags=1</code> as a parameter to the URL endpoint, then you will get an extra section in each member section:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">"ixp_manager"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"exampletag1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Example Tag #1"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"exampletag2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Example Tag #2"</span>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;ixp_manager&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;exampletag1&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example Tag #1&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;exampletag2&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example Tag #2&quot;</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"in_manrs"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"is_reseller"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"is_resold"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"resold_via_asn"</span><span class="p">:</span><span class="w"> </span><span class="mi">65501</span>
+<span class="w">    </span><span class="nt">&quot;in_manrs&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;is_reseller&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;is_resold&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;resold_via_asn&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">65501</span>
 <span class="p">},</span>
 </code></pre></div>
 <p>As you can see:</p>
@@ -3494,7 +3494,7 @@ IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
 <h2 id="example-member-lists">Example: Member Lists<a class="headerlink" href="#example-member-lists" title="Permanent link"></a></h2>
 <p>A common requirement of IXPs is to create a public member list on their official website. This can be done with the IX-F Member Export quite easily. The below HTML and JavaScript is a way to do it with INEX's endpoint. There's a <a href="https://jsfiddle.net/barryo/2tzuypf9/">live JSFiddle which demonstrates this also</a> - <a href="https://jsfiddle.net/barryo/2tzuypf9/">https://jsfiddle.net/barryo/2tzuypf9/</a>.</p>
 <p>The HTML requires just a table with a placeholder and an <code>id</code> on the <code>body</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"table table-bordered"</span> <span class="na">style</span><span class="o">=</span><span class="s">"margin: 10px"</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;table table-bordered&quot;</span> <span class="na">style</span><span class="o">=</span><span class="s">&quot;margin: 10px&quot;</span><span class="p">&gt;</span>
  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Company<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
@@ -3502,9 +3502,9 @@ IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Connections<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
- <span class="p">&lt;</span><span class="nt">tbody</span> <span class="na">id</span><span class="o">=</span><span class="s">"list-members"</span><span class="p">&gt;</span>
+ <span class="p">&lt;</span><span class="nt">tbody</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;list-members&quot;</span><span class="p">&gt;</span>
      <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
-         <span class="p">&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>Please wait, loading...<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+         <span class="p">&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">&quot;3&quot;</span><span class="p">&gt;</span>Please wait, loading...<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
      <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
@@ -3518,20 +3518,20 @@ IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
 
 <span class="kd">function</span><span class="w"> </span><span class="nx">prettySpeeds</span><span class="p">(</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">switch</span><span class="p">(</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">10</span><span class="o">:</span><span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="s2">"10Mb"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">100</span><span class="o">:</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s2">"100Mb"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">1000</span><span class="o">:</span><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="s2">"1Gb"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">10000</span><span class="o">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">"10Gb"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">40000</span><span class="o">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">"40Gb"</span><span class="p">;</span>
-<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">100000</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">"100Gb"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">10</span><span class="o">:</span><span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;10Mb&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">100</span><span class="o">:</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;100Mb&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">1000</span><span class="o">:</span><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;1Gb&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">10000</span><span class="o">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;10Gb&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">40000</span><span class="o">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;40Gb&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">100000</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;100Gb&quot;</span><span class="p">;</span>
 <span class="w">        </span><span class="k">default</span><span class="o">:</span><span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="nx">s</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="nx">$</span><span class="p">.</span><span class="nx">getJSON</span><span class="p">(</span><span class="w"> </span><span class="s2">"https://www.inex.ie/ixp/api/v4/member-export/ixf/0.7"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">$</span><span class="p">.</span><span class="nx">getJSON</span><span class="p">(</span><span class="w"> </span><span class="s2">&quot;https://www.inex.ie/ixp/api/v4/member-export/ixf/0.7&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">      </span><span class="c1">// sort by name</span>
-<span class="w">    </span><span class="nx">json</span><span class="p">[</span><span class="w"> </span><span class="s1">'member_list'</span><span class="w"> </span><span class="p">].</span><span class="nx">sort</span><span class="p">(</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">json</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;member_list&#39;</span><span class="w"> </span><span class="p">].</span><span class="nx">sort</span><span class="p">(</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">nameA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">();</span><span class="w"> </span><span class="c1">// ignore upper and lowercase</span>
 <span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">nameB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">();</span><span class="w"> </span><span class="c1">// ignore upper and lowercase</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">nameA</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">nameB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3544,36 +3544,36 @@ IXP_API_JSONEXPORTSCHEMA_EXCLUDE_SWITCH="city|model|software"
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
 <span class="w">    </span><span class="p">});</span>
 
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">;</span>
 
-<span class="w">    </span><span class="nx">$</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="w"> </span><span class="nx">json</span><span class="p">[</span><span class="w"> </span><span class="s1">'member_list'</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="nx">member</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">$</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="w"> </span><span class="nx">json</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;member_list&#39;</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="nx">member</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nx">html</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="sb">`&lt;tr&gt;</span>
 <span class="sb">                     &lt;td&gt;</span>
-<span class="sb">                         &lt;a target="_blank" href="</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">url</span><span class="si">}</span><span class="sb">"&gt;</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">&lt;/a&gt;</span>
+<span class="sb">                         &lt;a target=&quot;_blank&quot; href=&quot;</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">url</span><span class="si">}</span><span class="sb">&quot;&gt;</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">&lt;/a&gt;</span>
 <span class="sb">                     &lt;/td&gt;</span>
 <span class="sb">                     &lt;td&gt;</span>
-<span class="sb">                         &lt;a target="_blank"</span>
-<span class="sb">                             href="http://www.ripe.net/perl/whois?searchtext=</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">asnum</span><span class="si">}</span><span class="sb">&amp;form_type=simple"&gt;</span>
+<span class="sb">                         &lt;a target=&quot;_blank&quot;</span>
+<span class="sb">                             href=&quot;http://www.ripe.net/perl/whois?searchtext=</span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">asnum</span><span class="si">}</span><span class="sb">&amp;form_type=simple&quot;&gt;</span>
 <span class="sb">                             </span><span class="si">${</span><span class="nx">member</span><span class="p">.</span><span class="nx">asnum</span><span class="si">}</span>
 <span class="sb">                         &lt;/a&gt;</span>
 <span class="sb">                     &lt;/td&gt;`</span><span class="p">;</span>
 
-<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">connection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
-<span class="w">        </span><span class="nx">$</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="w"> </span><span class="nx">member</span><span class="p">[</span><span class="w"> </span><span class="s1">'connection_list'</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="nx">conn</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">'if_list'</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">){</span>
-<span class="w">                  </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">'if_list'</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="o">+</span><span class="w"> </span><span class="s1">'*'</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">connection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">$</span><span class="p">.</span><span class="nx">each</span><span class="p">(</span><span class="w"> </span><span class="nx">member</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;connection_list&#39;</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="nx">conn</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;if_list&#39;</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">){</span>
+<span class="w">                  </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;if_list&#39;</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="o">+</span><span class="w"> </span><span class="s1">&#39;*&#39;</span>
 <span class="w">            </span><span class="p">}</span>
-<span class="w">            </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">prettySpeeds</span><span class="p">(</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">'if_list'</span><span class="w"> </span><span class="p">][</span><span class="mf">0</span><span class="p">].</span><span class="nx">if_speed</span><span class="w"> </span><span class="p">);</span>
+<span class="w">            </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">prettySpeeds</span><span class="p">(</span><span class="w"> </span><span class="nx">conn</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;if_list&#39;</span><span class="w"> </span><span class="p">][</span><span class="mf">0</span><span class="p">].</span><span class="nx">if_speed</span><span class="w"> </span><span class="p">);</span>
 
-<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="nx">member</span><span class="p">[</span><span class="w"> </span><span class="s1">'connection_list'</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">)){</span>
-<span class="w">              </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s2">" + "</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="nx">member</span><span class="p">[</span><span class="w"> </span><span class="s1">&#39;connection_list&#39;</span><span class="w"> </span><span class="p">].</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">)){</span>
+<span class="w">              </span><span class="nx">connection</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s2">&quot; + &quot;</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">});</span>
 
 <span class="w">        </span><span class="nx">html</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="sb">`&lt;td&gt;</span><span class="si">${</span><span class="nx">connection</span><span class="si">}</span><span class="sb">&lt;/td&gt;&lt;/tr&gt;\n`</span><span class="p">;</span>
 <span class="w">    </span><span class="p">});</span>
 
-<span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="w"> </span><span class="s2">"#list-members"</span><span class="w"> </span><span class="p">).</span><span class="nx">html</span><span class="p">(</span><span class="nx">html</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="w"> </span><span class="s2">&quot;#list-members&quot;</span><span class="w"> </span><span class="p">).</span><span class="nx">html</span><span class="p">(</span><span class="nx">html</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
 <p>The end result is a table that looks like:</p>
@@ -3694,10 +3694,10 @@ Afilias             | 12041       | 1Gb                |
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3121,11 +3121,11 @@
 <h2 id="duplicating-the-database">Duplicating the Database<a class="headerlink" href="#duplicating-the-database" title="Permanent link"></a></h2>
 <p>As we're installing in parallel, we want to duplicate the database.</p>
 <p>When granting permissions on the new database, use your existing IXP Manager database credentials for ease of configuration.</p>
-<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>-e<span class="w"> </span><span class="s1">'CREATE DATABASE ixp4 CHARACTER SET = "utf8mb4" COLLATE = "utf8mb4_unicode_ci";'</span>
+<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;CREATE DATABASE ixp4 CHARACTER SET = &quot;utf8mb4&quot; COLLATE = &quot;utf8mb4_unicode_ci&quot;;&#39;</span>
 
 mysqldump<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>ixp<span class="w"> </span><span class="p">|</span><span class="w"> </span>mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>ixp4
 
-mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>-e<span class="w"> </span><span class="s1">'GRANT ALL ON ixp4.* TO `ixp`@`localhost` IDENTIFIED BY "YYY";'</span>
+mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-pXXX<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;GRANT ALL ON ixp4.* TO `ixp`@`localhost` IDENTIFIED BY &quot;YYY&quot;;&#39;</span>
 
 <span class="c1"># and test:</span>
 mysql<span class="w"> </span>-u<span class="w"> </span>ixp<span class="w"> </span>-pYYY<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>ixp4
@@ -3198,14 +3198,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>utils:convert-plaintex
 <p><strong>It is strongly recommended you copy your existing files and do this in parallel or, at least keep a backup.</strong> Also, stop the MRTG daemon before starting.</p>
 <h3 id="performing-the-migration">Performing the Migration<a class="headerlink" href="#performing-the-migration" title="Permanent link"></a></h3>
 <p>First, you'll need to update your local configuration in <code>.env</code> by setting something like:</p>
-<div class="highlight"><pre><span></span><code>GRAPHER_BACKENDS="mrtg"
-GRAPHER_BACKEND_MRTG_LOGDIR="/path/to/new/mrtg/data"
-GRAPHER_BACKEND_MRTG_WORKDIR="/path/to/new/mrtg/data"
+<div class="highlight"><pre><span></span><code>GRAPHER_BACKENDS=&quot;mrtg&quot;
+GRAPHER_BACKEND_MRTG_LOGDIR=&quot;/path/to/new/mrtg/data&quot;
+GRAPHER_BACKEND_MRTG_WORKDIR=&quot;/path/to/new/mrtg/data&quot;
 GRAPHER_CACHE_ENABLED=true
 </code></pre></div>
 <p>See the <a href="../../grapher/introduction/">Grapher</a> documentation for full details of what these mean.</p>
 <p>You'll then need to migrate all your MRTG files to the new naming scheme. Run the commands below twice. Once to verify the output and a second time piped to sh (<code>| sh</code>) to actually execute the commands.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># set a variable for what will become the 'old' files for convenience</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># set a variable for what will become the &#39;old&#39; files for convenience</span>
 <span class="nv">OLDMRTG</span><span class="o">=</span>/srv/old-mrtg
 
 <span class="c1"># position ourselves in the IXP Manager root directory</span>
@@ -3217,20 +3217,20 @@ service<span class="w"> </span>mrtg<span class="w"> </span>stop<span class="w"> 
 <span class="c1"># Migrate IXP graphs.</span>
 <span class="c1">#</span>
 <span class="c1"># In v3 of IXP Manager, the name of this was set by a database</span>
-<span class="c1"># parameter in the IXP table called 'aggregate graph name'.</span>
+<span class="c1"># parameter in the IXP table called &#39;aggregate graph name&#39;.</span>
 <span class="c1"># You will be able to spot it in the old MRTG files where the</span>
-<span class="c1"># old IXP file is named something like: 'ixp_peering-XXXXX-bits.log'.</span>
-<span class="c1"># The 'XXXXXX' bit is the aggregate name you need to replace in the below:</span>
+<span class="c1"># old IXP file is named something like: &#39;ixp_peering-XXXXX-bits.log&#39;.</span>
+<span class="c1"># The &#39;XXXXXX&#39; bit is the aggregate name you need to replace in the below:</span>
 php<span class="w"> </span>artisan<span class="w"> </span>grapher:backend:mrtg:upgrade<span class="w"> </span>mv<span class="w"> </span>-L<span class="w"> </span><span class="nv">$OLDMRTG</span><span class="w"> </span>-X<span class="w"> </span>--agg-name<span class="o">=</span>XXXXXX
 php<span class="w"> </span>artisan<span class="w"> </span>grapher:backend:mrtg:upgrade<span class="w"> </span>mv<span class="w"> </span>-L<span class="w"> </span><span class="nv">$OLDMRTG</span><span class="w"> </span>-X<span class="w"> </span>--agg-name<span class="o">=</span>XXXXXX<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 
 <span class="c1"># Migrate infrastructure graphs.</span>
 <span class="c1">#</span>
 <span class="c1"># In v3 of IXP Manager, the name of this was set by a database</span>
-<span class="c1"># parameter in the infrastructure table called 'aggregate graph name'.</span>
+<span class="c1"># parameter in the infrastructure table called &#39;aggregate graph name&#39;.</span>
 <span class="c1"># You will be able to spot it in the old MRTG files where the</span>
-<span class="c1"># old IXP file is named something like: 'ixp_peering-XXXXX-bits.log'.</span>
-<span class="c1"># The 'XXXXXX' bit is the aggregate name you need to replace in the below:</span>
+<span class="c1"># old IXP file is named something like: &#39;ixp_peering-XXXXX-bits.log&#39;.</span>
+<span class="c1"># The &#39;XXXXXX&#39; bit is the aggregate name you need to replace in the below:</span>
 php<span class="w"> </span>artisan<span class="w"> </span>grapher:backend:mrtg:upgrade<span class="w"> </span>mv<span class="w"> </span>-L<span class="w"> </span><span class="nv">$OLDMRTG</span><span class="w"> </span>-I
 php<span class="w"> </span>artisan<span class="w"> </span>grapher:backend:mrtg:upgrade<span class="w"> </span>mv<span class="w"> </span>-L<span class="w"> </span><span class="nv">$OLDMRTG</span><span class="w"> </span>-I<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 
@@ -3271,12 +3271,12 @@ service<span class="w"> </span>mrtg<span class="w"> </span>start<span class="w">
 <h2 id="peer-to-peer-sflow-changes">Peer to Peer / sflow Changes<a class="headerlink" href="#peer-to-peer-sflow-changes" title="Permanent link"></a></h2>
 <p>The previous version of IXP Manager used a script called <code>sflow-graph.php</code> which was installed on the sflow server to create graphs on demand. IXP Manager v4 does not use this but pulls the required RRD files directly.</p>
 <p>If you have this on the same server or can expose it using NFS for example, then set the path accordingly in <code>.env</code>:</p>
-<div class="highlight"><pre><span></span><code>GRAPHER_BACKEND_SFLOW_ROOT="/srv/ixpmatrix"
+<div class="highlight"><pre><span></span><code>GRAPHER_BACKEND_SFLOW_ROOT=&quot;/srv/ixpmatrix&quot;
 </code></pre></div>
 <p>If you have implemented this via a web server on the sflow server (as we typically do at INEX), then you need to expose the RRD data directory to IXP Manager using an Apache config such as:</p>
 <div class="highlight"><pre><span></span><code>Alias /grapher-sflow /srv/ixpmatrix
 
-&lt;Directory "/srv/ixpmatrix"&gt;
+&lt;Directory &quot;/srv/ixpmatrix&quot;&gt;
     Options None
     AllowOverride None
     &lt;RequireAny&gt;
@@ -3286,7 +3286,7 @@ service<span class="w"> </span>mrtg<span class="w"> </span>start<span class="w">
 &lt;/Directory&gt;
 </code></pre></div>
 <p>and update <code>.env</code> for this with something like:</p>
-<div class="highlight"><pre><span></span><code>GRAPHER_BACKEND_SFLOW_ROOT="http://www.example.com/grapher-sflow"
+<div class="highlight"><pre><span></span><code>GRAPHER_BACKEND_SFLOW_ROOT=&quot;http://www.example.com/grapher-sflow&quot;
 </code></pre></div>
 
 
@@ -3400,10 +3400,10 @@ service<span class="w"> </span>mrtg<span class="w"> </span>start<span class="w">
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

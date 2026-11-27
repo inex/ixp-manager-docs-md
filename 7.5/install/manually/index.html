@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3272,12 +3272,14 @@ apt-get<span class="w"> </span>update
 apt-get<span class="w"> </span>dist-upgrade
 
 <span class="c1"># ensure basic tools are installed</span>
-apt-get<span class="w"> </span>install<span class="w"> </span>-yq<span class="w"> </span>ubuntu-minimal<span class="w"> </span>openssl<span class="w"> </span>wget<span class="w"> </span>net-tools
+apt-get<span class="w"> </span>install<span class="w"> </span>-yq<span class="w"> </span>ubuntu-minimal<span class="w"> </span>openssl<span class="w"> </span>wget<span class="w"> </span>curl<span class="w"> </span>net-tools<span class="w"> </span>lsb-release<span class="w"> </span>ca-certificates<span class="w"> </span>curl
 
 <span class="c1"># We need PHP 8.4 for IXP Manager v7 and we need to get this from</span>
-<span class="c1"># Ondrej's super PPA:</span>
-apt-get<span class="w"> </span>install<span class="w"> </span>-yq<span class="w"> </span>software-properties-common
-add-apt-repository<span class="w"> </span>-y<span class="w"> </span>ppa:ondrej/php
+<span class="c1"># Ondrej&#39;s super PPA:</span>
+curl<span class="w"> </span>-sSLo<span class="w"> </span>/tmp/debsuryorg-archive-keyring.deb<span class="w"> </span>https://packages.sury.org/debsuryorg-archive-keyring.deb
+dpkg<span class="w"> </span>-i<span class="w"> </span>/tmp/debsuryorg-archive-keyring.deb
+sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;echo &quot;deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main&quot; &gt; /etc/apt/sources.list.d/php.list&#39;</span>
+apt-get<span class="w"> </span>update
 
 <span class="c1"># Install the LAMP stack</span>
 apt<span class="w"> </span>install<span class="w"> </span>-qy<span class="w"> </span>apache2<span class="w"> </span>php8.4<span class="w"> </span>php8.4-intl<span class="w"> </span>php8.4-rrd<span class="w"> </span>php8.4-cgi<span class="w"> </span>php8.4-cli<span class="w"> </span><span class="se">\</span>
@@ -3285,7 +3287,7 @@ apt<span class="w"> </span>install<span class="w"> </span>-qy<span class="w"> </
 <span class="w">    </span>mysql-client<span class="w"> </span>php8.4-mysql<span class="w"> </span>memcached<span class="w"> </span>snmp<span class="w"> </span>php8.4-mbstring<span class="w"> </span>php8.4-xml<span class="w"> </span>php8.4-gd<span class="w">        </span><span class="se">\</span>
 <span class="w">    </span>php8.4-bcmath<span class="w"> </span>bgpq3<span class="w"> </span>php8.4-memcache<span class="w"> </span>unzip<span class="w"> </span>php8.4-zip<span class="w"> </span>git<span class="w"> </span>php8.4-yaml<span class="w">                 </span><span class="se">\</span>
 <span class="w">    </span>php8.4-ds<span class="w"> </span>libconfig-general-perl<span class="w"> </span>libnetaddr-ip-perl<span class="w"> </span>mrtg<span class="w">  </span>libconfig-general-perl<span class="w">     </span><span class="se">\</span>
-<span class="w">    </span>libnetaddr-ip-perl<span class="w"> </span>rrdtool<span class="w"> </span>librrds-perl<span class="w"> </span>curl<span class="w">  </span>
+<span class="w">    </span>libnetaddr-ip-perl<span class="w"> </span>rrdtool<span class="w"> </span>librrds-perl
 </code></pre></div>
 <p>As Ubuntu 24.04 LTS comes with PHP 8.3 installed, we need Ondřej Surý's excellent <a href="https://launchpad.net/~ondrej/+archive/ubuntu/php">Ubuntu PHP PPA</a>. Perhaps consider <a href="https://deb.sury.org/#donate">buying him a pint</a>). </p>
 <h3 id="get-the-ixp-manager-source">Get the IXP Manager Source<a class="headerlink" href="#get-the-ixp-manager-source" title="Permanent link"></a></h3>
@@ -3311,8 +3313,8 @@ php<span class="w"> </span>artisan<span class="w"> </span>key:generate
 </code></pre></div>
 <h2 id="database-setup">Database Setup<a class="headerlink" href="#database-setup" title="Permanent link"></a></h2>
 <p>Use whatever means you like to create a database and user for IXP Manager. For example:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'&lt;pick a password!&gt;'</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;&lt;pick a password!&gt;&#39;</span><span class="p">;</span>
 <span class="k">GRANT</span><span class="w"> </span><span class="k">SUPER</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="p">;</span>
 <span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n n-Quoted">`ixpmanager`</span><span class="nv">@`localhost`</span><span class="p">;</span>
 <span class="k">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
@@ -3337,16 +3339,16 @@ DB_PASSWORD=&lt;the password you picked above!&gt;
 <p>First, create the password for the initial admin user. The following will create a secure random password and set a bash environment variable so it can be used by the set-up wizard:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 <span class="nb">source</span><span class="w"> </span>.env
-<span class="nv">IXPM_ADMIN_PW</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">IXPM_ADMIN_PW</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
 <span class="nb">echo</span><span class="w"> </span>Your<span class="w"> </span>password<span class="w"> </span>is:<span class="w"> </span><span class="nv">$IXPM_ADMIN_PW</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">IXP_SETUP_ADMIN_PASSWORD</span><span class="o">=</span><span class="nv">$IXPM_ADMIN_PW</span>
 </code></pre></div>
 <p>Then run the following:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>ixp-manager:setup-wizard<span class="w"> </span>--ixp-shortname<span class="o">=</span><span class="s2">"&lt;ixp&gt;"</span><span class="w">   </span><span class="se">\</span>
-<span class="w">  </span>--admin-name<span class="o">=</span><span class="s2">"&lt;Your Name&gt;"</span><span class="w">                                   </span><span class="se">\</span>
-<span class="w">  </span>--admin-username<span class="o">=</span><span class="s2">"&lt;Your Desired Username&gt;"</span><span class="w">                   </span><span class="se">\</span>
-<span class="w">  </span>--admin-email<span class="o">=</span><span class="s2">"&lt;Your Email&gt;"</span><span class="w">                                 </span><span class="se">\</span>
-<span class="w">  </span>--asn<span class="o">=</span><span class="s2">"&lt;your IXP's asn&gt;"</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>ixp-manager:setup-wizard<span class="w"> </span>--ixp-shortname<span class="o">=</span><span class="s2">&quot;&lt;ixp&gt;&quot;</span><span class="w">   </span><span class="se">\</span>
+<span class="w">  </span>--admin-name<span class="o">=</span><span class="s2">&quot;&lt;Your Name&gt;&quot;</span><span class="w">                                   </span><span class="se">\</span>
+<span class="w">  </span>--admin-username<span class="o">=</span><span class="s2">&quot;&lt;Your Desired Username&gt;&quot;</span><span class="w">                   </span><span class="se">\</span>
+<span class="w">  </span>--admin-email<span class="o">=</span><span class="s2">&quot;&lt;Your Email&gt;&quot;</span><span class="w">                                 </span><span class="se">\</span>
+<span class="w">  </span>--asn<span class="o">=</span><span class="s2">&quot;&lt;your IXP&#39;s asn&gt;&quot;</span><span class="w"> </span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -3373,7 +3375,7 @@ chmod<span class="w"> </span>-R<span class="w"> </span>u+rwX<span class="w">    
 <span class="w">    </span><span class="nb">ServerAdmin</span><span class="w"> </span>webmaster@localhost
 <span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span>${IXPROOT}/public
 <span class="w">    </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">${IXPROOT}/public</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nb">Header</span><span class="w"> </span>Set<span class="w"> </span>X-Frame-Options<span class="w"> </span><span class="s2">"DENY"</span>
+<span class="w">        </span><span class="nb">Header</span><span class="w"> </span>Set<span class="w"> </span>X-Frame-Options<span class="w"> </span><span class="s2">&quot;SAMEORIGIN&quot;</span>
 <span class="w">        </span><span class="nb">Options</span><span class="w"> </span>FollowSymLinks
 <span class="w">        </span><span class="nb">AllowOverride</span><span class="w"> </span><span class="k">None</span>
 <span class="w">        </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>granted
@@ -3422,7 +3424,7 @@ service<span class="w"> </span>apache2<span class="w"> </span>restart
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 12, 2026 08:25:11 UTC">May 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 25, 2026 13:01:48 UTC">November 25, 2026</span>
   </span>
 
     
@@ -3514,10 +3516,10 @@ service<span class="w"> </span>apache2<span class="w"> </span>restart
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3013,7 +3013,7 @@ chmod<span class="w"> </span>-R<span class="w"> </span>ug+rwX<span class="w"> </
 </li>
 <li>
 <p>Enable maintenance mode:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span><span class="nv">$IXPROOT</span>/artisan<span class="w"> </span>down<span class="w"> </span>--message<span class="o">=</span><span class="s1">'Please wait, currently upgrading...'</span>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span><span class="nv">$IXPROOT</span>/artisan<span class="w"> </span>down<span class="w"> </span>--message<span class="o">=</span><span class="s1">&#39;Please wait, currently upgrading...&#39;</span>
 </code></pre></div>
 </li>
 <li>
@@ -3029,15 +3029,15 @@ git<span class="w"> </span>checkout<span class="w"> </span>v5.x.y
 <p>Install latest required libraries from composer <a href="#updating-composer-dependencies"><strong>(see notes below)</strong></a>. Note that composer may be in different locations.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># This assumes composer is in the IXP Manager install directory.</span>
 <span class="c1"># (Typical for IXP Manager on Ubuntu 18.04):</span>
-sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
-<span class="s2">    &amp;&amp; php ./composer.phar install --no-dev --prefer-dist"</span>
+sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    &amp;&amp; php ./composer.phar install --no-dev --prefer-dist&quot;</span>
 
 <span class="c1"># OR:</span>
 
 <span class="c1"># This assumes composer is installed globally.</span>
 <span class="c1"># (Typical for IXP Manager on Ubuntu 20.04):</span>
-sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
-<span class="s2">    &amp;&amp; composer install --no-dev --prefer-dist"</span>
+sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    &amp;&amp; composer install --no-dev --prefer-dist&quot;</span>
 </code></pre></div>
 </li>
 <li>
@@ -3111,13 +3111,13 @@ chown<span class="w"> </span>-R<span class="w"> </span><span class="nv">$MY_WWW_
 chmod<span class="w"> </span>-R<span class="w"> </span>ug+rwX<span class="w"> </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span>/<span class="o">{</span>bootstrap/cache,composer.lock,storage,vendor<span class="o">}</span>
 
 <span class="c1"># update composer packages</span>
-sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
-<span class="s2">    &amp;&amp; php ./composer.phar install --prefer-dist --no-dev"</span>
+sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> \</span>
+<span class="s2">    &amp;&amp; php ./composer.phar install --prefer-dist --no-dev&quot;</span>
 </code></pre></div>
 <p>NB: If composer is not managed by your package management system, you should keep it up to date via the following (using the same definitions from the composer update example above):</p>
 <div class="highlight"><pre><span></span><code>chown<span class="w"> </span>-R<span class="w"> </span><span class="nv">$MY_WWW_USER</span>:<span class="w"> </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span>/composer.phar
 chmod<span class="w"> </span>-R<span class="w"> </span>u+rwx<span class="w"> </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span>/composer.phar
-sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> &amp;&amp; php ./composer.phar selfupdate"</span>
+sudo<span class="w"> </span>-u<span class="w"> </span><span class="nv">$MY_WWW_USER</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;HOME=</span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2">/storage &amp;&amp; cd </span><span class="si">${</span><span class="nv">IXPROOT</span><span class="si">}</span><span class="s2"> &amp;&amp; php ./composer.phar selfupdate&quot;</span>
 </code></pre></div>
 <h2 id="correcting-database-issues-verifying-your-schema">Correcting Database Issues / Verifying Your Schema<a class="headerlink" href="#correcting-database-issues-verifying-your-schema" title="Permanent link"></a></h2>
 <p>Because of the manual process of database updates, it is possible your database schema may fall out of sync.</p>
@@ -3255,10 +3255,10 @@ systemctl<span class="w"> </span>restart<span class="w"> </span>memcached.servic
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

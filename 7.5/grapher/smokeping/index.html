@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3474,9 +3474,9 @@ host = 185.6.36.6
 <li><code>probe</code>: the probe to use when measuring latency to the target. Defaults for <code>FPing</code> for IPv4 and <code>FPing6</code> for IPv6.</li>
 </ul>
 <p>An example of changing these parameters is:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--data<span class="w"> </span><span class="s2">"backend=smokeping&amp;protocol=ipv4&amp;vlanid=10&amp;level=%2B%2B&amp;probe=MyPing"</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/x-www-form-urlencoded"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: my-ixp-manager-api-key"</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--data<span class="w"> </span><span class="s2">&quot;backend=smokeping&amp;protocol=ipv4&amp;vlanid=10&amp;level=%2B%2B&amp;probe=MyPing&quot;</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/x-www-form-urlencoded&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: my-ixp-manager-api-key&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>https://ixpexample.com/admin/api/v4/grapher/config
 </code></pre></div>
 <h3 id="templates-skinning">Templates / Skinning<a class="headerlink" href="#templates-skinning" title="Permanent link"></a></h3>
@@ -3500,13 +3500,13 @@ cp<span class="w"> </span>resources/views/services/grapher/smokeping/default.foi
 <h3 id="generating-updating-targets">Generating / Updating Targets<a class="headerlink" href="#generating-updating-targets" title="Permanent link"></a></h3>
 <p>At INEX, we would use a script <a href="https://github.com/inex/IXP-Manager/tree/main/tools/runtime/smokeping">such as this one which is bundled with IXP Manager</a> to (re)generate our targets by cron and update Smokeping if necessary.</p>
 <p>To use this script yourself, you just need to copy it to the appropriate Smokeping server and edit the first few lines:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">KEY</span><span class="o">=</span><span class="s2">"my-ixp-manager-api-key"</span>
-<span class="nv">URL</span><span class="o">=</span><span class="s2">"https://ixp.example.com/admin/api/v4/grapher/config?backend=smokeping"</span>
-<span class="nv">ETCPATH</span><span class="o">=</span><span class="s2">"/etc/smokeping"</span>
-<span class="nv">SMOKEPING</span><span class="o">=</span><span class="s2">"/usr/bin/smokeping"</span>
-<span class="nv">SMOKEPING_RELOAD</span><span class="o">=</span><span class="s2">"/etc/rc.d/smokeping reload"</span>
-<span class="nv">VLANS</span><span class="o">=</span><span class="s2">"1 2"</span>
-<span class="nv">PROTOCOLS</span><span class="o">=</span><span class="s2">"ipv4 ipv6"</span>
+<div class="highlight"><pre><span></span><code><span class="nv">KEY</span><span class="o">=</span><span class="s2">&quot;my-ixp-manager-api-key&quot;</span>
+<span class="nv">URL</span><span class="o">=</span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/grapher/config?backend=smokeping&quot;</span>
+<span class="nv">ETCPATH</span><span class="o">=</span><span class="s2">&quot;/etc/smokeping&quot;</span>
+<span class="nv">SMOKEPING</span><span class="o">=</span><span class="s2">&quot;/usr/bin/smokeping&quot;</span>
+<span class="nv">SMOKEPING_RELOAD</span><span class="o">=</span><span class="s2">&quot;/etc/rc.d/smokeping reload&quot;</span>
+<span class="nv">VLANS</span><span class="o">=</span><span class="s2">&quot;1 2&quot;</span>
+<span class="nv">PROTOCOLS</span><span class="o">=</span><span class="s2">&quot;ipv4 ipv6&quot;</span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -3540,7 +3540,7 @@ title = IXP Infra 1 :: Peering VLAN 1
 <div class="highlight"><pre><span></span><code>ScriptAlias /smokeping/smokeping.cgi /usr/lib/cgi-bin/smokeping.cgi
 Alias /smokeping /usr/share/smokeping/www
 
-&lt;Directory "/usr/share/smokeping/www"&gt;
+&lt;Directory &quot;/usr/share/smokeping/www&quot;&gt;
     Options FollowSymLinks
     DirectoryIndex smokeping.cgi
 &lt;/Directory&gt;
@@ -3548,13 +3548,13 @@ Alias /smokeping /usr/share/smokeping/www
 <h2 id="ixp-manager-configuration">IXP Manager Configuration<a class="headerlink" href="#ixp-manager-configuration" title="Permanent link"></a></h2>
 <p>Once you have configured Smokeping and Apache/web server as above, you really just need to set the following in your IXP Manager <code>.env</code> file:</p>
 <div class="highlight"><pre><span></span><code># Add smokeping to the grapher backends:
-GRAPHER_BACKENDS="...|smokeping|..."
+GRAPHER_BACKENDS=&quot;...|smokeping|...&quot;
 
 # Mark it as enabled (this just affects whether certain UI elements are shown):
 GRAPHER_BACKEND_SMOKEPING_ENABLED=true
 
 # And set the default location to fetch the Smokeping graphs from:
-GRAPHER_BACKEND_SMOKEPING_URL="http://www.example.com/smokeping"
+GRAPHER_BACKEND_SMOKEPING_URL=&quot;http://www.example.com/smokeping&quot;
 </code></pre></div>
 <p>where the URL is as you set up in Apache above.</p>
 <p>There may be instances where you have multiple VLANs where it is not possible to have a single Smokeping instance graph latency for all of them. Particularly as the Smokeping daemon for a given VLAN needs to have an interface / IP address on that VLAN.</p>
@@ -3563,9 +3563,9 @@ GRAPHER_BACKEND_SMOKEPING_URL="http://www.example.com/smokeping"
 
 <span class="k">return</span> <span class="p">[</span>
 
-    <span class="s1">'per_vlan_urls'</span> <span class="o">=&gt;</span> <span class="p">[</span>
-        <span class="mi">2</span> <span class="o">=&gt;</span> <span class="s1">'http://www.example.com/smokeping'</span><span class="p">,</span>
-        <span class="mi">4</span> <span class="o">=&gt;</span> <span class="s1">'http://www.example2.com/smokeping'</span><span class="p">,</span>
+    <span class="s1">&#39;per_vlan_urls&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="mi">2</span> <span class="o">=&gt;</span> <span class="s1">&#39;http://www.example.com/smokeping&#39;</span><span class="p">,</span>
+        <span class="mi">4</span> <span class="o">=&gt;</span> <span class="s1">&#39;http://www.example2.com/smokeping&#39;</span><span class="p">,</span>
     <span class="p">],</span>
 
 <span class="p">];</span>
@@ -3577,11 +3577,11 @@ GRAPHER_BACKEND_SMOKEPING_URL="http://www.example.com/smokeping"
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link"></a></h2>
 <p>See <a href="https://github.com/inex/IXP-Manager/issues/122">issue #122</a> for a discussion on Ubuntu installation and diagnosing issues in general (relates to IXP Manager v3 but may still be useful).</p>
 <p>IXP Manager will call something like the following to fetch graphs from Smokeping:</p>
-<div class="highlight"><pre><span></span><code><span class="x">file_get_contents( 'https://www.example.com/smokeping/?.....' )</span>
+<div class="highlight"><pre><span></span><code><span class="x">file_get_contents( &#39;https://www.example.com/smokeping/?.....&#39; )</span>
 </code></pre></div>
 <p>You should see these requests to Smokeping in your Smokeping web server log files. Find these and compare them to the URLs that Smokeping itself generates for its own display of the images to ensure you have everything - and especially the Smokeping URL in IXP configuration set up correctly.</p>
 <p>Also, try testing these URLs directly on the IXP Manager server via:</p>
-<div class="highlight"><pre><span></span><code><span class="x">php -r 'echo file_get_contents( "https://..." );'</span>
+<div class="highlight"><pre><span></span><code><span class="x">php -r &#39;echo file_get_contents( &quot;https://...&quot; );&#39;</span>
 </code></pre></div>
 
 
@@ -3695,10 +3695,10 @@ GRAPHER_BACKEND_SMOKEPING_URL="http://www.example.com/smokeping"
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

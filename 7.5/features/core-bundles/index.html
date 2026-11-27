@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3303,29 +3303,29 @@
 <p>where <code>{switchid}</code> is the database ID of the switch.</p>
 <p>A sample of the JSON output is:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"switchname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"swi1-cwt1-4"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"msgs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">"swi1-cwt1-4 - swi1-cwt1-1 OK - 1\/1 links up"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"swi1-cwt1-4 - swi1-cwt1-2 OK - 1\/1 links up"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"swi1-cwt1-4 - swi1-cwt2-1 OK - 1\/1 links up"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"swi1-cwt1-3 - swi1-cwt1-4 OK - 3\/3 links up"</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">"swi1-cwt1-4 - swi1-cwt2-3 OK - 4\/4 links up"</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;switchname&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;swi1-cwt1-4&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;msgs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;swi1-cwt1-4 - swi1-cwt1-1 OK - 1\/1 links up&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;swi1-cwt1-4 - swi1-cwt1-2 OK - 1\/1 links up&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;swi1-cwt1-4 - swi1-cwt2-1 OK - 1\/1 links up&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;swi1-cwt1-3 - swi1-cwt1-4 OK - 3\/3 links up&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;swi1-cwt1-4 - swi1-cwt2-3 OK - 4\/4 links up&quot;</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>If any individual link has failed, <code>status</code> will return <code>false</code> and an appropriate message will be provided for the relevant link(s):</p>
-<div class="highlight"><pre><span></span><code>"ISSUE: swi1-cwt1-4 - swi1-cwt1-1 has 0\/1 links up"
+<div class="highlight"><pre><span></span><code>&quot;ISSUE: swi1-cwt1-4 - swi1-cwt1-1 has 0\/1 links up&quot;
 </code></pre></div>
 <p>Individually disabled core links (via the core bundle UI) will not trigger an alert. If an entire core bundle is disabled in the UI it will be listed as follows:</p>
-<div class="highlight"><pre><span></span><code>"Ignoring swi1-cwt1-4 - swi1-cwt1-1 as core bundle disabled"
+<div class="highlight"><pre><span></span><code>&quot;Ignoring swi1-cwt1-4 - swi1-cwt1-1 as core bundle disabled&quot;
 </code></pre></div>
 <p>As you can see, it returns a <code>msgs[]</code> element for each core bundle indicating the number of core links up.</p>
 <p>The Nagios script we use at INEX to check the core bundles on a switch can be found here on the GitHub repository here: <a href="https://github.com/inex/IXP-Manager/blob/main/tools/runtime/nagios/ixp-manager-check-core-bundles.sh">tools/runtime/nagios/ixp-manager-check-core-bundles.sh</a>.</p>
 <p>The Nagios command and service definition is as follows <em>(this is an example - please alter to suit your own environment)</em>:</p>
 <div class="highlight"><pre><span></span><code>define command {
     command_name    check_ixpmanager_core_bundles
-    command_line    /path/to/ixp-manager-check-core-bundles.sh -k &lt;API Key&gt; -i $_HOSTDBID$ -u 'https://ixpmanager.example.com'
+    command_line    /path/to/ixp-manager-check-core-bundles.sh -k &lt;API Key&gt; -i $_HOSTDBID$ -u &#39;https://ixpmanager.example.com&#39;
 }
 
 define service {
@@ -3358,9 +3358,9 @@ define service {
 <span class="nv">APIKEY</span><span class="o">=</span>xxxx
 <span class="nv">APIURL</span><span class="o">=</span>https://ixpmanager.example.com/admin/api/v4
 
-curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">APIKEY</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">APIKEY</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="si">${</span><span class="nv">APIURL</span><span class="si">}</span>/provisioner/corebundle/list.yaml<span class="w"> </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">etcdir</span><span class="si">}</span>/ixp-corebundles.yaml
-curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">APIKEY</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">APIKEY</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="si">${</span><span class="nv">APIURL</span><span class="si">}</span>/provisioner/switch/list.yaml<span class="w">     </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">etcdir</span><span class="si">}</span>/ixp-switches.yaml
 
 render-jinja-template.py<span class="w">                       </span><span class="se">\</span>
@@ -3494,10 +3494,10 @@ render-jinja-template.py<span class="w">                       </span><span clas
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

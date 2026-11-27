@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3175,16 +3175,16 @@
 
 <span class="c1"># The API Key.</span>
 <span class="c1"># This is generated in IXP Manager via the top right menu: *My Account -&gt; API Keys*</span>
-<span class="nv">KEY</span><span class="o">=</span><span class="s2">"your-admin-ixp-manager-api-key"</span>
+<span class="nv">KEY</span><span class="o">=</span><span class="s2">&quot;your-admin-ixp-manager-api-key&quot;</span>
 
-<span class="c1"># The base URL of your IXP Manager install plus: 'admin/api/v4/router/gen-config'</span>
-<span class="nv">URL</span><span class="o">=</span><span class="s2">"https://ixp.example.com/admin/api/v4/router/gen-config"</span>
+<span class="c1"># The base URL of your IXP Manager install plus: &#39;admin/api/v4/router/gen-config&#39;</span>
+<span class="nv">URL</span><span class="o">=</span><span class="s2">&quot;https://ixp.example.com/admin/api/v4/router/gen-config&quot;</span>
 
 <span class="c1"># The handle is as described above:</span>
-<span class="nv">HANDLE</span><span class="o">=</span><span class="s2">"rc1-lan1-ipv4"</span>
+<span class="nv">HANDLE</span><span class="o">=</span><span class="s2">&quot;rc1-lan1-ipv4&quot;</span>
 
 <span class="c1"># Then the configuration can be pulled as follows:</span>
-curl<span class="w"> </span>--fail<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="si">${</span><span class="nv">URL</span><span class="si">}</span>/<span class="si">${</span><span class="nv">HANDLE</span><span class="si">}</span><span class="w"> </span>&gt;<span class="si">${</span><span class="nv">HANDLE</span><span class="si">}</span>.conf
+curl<span class="w"> </span>--fail<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;X-IXP-Manager-API-Key: </span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="si">${</span><span class="nv">URL</span><span class="si">}</span>/<span class="si">${</span><span class="nv">HANDLE</span><span class="si">}</span><span class="w"> </span>&gt;<span class="si">${</span><span class="nv">HANDLE</span><span class="si">}</span>.conf
 </code></pre></div>
 <p>Configurations for the route server and AS112 templates can be configured just as easily.</p>
 <p>The stock templates for both are secure and well tested and can be used by setting the <code>template</code> element of the router to one of the following. <strong>NB:</strong> BIRD v1 is now deprecated, please use BIRD &gt;= v2 now.</p>
@@ -3211,11 +3211,11 @@ curl<span class="w"> </span>--fail<span class="w"> </span>-s<span class="w"> </s
 </ul>
 <p>This script has been written defensively such that if there is any issue getting the configuring or validating the configuration then the running router instance should be unaffected. This has worked in practice at INEX when IXP Manager was under maintenance, when there were management connectivity issues and when there were database issues. They also use the <em>updated API</em> (see below) to mark when the router configuration update script ran successfully.</p>
 <p>When you download this script, you will need to edit three parameters at the top for each server you deploy it on:</p>
-<div class="highlight"><pre><span></span><code>APIKEY="xxx"
-URLROOT="https://portal.example.com"
+<div class="highlight"><pre><span></span><code>APIKEY=&quot;xxx&quot;
+URLROOT=&quot;https://portal.example.com&quot;
 
 # prevent errors by limiting this server/script to the following space separated handles
-ALLOWED_HANDLES="as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6"
+ALLOWED_HANDLES=&quot;as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6&quot;
 </code></pre></div>
 <h2 id="router-pairing-and-locking">Router Pairing and Locking<a class="headerlink" href="#router-pairing-and-locking" title="Permanent link"></a></h2>
 <details class="info" open="open">
@@ -3270,33 +3270,33 @@ ALLOWED_HANDLES="as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6
 <p>It can be useful to know that the scripts for updating the router configuration for AS112, route collector and route server BGP daemons run successfully. At INEX for example, we have three LANs and so 10 individual servers running a total of 30 Bird instances which is unwieldy to check and monitor manually.</p>
 <p>When viewing routers in IXP Manager, you may have noticed the <em>Last Updated</em> column which will initially show <em>(unknown)</em>. Our update script (see above) trigger the updated API call when a route configuration run has completed successfully. Note that this does not mean that a configuration has necessarily changed but rather that the update script ran and executed correctly. In other words: <em>the configuration was successfully pulled from IXP Manager, compared to the running configuration and, if changed, successfully applied</em>.</p>
 <p>The API call to update the <em>last updated</em> field to <em>now</em> is a POST as follows:</p>
-<div class="highlight"><pre><span></span><code>curl -s -X POST -H "X-IXP-Manager-API-Key: my-ixp-manager-api-key" \
+<div class="highlight"><pre><span></span><code>curl -s -X POST -H &quot;X-IXP-Manager-API-Key: my-ixp-manager-api-key&quot; \
     https://ixp.example.com/admin/api/v4/router/updated/{handle}
 </code></pre></div>
 <p>where <code>{handle}</code> should be replaced with the route handle as described above.</p>
 <p>The result is a JSON object with the datetime as set and is equivalent to the result of the following API call which fetches the <em>last updated</em> field without setting it:</p>
-<div class="highlight"><pre><span></span><code>curl -s -X GET -H "X-IXP-Manager-API-Key: my-ixp-manager-api-key" \
+<div class="highlight"><pre><span></span><code>curl -s -X GET -H &quot;X-IXP-Manager-API-Key: my-ixp-manager-api-key&quot; \
     https://ixp.example.com/admin/api/v4/router/updated/{handle}
 
-{"last_updated":"2017-05-21T19:14:43+00:00","last_updated_unix":1495394083}
+{&quot;last_updated&quot;:&quot;2017-05-21T19:14:43+00:00&quot;,&quot;last_updated_unix&quot;:1495394083}
 </code></pre></div>
 <p>There are two useful additional API endpoints. To get the last updated time of <strong>all</strong> routers, use:</p>
-<div class="highlight"><pre><span></span><code>curl -s -X GET -H "X-IXP-Manager-API-Key: my-ixp-manager-api-key" \
+<div class="highlight"><pre><span></span><code>curl -s -X GET -H &quot;X-IXP-Manager-API-Key: my-ixp-manager-api-key&quot; \
     https://ixp.example.com/admin/api/v4/router/updated
 
-{"handle1":{"last_updated":"2017-05-21T19:14:43+00:00","last_updated_unix":1495394083},
- "handle2":{"last_updated":null,"last_updated_unix":null},
+{&quot;handle1&quot;:{&quot;last_updated&quot;:&quot;2017-05-21T19:14:43+00:00&quot;,&quot;last_updated_unix&quot;:1495394083},
+ &quot;handle2&quot;:{&quot;last_updated&quot;:null,&quot;last_updated_unix&quot;:null},
  ...}
 </code></pre></div>
 <p>The above output shows the format of the reply as well as the fact that routers without a last updated value set will be included as null values.</p>
 <p>Lastly, you can request the last updated time of routers where that time exceeds a given number of seconds. <em>In this call, routers without a last updated time will not be returned.</em> This is useful for monitoring applications such as Nagios where you would want a warning / alert on any routers that have not updated in the last day for example:</p>
-<div class="highlight"><pre><span></span><code>curl -s -X GET -H "X-IXP-Manager-API-Key: my-ixp-manager-api-key" \
+<div class="highlight"><pre><span></span><code>curl -s -X GET -H &quot;X-IXP-Manager-API-Key: my-ixp-manager-api-key&quot; \
     https://ixp.example.com/admin/api/v4/router/updated-before/86400
 
 []
 </code></pre></div>
 <p>This example also shows that an empty JSON object is returned for an empty result. Otherwise the format of the reply is the same as for the call above for all routers:</p>
-<div class="highlight"><pre><span></span><code>{"handle1":{"last_updated":"2017-05-21T19:14:43+00:00","last_updated_unix":1495394083},...}
+<div class="highlight"><pre><span></span><code>{&quot;handle1&quot;:{&quot;last_updated&quot;:&quot;2017-05-21T19:14:43+00:00&quot;,&quot;last_updated_unix&quot;:1495394083},...}
 </code></pre></div>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link"></a></h2>
 <p>We use <a href="../../dev/ci/">Travis CI</a> to test IXP Manager before pushing new releases. The primary purpose of this is to ensure that the configuration for routers generated matches known good configurations from the same sample database.</p>
@@ -3446,10 +3446,10 @@ ALLOWED_HANDLES="as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

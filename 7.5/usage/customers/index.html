@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -3345,7 +3345,7 @@ cp resources/views/customer/emails/welcome-email.blade.php resources/skins/inex/
 <h2 id="customer-name-display">Customer Name Display<a class="headerlink" href="#customer-name-display" title="Permanent link"></a></h2>
 <p>Following a <a href="https://github.com/inex/IXP-Manager/issues/88">feature request</a>, we have a configuration option which can be set to allow each IXP Manager installation customise how the customer / member name is displayed. E.g. <em>Acme Ltd</em> or <em>Acme Ltd (AS65500)</em> for example.</p>
 <p>You can customise this by setting the following option in your <code>.env</code>:</p>
-<div class="highlight"><pre><span></span><code>IXP_FE_CUSTOMER_NAME_FORMAT=""%a (AS%i)"
+<div class="highlight"><pre><span></span><code>IXP_FE_CUSTOMER_NAME_FORMAT=&quot;&quot;%a (AS%i)&quot;
 </code></pre></div>
 <p>The above is the default which uses the abbreviated name and the customer's ASN. You can see the available options in the <a href="https://github.com/inex/IXP-Manager/blob/main/config/ixp_fe.php"><code>config/ixp_fe.php</code> file</a>.</p>
 <p>You can also find more detail in this <a href="https://github.com/inex/IXP-Manager/issues/766">issue thread</a>. </p>
@@ -3355,7 +3355,7 @@ cp resources/views/customer/emails/welcome-email.blade.php resources/skins/inex/
 <p>All of these details are informative only and only available to administrative users.</p>
 <h3 id="notification-of-billing-details-changed">Notification of Billing Details Changed<a class="headerlink" href="#notification-of-billing-details-changed" title="Permanent link"></a></h3>
 <p>If you want notification of a customer's billing details being changed by email, set the following parameter in your <code>${IXPROOT}/.env</code> file:</p>
-<div class="highlight"><pre><span></span><code>IXP_FE_CUSTOMER_BILLING_UPDATES_NOTIFY="mail@example.com"
+<div class="highlight"><pre><span></span><code>IXP_FE_CUSTOMER_BILLING_UPDATES_NOTIFY=&quot;mail@example.com&quot;
 </code></pre></div>
 <p>This can be useful to alert your accounts / billing staff of these changes automatically.</p>
 <p>If you need multiple people notified, use an alias address encompassing all the users.</p>
@@ -3475,10 +3475,10 @@ cp resources/views/customer/emails/welcome-email.blade.php resources/skins/inex/
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
