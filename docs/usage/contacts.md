@@ -32,10 +32,12 @@ You define the group types in `config/contact_group.php` such as:
 return [
     'types' => [
         'ROLE'                   => 'Role',
-        'MARKETING_PREFERENCES'  => 'Marketing Preferences',
+        'MARKETING_PREFS'  => 'Marketing Preferences',
     ],
 ];
 ```
+
+**Note**: The group type (ie, `ROLE`, or `MARKETING_PREFS`) must not be longer than 20 characters due to the database layout.
 
 To activate this feature, you just need to create the configuration file. From the root directory of IXP Manager just:
 
