@@ -18,17 +18,17 @@ When this setting is changed, old passwords will be rehashed using the new cost 
 
 ## Password Policy
 
-In v7.5.0 a password policy configurgation feature was introduced, allowing administrators to implement their own password policy. The policy is enforced in every console command and web form which sets a users password.
+In v7.5.0 a password policy configuration feature was introduced, allowing administrators to implement their own password policy. The policy is enforced in every console command and web form which sets a user's password.
 
-During login a user's password will be checked against the policy. If the password no longer meets the policy requirements, the user is prompted to change their password using the Reset Password feature before they can log in. This behavior ensures that user passwords are kept up to date with your password policy.
+The user's password will also be checked against the policy during a login. If the password no longer meets the policy requirements, the user is forced to change their password using the Reset Password feature before they can log in. This behavior ensures that user passwords are kept up to date with your password policy.
 
 ### Password Policy Rules
 
-The following rules are may be configured via the Settings UI, or via `.env` settings:
+The following rules may be configured via the Settings UI, or via `.env` settings:
 
 #### Minimum length
 
-The lowest limit is 8 characters, and the upper limit is 72 characters.
+The minimum password length supported by IXP Manager is 8 characters. When making changes to this setting via the Settings UI, the setting has a minimum of 15 **unless** 2FA is enabled and active for all users - in that case a minimum of 8 characters is allowed.
 
 ```
 PASSWORD_POLICY_MINIMUM_LENGTH=32
@@ -36,15 +36,11 @@ PASSWORD_POLICY_MINIMUM_LENGTH=32
 
 #### Maximum Length
 
-The lower limit is 8 characters, and the upper limit is 72 as IXP Manager uses the bcrypt hashing algorithm. It should not be reduced without good cause - NIST recommends allowing passwords *at least* 64 characters long.
-
-```
-PASSWORD_POLICY_MAXIMUM_LENGTH=72
-```
+The maximum length is hard coded to 72 characters reflecting the maximum length supported by the bcrypt hashing algorithm. It cannot be changed.
 
 #### Compromised Password check
 
-NIST recommends checking rejecting passwords known to be compromised. IXP Manager does this using the Have I Been Pwned API which is updated regularly with compromised passwords obtained from multiple sources. This feature does not share your password with third parties. The website offers this description of the process:
+NIST recommends checking and rejecting passwords known to be compromised. IXP Manager does this using the Have I Been Pwned API which is updated regularly with compromised passwords obtained from various sources. This feature does not share your password with third parties. The website offers this description of the process:
 
 > Have I Been Pwned Passwords uses a model called k-anonymity to let you check whether a password has been seen before without ever sending the full password or its complete hash to the service. Instead, your password is hashed locally and only the first 5 characters of the SHA-1 hash are sent to the API. The service returns a list of matching suffixes, and the full comparison happens on your side so the password itself remains private.
 >
@@ -56,38 +52,35 @@ To learn how this feature works without harming the privacy or security of your 
 PASSWORD_POLICY_REQUIRE_NOT_COMPROMISED=true/false
 ```
 
+This feature will degrade gracefully if the remote service is unavailable - ie, logins and resetting passwords will still work.
+
 #### Password Complexity Rules
 
-**Note**: Password complexity rules such as requiring letters / mixed case / symbols / numbers have been found to lead to *weaker, more predictable* passwords and is discouraged by NIST. The options are presented in case it helps aligns IXP Manager with your organizations policies. This advise is presented here to encourage your organization to reconsider such policies.
+**Note**: Password complexity rules such as requiring letters / mixed case / symbols / numbers have been found to lead to *weaker, more predictable* passwords and is [discouraged by NIST](https://pages.nist.gov/800-63-4/sp800-63b.html). The options are presented in case it helps aligns IXP Manager with your organisations policies.
 
-- Require Letters: Requires that a password contains at least one letter. Defaults to disabled.
 - Require Mixed Case: Requires that a password consists of upper and lower case letters. Defaults to disabled.
 - Require Symbols: Requires that a password contains at least one symbol. Defaults to disabled.
 - Require Numbers: Requires that a password contains at least one number. Defaults to disabled.
 
 ```
-PASSWORD_POLICY_REQUIRE_LETTERS=true/false
 PASSWORD_POLICY_REQUIRE_MIXED_CASE=true/false
 PASSWORD_POLICY_REQUIRE_SYMBOLS=true/false
 PASSWORD_POLICY_REQUIRE_NUMBERS=true/false
 ```
 
-**Note**: The single greatest improvement you can make for password security is mandating the use of password managers in your organization. They allow users to generate and store incredibly long and secure passwords.
-
-
 ### Default Policy
 
-IXP Manager implements the following policy by default:
+IXP Manager implements the following NIST recommended policy by default:
 
 | Rule | Default Value  | Information  |
 |---|---|---|
-| Minimum Length |  8  | As IXP Manager ships with 2FA, a minimum password of 8 is justifiable. Without 2FA, a minimum length of 15 is recommended by NIST guidelines.  |
-| Maximum Length  | 72  |  IXP Manager uses the bcrypt hashing algorithm, which only hashes the first 72 characters. |
-
+| Minimum Length |  8  | As IXP Manager ships with 2FA, a minimum password of 8 is justifiable. |
+| Maximum Length  | 72  | Static and cannot be changed.  |
+| Not Compromised  | enabled  |  Checks that the password is not compromised. |
 
 ## Session Management
 
-IXP Manager allows users to login and remain logged in for up to 2 hours with a normal session, or 30 days when using the Remember Me feature. Users may also have and maintain multiple login sessions from different browsers.
+IXP Manager allows users to login and remain logged in for up to 1 hour with a normal session (without activity), or 30 days when using the Remember Me feature - after this they will have to login again. Users may also have and maintain multiple login sessions from different browsers.
 
 To enable such a long-lived session, the user must check the *Remember me* checkbox when logging in.
 
@@ -99,11 +92,10 @@ Active sessions can be seen (and deleted) via the *Active Sessions* option in th
 There are two configurable options here - **both in minutes**. The first is the session lifetime which is how long a browser session will stay valid since the last activity. The default value is defined in `.env` as:
 
 ```
-SESSION_LIFETIME=120
+SESSION_LIFETIME=60
 ```
 
-In other words, your login session (when you do not check *remember me*) will stay valid for 120 minutes / 2 hours by default. This is two hours *since the last request* - i.e. the session expiry time updates on each request. If you are curious, the browser cookie managing this is called `laravel_session` by default.
-
+In other words, your login session (when you do not check *remember me*) will stay valid for 60 minutes / 1 hour by default. This is 1 hour *since the last request* - i.e. the session expiry time updates on each request. If you are curious, the browser cookie managing this is called `laravel_session` by default. This cookie does not have an Expiry/Max-Age configured, so it will be cleared when the browser session ends. The session lifetime is ultimately enforced on the server side.
 
 If the user checks *remember me*, then a second cookie is sent to and stored on your browser (called `remember_web_xxx` where `xxx` references the login software implementation used by IXP Manager). This cookie references an entry in the user's `user_remember_tokens` database table.
 
@@ -167,13 +159,13 @@ Once you confirm this action, that user's 2fa configuration will be deleted. The
 
 ## Login Protection
 
-### Temporary throttling on failed password attempts
+### Login throttling on failed password attempts
 
-If a user makes multiple repeated failed password attempts login to that account will be denied for 1 minute, and they will receive an email advising their logins are being throttled. For each failed attempt thereafter, logins will be denied for an additional minute. This condition resets after a successful login, or 24 hours after the last failed password attempt.
+If a user makes repeated failed password attempts at login then that account will be denied for 1 minute, and they will receive an email advising their logins are being throttled. For each failed attempt thereafter, logins will be denied for an additional minute. This condition resets after a successful login, or 24 hours after the last failed password attempt.
 
-Accounts that are **currently** locked out will have a badge on the user/list page. Administrative users can reset the failed attempts state clicking the actions dropdown on the user row and clicking the *Reset password lockout state*.
+Accounts that are **currently** locked out will have a badge on the user/list page. Administrative users can reset the failed attempts state by clicking the actions dropdown on the user row and clicking the *Reset password lockout state*.
 
-A console command is also provided which can reset the failed password status for a user. ```./artisan user:reset-password-lockout <username or email>```
+A console command is also provided which can reset the failed password state for a user. `./artisan user:reset-password-lockout <username or email>`
 
 #### Details
 
@@ -185,21 +177,21 @@ A console command is also provided which can reset the failed password status fo
 
 4. If the account is not currently being delayed, and the correct credentials are provided, all of the throttling state is reset and the user is logged in.
 
-5. After an amount of time without any failed login attempts - 24 hours by default  (`AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY=` or `AUTH_LOCKOUT_MAX_LOGIN_THROTTLE` in `.env` units: minutes, whichever is greater), the throttling is reset and the account behaves as if the user had no failed logins.
+5. After an amount of time without any failed login attempts - 24 hours by default  (`AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY=`), the throttling is reset and the account behaves as if the user had no failed logins.
 
 All of these behaviors also apply to usernames which **do not exist** on the system to prevent account enumeration.
 
-Records about non-existent users are stored in `unknown_user_login_attempts` table. Records in this table are pruned when the last attempt is before the cutoff used in point **5** (ie, `AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY` or `AUTH_LOCKOUT_MAX_LOGIN_THROTTLE` minutes ago, whichever is larger). If required, pruning can be sped up by reducing `AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY=` to a lower setting, however this will mean the account throttle will go away earlier too as per point **5**.
+Records about non-existent users are stored in `unknown_user_login_attempts` table. Records in this table are pruned when the last attempt is before the cutoff used in point **5** (ie, `AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY`). If required, pruning can be sped up by reducing `AUTH_LOCKOUT_PASSWORD_ATTEMPTS_EXPIRY=` to a lower setting, however this will mean the account throttle will go away earlier too as per point **5**.
 
-**Note**: The login lockout will not affect a user is already logged in or a users ability to resume a Remember Me session. Nor will it affect a users API Keys. It only affects future login attempts.
+**Note**: The login lockout will not affect a user who is already logged in or a users ability to resume a Remember Me session. Nor will it affect a users API Keys. It only affects future login attempts.
 
-### Account lockout on failed 2FA attempts
+### 2FA lockout on failed 2FA attempts
 
 If a user makes multiple repeated failed 2FA attempts, their account will be completely locked on the basis that someone has obtained their password and is trying to login. An email will be sent to the user notifying them of the lockout and who to contact about removing it.
 
-Accounts that have been locked will have a badge on the user/list page. Administrative users can reset the 2FA lockout - or if a user is a member of **only one** customer organization their 2FA lockout may be reset by a **Customer Administrator** from the same customer organization - by clicking the actions dropdown on the user row and clicking *Reset 2FA lockout state*.
+Accounts that have been locked will have a badge on the user/list page. Administrative users can reset the 2FA lockout - or if a user is a member of **only one** customer organisation their 2FA lockout may be reset by a **Customer Administrator** from the same customer organisation - by clicking the actions dropdown on the user row and clicking *Reset 2FA lockout state*.
 
-A console command is provided which which can reset the 2FA lockout for a user. ```./artisan user:reset-2fa-lockout <username or email>```
+A console command is provided which which can reset the 2FA lockout for a user. `./artisan user:reset-2fa-lockout <username or email>`
 
 #### Details
 
@@ -207,6 +199,6 @@ A console command is provided which which can reset the 2FA lockout for a user. 
 
 2. After 5 failed attempts (`AUTH_LOCKOUT_2FA_ATTEMPTS=` in `.env`) the user will be logged out and the following message will be shown: `Too many failed two factor authentication attempts. You have been logged out. See your email for more info`.
 
-3. The user will receive an email informing them to change their password if the attempts were not made by them. The email will advise them to contact support to have their 2FA reset, or a Customer Administrator of their organization if eligible.
+3. The user will receive an email informing them to change their password if the attempts were not made by them. The email will advise them to contact support to have their 2FA reset, or a Customer Administrator of their organisation if eligible.
 
 **Note**: The 2FA lockout will not affect a user is already logged in or a users ability to resume a Remember Me session. Nor will it affect a users API Keys. It only affects future login attempts.
