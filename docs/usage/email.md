@@ -18,12 +18,12 @@ A sample SMTP configuration block in your **IXP Manager** `.env` file would be:
 # MAIL_MAILER="smtp"
 # MAIL_HOST="localhost"
 # MAIL_PORT=25
-# MAIL_ENCRYPTION=false
 # MAIL_USERNAME=
 # MAIL_PASSWORD=
+# MAIL_SCHEME=smtp
 ```
 
-The options that are commented out above show defaults. Under the hood, Laravel currently uses [swiftmailer](https://swiftmailer.symfony.com/docs/sending.html) and the parameters above are passed through to that library (this changes from Laravel v9).
+The options that are commented out above show defaults. Under the hood, Laravel currently uses [symfony/mailer](https://symfony.com/doc/current/mailer.html) and the parameters above are passed through to that library.
 
 The configuration options for SMTP in the `.env` file are as follows.
 
@@ -33,7 +33,7 @@ The configuration options for SMTP in the `.env` file are as follows.
 
 `MAIL_PORT` is the TCP port which the mail relay server listens for connections. Typical values are `587` for TLS encrypted mail servers and `25` for unencrypted mail servers (these should be on your local network only - if you are using a third party or remote relay service, you should use TLS or SSL encryption).
 
-`MAIL_ENCRYPTION` can be `"tls"` or `"ssl"` for encryption. If you are using localhost or an internal relay server without encryption, set this to `MAIL_ENCRYPTION=false`.
+`MAIL_SCHEME` replaces the old `MAIL_ENCRYPTION` setting. `smtps` means implicit TLS. `smtp` means a plain connection that will opportunistically upgrade to STARTTLS if the server offers it. If left unset this setting defaults to `smtps` if `MAIL_PORT=465` and `smtp` otherwise.
 
 Finally, `MAIL_USERNAME` and `MAIL_PASSWORD` can be set if your mail relay server requires authentication. If unset, then no authentication is assumed (which is the default).
 
@@ -43,7 +43,7 @@ A local SMTP relay server on the same host as **IXP Manager** would therefore re
 MAIL_MAILER="smtp"
 MAIL_HOST="localhost"
 MAIL_PORT="25"
-MAIL_ENCRYPTION=false
+MAIL_SCHEME=smtp # or can be left out
 # MAIL_USERNAME=
 # MAIL_PASSWORD=
 ```
