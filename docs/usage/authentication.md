@@ -122,7 +122,7 @@ User's can enable, view (and test) and disable 2fa via the *My Account -> Profil
 2FA support in IXP Manager is enabled by default. To globally disable it set the following `.env` option:
 
 ```
-2FA_ENABLED=false
+TWO_FACTOR_ENABLED=false
 ```
 
 ### Enforcing 2FA for Users
@@ -130,7 +130,7 @@ User's can enable, view (and test) and disable 2fa via the *My Account -> Profil
 You can enforce the use of 2fa for some (or all) categories of users. Set the following configuration option:
 
 ```
-2FA_ENFORCE_FOR_USERS=n
+TWO_FACTOR_ENFORCE_FOR_USERS=n
 ```
 
 where *n* is the privilege level of the user (see `privs=` [here](users.md)). For example to force 2fa for:
@@ -142,6 +142,14 @@ where *n* is the privilege level of the user (see `privs=` [here](users.md)). Fo
 If a user without 2fa enabled tries to login from a privilege category that has been configured to enforce 2fa, they will be required to configure 2fa immediately before being granted access to IXP Manager.
 
 From v7.0, 2fa is enforced for all users by default.
+
+### Legacy configuration options
+
+Legacy installations may be using the `2FA_ENABLED`, `2FA_ENFORCE_FOR_USERS` and `2FA_WINDOW` option - these will work as before, however IXP Manager will favour configuration using the newer names (`TWO_FACTOR_ENABLED`, `TWO_FACTOR_ENFORCE_FOR_USERS`, `TWO_FACTOR_WINDOW`) if they are present.
+
+Users of the [Settings UI](../features/settings.md) should note that the newer variable names will be used as future changes are submitted, however, the legacy options will remain the .env file and these should be removed manually.
+
+Support for the legacy options will be removed in a future release.
 
 ### Lifetime
 
