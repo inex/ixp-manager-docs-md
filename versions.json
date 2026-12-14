@@ -1,9 +1,15 @@
 [
   {
+    "version": "7.6",
+    "title": "7.6",
+    "aliases": [
+      "dev"
+    ]
+  },
+  {
     "version": "7.5",
     "title": "7.5",
     "aliases": [
-      "dev",
       "latest"
     ]
   },
