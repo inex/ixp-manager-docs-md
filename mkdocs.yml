@@ -51,6 +51,8 @@ nav:
     - 'Email': 'usage/email.md'
     - 'Operational Notes': 'usage/operational-notes.md'
     - 'Switches': 'usage/switches.md'
+    - 'Trusted Hosts': 'usage/trusted-hosts.md'
+    - 'Trusted Proxies': 'usage/trusted-proxies.md'
     - 'Users': 'usage/users.md'
 - Features:
     - 'API': 'features/api.md'
