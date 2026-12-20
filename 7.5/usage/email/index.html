@@ -998,6 +998,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../trusted-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trusted Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trusted-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trusted Proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../users/" class="md-nav__link">
         
   
@@ -2502,6 +2558,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../dev/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-Assisted Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../dev/api/" class="md-nav__link">
         
   
@@ -3071,22 +3155,22 @@
 # MAIL_MAILER=&quot;smtp&quot;
 # MAIL_HOST=&quot;localhost&quot;
 # MAIL_PORT=25
-# MAIL_ENCRYPTION=false
 # MAIL_USERNAME=
 # MAIL_PASSWORD=
+# MAIL_SCHEME=smtp
 </code></pre></div>
-<p>The options that are commented out above show defaults. Under the hood, Laravel currently uses <a href="https://swiftmailer.symfony.com/docs/sending.html">swiftmailer</a> and the parameters above are passed through to that library (this changes from Laravel v9).</p>
+<p>The options that are commented out above show defaults. Under the hood, Laravel currently uses <a href="https://symfony.com/doc/current/mailer.html">symfony/mailer</a> and the parameters above are passed through to that library.</p>
 <p>The configuration options for SMTP in the <code>.env</code> file are as follows.</p>
 <p><code>MAIL_MAILER="smtp"</code> - this is the mail transport to use. The other available options are outside the scope of this documentation.</p>
 <p><code>MAIL_HOST</code> is the hostname or IP address of your SMTP relay server. We would generally expect an IXP to have an internal SMTP relay server within the management network to handle the sending of email from monitoring systems, cron processes, IXP Manager, etc. This can also be <code>localhost</code> or <code>127.0.0.1</code> if you are running a local daemon such as Postfix.</p>
 <p><code>MAIL_PORT</code> is the TCP port which the mail relay server listens for connections. Typical values are <code>587</code> for TLS encrypted mail servers and <code>25</code> for unencrypted mail servers (these should be on your local network only - if you are using a third party or remote relay service, you should use TLS or SSL encryption).</p>
-<p><code>MAIL_ENCRYPTION</code> can be <code>"tls"</code> or <code>"ssl"</code> for encryption. If you are using localhost or an internal relay server without encryption, set this to <code>MAIL_ENCRYPTION=false</code>.</p>
+<p><code>MAIL_SCHEME</code> replaces the old <code>MAIL_ENCRYPTION</code> setting. <code>smtps</code> means implicit TLS. <code>smtp</code> means a plain connection that will opportunistically upgrade to STARTTLS if the server offers it. If left unset this setting defaults to <code>smtps</code> if <code>MAIL_PORT=465</code> and <code>smtp</code> otherwise.</p>
 <p>Finally, <code>MAIL_USERNAME</code> and <code>MAIL_PASSWORD</code> can be set if your mail relay server requires authentication. If unset, then no authentication is assumed (which is the default).</p>
 <p>A local SMTP relay server on the same host as <strong>IXP Manager</strong> would therefore require no configuration as the defaults mirror:</p>
 <div class="highlight"><pre><span></span><code>MAIL_MAILER=&quot;smtp&quot;
 MAIL_HOST=&quot;localhost&quot;
 MAIL_PORT=&quot;25&quot;
-MAIL_ENCRYPTION=false
+MAIL_SCHEME=smtp # or can be left out
 # MAIL_USERNAME=
 # MAIL_PASSWORD=
 </code></pre></div>
@@ -3188,7 +3272,7 @@ Line: 94
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 23, 2026 14:56:52 UTC">June 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 15:17:18 UTC">December 12, 2026</span>
   </span>
 
     

@@ -838,6 +838,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#legacy-configuration-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy configuration options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lifetime" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1213,6 +1224,62 @@
     
   
     Switches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trusted-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trusted Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trusted-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trusted Proxies
   
 
     
@@ -2737,6 +2804,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../dev/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-Assisted Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../dev/api/" class="md-nav__link">
         
   
@@ -3408,6 +3503,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#legacy-configuration-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy configuration options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#lifetime" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3617,11 +3723,11 @@ PASSWORD_POLICY_REQUIRE_NUMBERS=true/false
 <p><strong>IXP Manager</strong> supports the Time-based One-time Password (TOTP) algorithm specified in <a href="https://tools.ietf.org/html/rfc6238">RFC 6238</a>. In other words, <em>the standard</em> 2fa system that is supported by most apps such as <a href="https://www.authy.com/">Authy</a>, Google Authenticator, <a href="https://lastpass.com/auth/">LastPass</a>, <a href="https://1password.com/">1Password</a>, etc.</p>
 <p>User's can enable, view (and test) and disable 2fa via the <em>My Account -&gt; Profile</em> page. If 2FA is enabled across the organization and a user disables 2FA, they will be forced to set it up again before they can resume using the system.</p>
 <p>2FA support in IXP Manager is enabled by default. To globally disable it set the following <code>.env</code> option:</p>
-<div class="highlight"><pre><span></span><code>2FA_ENABLED=false
+<div class="highlight"><pre><span></span><code>TWO_FACTOR_ENABLED=false
 </code></pre></div>
 <h3 id="enforcing-2fa-for-users">Enforcing 2FA for Users<a class="headerlink" href="#enforcing-2fa-for-users" title="Permanent link"></a></h3>
 <p>You can enforce the use of 2fa for some (or all) categories of users. Set the following configuration option:</p>
-<div class="highlight"><pre><span></span><code>2FA_ENFORCE_FOR_USERS=n
+<div class="highlight"><pre><span></span><code>TWO_FACTOR_ENFORCE_FOR_USERS=n
 </code></pre></div>
 <p>where <em>n</em> is the privilege level of the user (see <code>privs=</code> <a href="../users/">here</a>). For example to force 2fa for:</p>
 <ul>
@@ -3631,6 +3737,10 @@ PASSWORD_POLICY_REQUIRE_NUMBERS=true/false
 </ul>
 <p>If a user without 2fa enabled tries to login from a privilege category that has been configured to enforce 2fa, they will be required to configure 2fa immediately before being granted access to IXP Manager.</p>
 <p>From v7.0, 2fa is enforced for all users by default.</p>
+<h3 id="legacy-configuration-options">Legacy configuration options<a class="headerlink" href="#legacy-configuration-options" title="Permanent link"></a></h3>
+<p>Legacy installations may be using the <code>2FA_ENABLED</code>, <code>2FA_ENFORCE_FOR_USERS</code> and <code>2FA_WINDOW</code> option - these will work as before, however IXP Manager will favour configuration using the newer names (<code>TWO_FACTOR_ENABLED</code>, <code>TWO_FACTOR_ENFORCE_FOR_USERS</code>, <code>TWO_FACTOR_WINDOW</code>) if they are present.</p>
+<p>Users of the <a href="../../features/settings/">Settings UI</a> should note that the newer variable names will be used as future changes are submitted, however, the legacy options will remain the .env file and these should be removed manually.</p>
+<p>Support for the legacy options will be removed in a future release.</p>
 <h3 id="lifetime">Lifetime<a class="headerlink" href="#lifetime" title="Permanent link"></a></h3>
 <p>A user will not be asked to revalidate their 2fa code during the lifetime of a standard browser session or <em>remember me</em> session (see above).</p>
 <h3 id="removing-2fa-restoring-user-access">Removing 2FA / Restoring User Access<a class="headerlink" href="#removing-2fa-restoring-user-access" title="Permanent link"></a></h3>
@@ -3701,7 +3811,7 @@ PASSWORD_POLICY_REQUIRE_NUMBERS=true/false
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 27, 2026 11:15:27 UTC">November 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 15:16:30 UTC">December 12, 2026</span>
   </span>
 
     
