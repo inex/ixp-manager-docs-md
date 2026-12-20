@@ -24,28 +24,42 @@ The following are basic instructions on how to set up tests and an overview (or 
 
 Documentation by real example can be found via the [GitHub Actions workflow files](https://github.com/inex/IXP-Manager/tree/main/.github/workflows) and [the CI data directory](https://github.com/inex/IXP-Manager/tree/main/data/ci) which contains scripts, database dumps and configurations.
 
-Testing assumes [*known good sample data*](https://github.com/inex/IXP-Manager/blob/main/data/ci/ci_test_db_data.sql) which contains a small mix of customers with different configuration options. The files generated from this database are tested against [known good](https://github.com/inex/IXP-Manager/tree/main/data/ci/known-good) configuration files. You first need to create a database, add a database user, and then configure a `.env` file for testing (see [the one used here](https://github.com/inex/IXP-Manager/blob/main/.env.ci)).
+Testing assumes [*known good sample data*](https://github.com/inex/IXP-Manager/blob/main/data/ci/ci_test_db_data.sql) which contains a small mix of customers with different configuration options. The files generated from this database are tested against [known good](https://github.com/inex/IXP-Manager/tree/main/data/ci/known-good) configuration files.
 
-The PHPUnit tests will automatically migrate the database schema and seed it with the [known good sample data](https://github.com/inex/IXP-Manager/blob/main/data/ci/ci_test_db_data.sql). Once the database is created and configured in the .env file, no further action is required.
+The PHPUnit tests always run in the CI test environment defined by [`.env.ci`](https://github.com/inex/IXP-Manager/blob/main/.env.ci), and never use or change your own `.env`:
 
-In MySQL:
+* [`phpunit.xml`](https://github.com/inex/IXP-Manager/blob/main/phpunit.xml) sets `APP_ENV=testing`, so Laravel loads `.env.testing` instead of `.env`.
+* `tests/bootstrap.php` recreates `.env.testing` from `.env.ci` at the start of every run. It is gitignored; don't edit it. See *Why `.env.testing` is gitignored* below.
+* `phpunit.xml` also forces the database to `ixp_ci`. **The tests wipe and reseed this database**, so use it only for testing.
+
+The tests automatically migrate the database schema and seed it with the known good sample data. `.env.ci` connects to MySQL on `127.0.0.1` as user `ixp_ci` with password `ixp_ci`, and these are the credentials CI uses. Don't run the tests as `root`. As an administrative MySQL user, create the database and a user that can only access it:
 
 ```mysql
 CREATE DATABASE ixp_ci CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
-GRANT ALL ON `ixp_ci`.* TO `ixp_ci`@`localhost` IDENTIFIED BY 'somepassword';
-FLUSH PRIVILEGES;
+CREATE USER 'ixp_ci'@'localhost' IDENTIFIED BY 'ixp_ci';
+GRANT ALL PRIVILEGES ON `ixp_ci`.* TO 'ixp_ci'@'localhost';
 ```
 
-Create your `.env` for testing, such as:
+One migration creates a trigger. If binary logging is enabled on your MySQL server (the default in MySQL 8, but not in Laravel Herd), a user without global privileges can only create triggers once `log_bin_trust_function_creators` is enabled:
 
-```ini
-DB_HOST=localhost
-DB_DATABASE=ixp_ci
-DB_USERNAME=ixp_ci
-DB_PASSWORD=somepassword
+```mysql
+SET PERSIST log_bin_trust_function_creators = 1;
 ```
 
-Note that the [`phpunit.xml`](https://github.com/inex/IXP-Manager/blob/main/phpunit.xml) file in the root directory has some default settings matching the test database. You should not need to edit these.
+If you need different credentials locally, set them as shell environment variables when running the tests, which take precedence over `.env.ci`. For example:
+
+```sh
+DB_USERNAME=myuser DB_PASSWORD=mypassword ./vendor/bin/phpunit
+```
+
+### Why `.env.testing` is gitignored
+
+`.env.testing` is a generated working copy, not a configuration file, so it is correctly gitignored. Don't commit it, and don't try to rename `.env.ci` to `.env.testing`. The test environment is defined in `.env.ci`, which is committed. Make any changes to the test environment there.
+
+Some tests need different settings, such as a feature that is disabled by default. These tests use `Tests\Trait\ModifiesEnv` to edit the active env file while they run, then restore it afterwards. If a run is interrupted part-way through a test (by Ctrl-C or a fatal error), the edit is not restored. Because `.env.testing` is a throwaway copy:
+
+* an interrupted run never leaves a committed file modified, where the change could be committed by accident;
+* the next run starts from a fresh copy of `.env.ci`, so stale settings can't make later tests pass or fail for the wrong reasons.
 
 ## Setting Up Laravel Dusk
 
@@ -65,7 +79,16 @@ composer install --dev
 ./artisan dusk:update
 ```
 
-You need to set the `APP_URL` environment variable in your `.env file`. This value should match the URL you use to access your application in a browser.
+Dusk tests drive a browser against the application served by `php artisan serve`, which reads `.env`, and some Dusk tests modify `.env` while they run. So Dusk tests only run when `.env` is a copy of `.env.ci`, and they are skipped otherwise. Back up your own `.env` first:
+
+```sh
+cp .env .env.mine
+cp .env.ci .env
+# ... run the Dusk tests ...
+mv .env.mine .env
+```
+
+`APP_URL` in `.env.ci` is `http://127.0.0.1:8000`, matching `php artisan serve`.
 
 ## Test Database - Users, Passwords and API Keys
 
@@ -78,37 +101,22 @@ You need to set the `APP_URL` environment variable in your `.env file`. This val
 | `hecustuser` | *CUSTUSER* | `travisci` | |
 
 
+## Writing Tests
+
+New and changed tests must fit into the existing test suite. We will ask for changes to pull requests whose tests don't follow these conventions, including tests written with AI tools.
+
+* **Extend the existing tests.** The `tests/` directory mirrors `app/`. For example, `app/Http/Controllers/FooController.php` is tested in `tests/Http/Controllers/FooControllerTest.php`. Add test methods to the existing test class for the code you changed, and update existing tests when behaviour changes, rather than writing separate, standalone tests. Only create a new test class when none exists, in the matching directory.
+* **Make sure your test runs.** [`phpunit.xml`](https://github.com/inex/IXP-Manager/blob/main/phpunit.xml) only runs the test directories it lists. Don't use `php artisan make:test`, which creates tests in `tests/Feature` or `tests/Unit`: neither is listed, so those tests never run. Check that a new test appears in `./vendor/bin/phpunit --list-tests`.
+* **Follow the conventions.** Extend `Tests\TestCase` and name test methods `public function testWhatItChecks(): void`. We don't use Pest, `#[Test]` attributes or model factories.
+* **Use the test data.** Use the seeded test database, the users and API keys in the table above (through helpers such as `$this->getSuperUser()`), and the traits in `tests/Trait`. Create extra records in the test itself only when you need them.
+* **Test at the right level.** Test controllers and APIs with HTTP tests for each relevant privilege level. Compare generated configuration and exports with the files in `data/ci/known-good/`. Test UI create, edit and delete flows with the Dusk tests in `tests/Browser`.
+
 ## Running Unit Tests
 
-In one console session, start the artisan / Laravel web server:
+To run the tests, run PHPUnit from the root directory of IXP Manager. Unless `.env` is a copy of `.env.ci` (see *Setting Up Laravel Dusk* above), the Dusk / browser tests are skipped:
 
 ```sh
-# move to the root directory of IXP Manager
-cd $IXPROOT
-php artisan serve
-```
-
-If you are running Dusk tests, also start the Chromium driver in another console session. For example:
-
-```sh
-./vendor/laravel/dusk/bin/chromedriver-mac-arm --port=9515
-```
-
-And then kick off **all the tests** which includes PHPUnit and Laravel Dusk tests, run:
-
-```sh
-$ php artisan test
-
-  ...
-  ...
-
-  Tests:    316 passed (3206 assertions)
-  Duration: 139.11s
-```
-
-You can also use PHPUnit directly:
-
-```sh
+❯ cd $IXPROOT
 ❯ ./vendor/bin/phpunit
 PHPUnit 11.5.33 by Sebastian Bergmann and contributors.
 
@@ -127,7 +135,19 @@ Time: 02:48.456, Memory: 96.50 MB
 OK (371 tests, 3071 assertions)
 ```
 
-If you only want to run Laravel Dusk / browser tests, run the following (shown with sample output):
+To include the Dusk tests, with `.env` copied from `.env.ci`, start the artisan / Laravel web server in one console session:
+
+```sh
+php artisan serve
+```
+
+And the Chromium driver in another. For example:
+
+```sh
+./vendor/laravel/dusk/bin/chromedriver-mac-arm --port=9515
+```
+
+Then run `./vendor/bin/phpunit` as above to run all the tests. If you only want to run Laravel Dusk / browser tests, run the following (shown with sample output):
 
 ```sh
 $ php artisan dusk
@@ -228,28 +248,28 @@ Analyzing files...
 
 As the IXP Manager database schema changes over time, it will periodically be necessary to update the CI database sample data to keep it's structure in sync.
 
-The general workflow for this is as follows:
+The general workflow for this is as follows. It uses the `ixp_ci` database and credentials from `.env.ci`. The `--env=ci` option makes artisan read `.env.ci` instead of your own `.env`:
 
  - Drop and recreate the database:
 ```sql
-    DROP DATABASE ixp_ci
+    DROP DATABASE ixp_ci;
     CREATE DATABASE ixp_ci CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
 ```
  - Run the old migrations
 ```shell
-php ./artisan migrate
+php ./artisan migrate --env=ci
 ```
  - Import old sample data:
 ```shell
-cat data/ci/ci_test_db_data.sql  | mysql -h localhost -u ixp_ci -psomepassword ixp_ci
+cat data/ci/ci_test_db_data.sql  | mysql -h 127.0.0.1 -u ixp_ci -pixp_ci ixp_ci
 ```
  - Ensure the migrations to be included are put in place. This may involve writing them, moving the file, or changing git commit.
  - Apply the new migrations:
 ```shell
-php ./artisan migrate
+php ./artisan migrate --env=ci
 ```
  - Take the updated CI data dump:
 ```shell
-mysqldump --ignore-table=ixp_ci.migrations --no-create-info --complete-insert --no-create-db --skip-triggers -h localhost -u ixp_ci -psomepassword ixp_ci > data/ci/ci_test_db_data.sql
+mysqldump --ignore-table=ixp_ci.migrations --no-create-info --complete-insert --no-create-db --skip-triggers --no-tablespaces -h 127.0.0.1 -u ixp_ci -pixp_ci ixp_ci > data/ci/ci_test_db_data.sql
 ```
  - And finally, commit the changes to the repository.

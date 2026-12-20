@@ -103,6 +103,7 @@ nav:
 - Development:
     - 'Introduction': 'dev/introduction.md'
     - 'Development Policy': 'dev/policy.md'
+    - 'AI-Assisted Development': 'dev/ai.md'
     - 'API': 'dev/api.md'
     - 'Authentication': 'dev/authentication.md'
     - 'Continuous Integration': 'dev/ci.md'

@@ -15,6 +15,10 @@ git branch -u origin/main main
 git remote set-head origin -a
 ```
 
+## AI-Assisted Development
+
+AI development tools are permitted, and the repository includes guidance for AI coding agents (`AGENTS.md`, `.ai/rules/` and `.ai/skills/`). Agents never commit, push or merge: you review, and take responsibility for, everything that is committed. See [AI-Assisted Development](ai.md).
+
 ## Core vs Packages
 
 If you plan to add a significant / large piece of functionality, then please come and talk to us first via the [mailing lists](https://www.ixpmanager.org/support). There are two ways to get such contributions into IXP Manager:

@@ -1,0 +1,13 @@
+# Changes to these files need a review from the IXP Manager owners.
+#
+# AI coding agents read these when a branch is checked out, and mkdocs.yml can load Python hooks
+# and plugins that run when the site is built. See
+# https://docs.ixpmanager.org/latest/dev/ai/#reviewing-third-party-pull-requests
+#
+# This only takes effect when branch protection requires review from code owners.
+
+/AGENTS.md      @inex/owners
+/.claude/       @inex/owners
+/mkdocs.yml     @inex/owners
+/overrides/     @inex/owners
+/.github/       @inex/owners

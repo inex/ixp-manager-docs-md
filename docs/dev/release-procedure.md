@@ -43,7 +43,8 @@ There are typically three types of branches on [IXP Manager's GitHub repository]
    # in another:
    ./vendor/laravel/dusk/bin/chromedriver-mac-arm --port=9515
 
-   # and then run the tests:
+   # and then run the tests, including the Dusk tests, which need .env to
+   # be a copy of .env.ci (back up your own .env first):
    cp .env.ci .env
    ./vendor/bin/phpunit
 
