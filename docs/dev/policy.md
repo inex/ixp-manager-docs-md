@@ -65,7 +65,7 @@ The use of AI development tools and IDE features is permitted. However, contribu
 
 Developers must review, and take responsibility for, all code committed to the project. AI agents therefore never commit, push or merge; the developer does. The repository includes guidance that instructs AI agents accordingly. See [AI-Assisted Development](ai.md).
 
-Third parties contributing AI-assisted code must have a demonstrable history of software development, must have reviewed and be able to stand over the contribution themselves, and must disclose the AI tools used. Pull requests that don't meet these conditions may be closed without review; see [AI-Assisted Contributions](ai.md#ai-assisted-contributions).
+Third parties contributing AI-assisted code must have a demonstrable history of software development, must have reviewed and be able to stand over the contribution themselves, and must disclose the AI tools used. Pull requests that we believe are predominantly AI-generated without experienced review may be closed with little or no comment, as they would shift the burden of review and long-term maintenance onto the development team; see [AI-Assisted Contributions](ai.md#ai-assisted-contributions).
 
 ## Supply-Chain Security
 

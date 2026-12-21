@@ -25,9 +25,15 @@ If your pull request includes AI-assisted code:
 * **Tell us which AI tools you used.** Say in the pull request description which tools (and models) you used, and what you used them for.
 * **Meet our usual standards.** These include tests that fit the existing suite (see [Writing Tests](ci.md#writing-tests)), documentation, and a signed [Contributor License Agreement](cla.md).
 
-Where we believe a pull request doesn't meet these conditions, we will close it without detailed review or comment. For example, this applies to substantially AI-generated code from an account with no visible development history and no explanation of the contributor's experience. This isn't a judgement of anyone personally. Reviewing code takes significant time from a small team, and we need to spend that time where it's most likely to lead to a safe, maintainable change.
+### Why We Close AI-Generated Pull Requests
 
-**Have an idea, but you're not a developer?** It's still very welcome. Please open a [feature request](https://github.com/inex/IXP-Manager/issues/new?template=feature_request.md) describing what you need and why, rather than a pull request. A clear description of the problem is more useful to us than generated code, and we're happy to develop improvements that fit IXP Manager.
+AI is a useful development tool, but it's only a tool, not a replacement for experienced developer skills. AI tools get a lot right, but they write code without the context of how IXP Manager is used in real life, and often miss bigger-picture issues, particularly architectural ones. In practice, raw AI output needs a substantial degree of review, usually much more than code written by an experienced developer. That review takes real developer time, and lots of it.
+
+So if we believe a pull request is predominantly AI-generated without experienced review, we're likely to close it with little or no comment. That isn't because we're not interested in the feature. It's because such contributions push the responsibility for both review and long-term maintenance onto the IXP Manager development team, and accepting them has a real cost. We want IXP Manager to stay sustainable to develop and maintain in the long term.
+
+### Not a Developer? Open a Feature Request
+
+Ideas are very welcome, whether or not you're a developer. Please open a [feature request](https://github.com/inex/IXP-Manager/issues/new?template=feature_request.md) describing what you need and why, rather than a pull request. A clear description of the problem is more useful to us than generated code, and we're happy to develop improvements that fit IXP Manager.
 
 ## Reviewing Third-Party Pull Requests
 
