@@ -83,10 +83,17 @@ Then run any browser test like any other test:
 ./vendor/bin/phpunit tests/Browser/VlanControllerTest.php
 ```
 
-There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use `.env.testing` and the `ixp_ci` database, and never use or change your own `.env`. They start ChromeDriver and their own web server (`php artisan serve --env=testing`), and stop them when they finish.
+To watch a test in the browser, set `DUSK_SLOW` to the number of milliseconds to wait before each action, such as a click or a page load. Without it, the browser is hidden and the tests run at full speed:
+
+```sh
+DUSK_SLOW=500 ./vendor/bin/phpunit tests/Browser/VlanControllerTest.php
+```
+
+There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use `.env.testing` and the `ixp_ci` database, and never use or change your own `.env`. They start ChromeDriver and their own web server, and stop them when they finish.
 
 * The web server uses `http://127.0.0.1:8000`, which is `APP_URL` in `.env.ci`. If something else is using that port, such as your own `php artisan serve`, the tests stop with an error rather than risk testing your development environment. Stop the other server first. If a test run was killed, its web server may still be running: `lsof -i :8000` shows it.
 * The web server only reads `.env.testing`, so database credentials set as shell environment variables (see above) do not apply to the Dusk tests.
+* Every form and AJAX request needs a valid CSRF token. Laravel can also accept a request because the browser says that it comes from the same site, but browsers only say so for HTTPS sites and `localhost`. The web server ignores this (see `tests/server.php`), so that the tests notice a form that has lost its token.
 * Don't run the Dusk tests at the same time as other tests. They share the database and `.env.testing`.
 * `php artisan dusk` reads your own `.env` first and passes its settings on to the tests, which then refuse to run. Use `./vendor/bin/phpunit`, or `php artisan dusk --env=testing`.
 
