@@ -3317,10 +3317,14 @@ php<span class="w"> </span>artisan<span class="w"> </span>dusk:chrome-driver<spa
 <p>Then run any browser test like any other test:</p>
 <div class="highlight"><pre><span></span><code>./vendor/bin/phpunit<span class="w"> </span>tests/Browser/VlanControllerTest.php
 </code></pre></div>
-<p>There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use <code>.env.testing</code> and the <code>ixp_ci</code> database, and never use or change your own <code>.env</code>. They start ChromeDriver and their own web server (<code>php artisan serve --env=testing</code>), and stop them when they finish.</p>
+<p>To watch a test in the browser, set <code>DUSK_SLOW</code> to the number of milliseconds to wait before each action, such as a click or a page load. Without it, the browser is hidden and the tests run at full speed:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">DUSK_SLOW</span><span class="o">=</span><span class="m">500</span><span class="w"> </span>./vendor/bin/phpunit<span class="w"> </span>tests/Browser/VlanControllerTest.php
+</code></pre></div>
+<p>There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use <code>.env.testing</code> and the <code>ixp_ci</code> database, and never use or change your own <code>.env</code>. They start ChromeDriver and their own web server, and stop them when they finish.</p>
 <ul>
 <li>The web server uses <code>http://127.0.0.1:8000</code>, which is <code>APP_URL</code> in <code>.env.ci</code>. If something else is using that port, such as your own <code>php artisan serve</code>, the tests stop with an error rather than risk testing your development environment. Stop the other server first. If a test run was killed, its web server may still be running: <code>lsof -i :8000</code> shows it.</li>
 <li>The web server only reads <code>.env.testing</code>, so database credentials set as shell environment variables (see above) do not apply to the Dusk tests.</li>
+<li>Every form and AJAX request needs a valid CSRF token. Laravel can also accept a request because the browser says that it comes from the same site, but browsers only say so for HTTPS sites and <code>localhost</code>. The web server ignores this (see <code>tests/server.php</code>), so that the tests notice a form that has lost its token.</li>
 <li>Don't run the Dusk tests at the same time as other tests. They share the database and <code>.env.testing</code>.</li>
 <li><code>php artisan dusk</code> reads your own <code>.env</code> first and passes its settings on to the tests, which then refuse to run. Use <code>./vendor/bin/phpunit</code>, or <code>php artisan dusk --env=testing</code>.</li>
 </ul>
@@ -3505,7 +3509,7 @@ Analyzing<span class="w"> </span>files...
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 12:31:15 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 14:09:34 UTC">December 30, 2026</span>
   </span>
 
     
