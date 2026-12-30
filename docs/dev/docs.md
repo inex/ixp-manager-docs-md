@@ -19,21 +19,14 @@ If you haven't already, install MkDocs. These instructions work on MacOS as of 2
 ```sh
 # create a venv
 python3 -m venv venv
-cd venv
 
-# install mkdocs
-./bin/pip install mkdocs mike pymdown-extensions mkdocs-material \
-    mkdocs-git-revision-date-localized-plugin
+# install mkdocs and its plugins
+./venv/bin/pip install -r requirements.txt
 ```
 
-You can also update the local mkdocs packages via:
+The package versions are pinned in `requirements.txt` so that everyone builds the documentation with the same versions. Run the same `pip install` command again whenever that file changes.
 
-```sh
-cd venv
-
-./bin/pip install mkdocs mike pymdown-extensions mkdocs-material \
-    mkdocs-git-revision-date-localized-plugin -U
-```
+To update a package, change its version in `requirements.txt`, reinstall, and check that the documentation still builds and displays correctly before committing the change. Keep `mkdocs` below version 2.0, which does not support plugins and cannot read our `mkdocs.yml`.
 
 
 The documentation can then be built locally as follows:

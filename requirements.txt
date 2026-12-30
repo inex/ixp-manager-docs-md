@@ -1,0 +1,8 @@
+# Python packages used to build the documentation. See docs/dev/docs.md.
+#
+# mkdocs must stay below 2.0: it drops plugin support and cannot read mkdocs.yml.
+mike==2.2.0
+mkdocs==1.6.1
+mkdocs-git-revision-date-localized-plugin==1.8.1
+mkdocs-material==9.8.3
+pymdown-extensions==14.1
