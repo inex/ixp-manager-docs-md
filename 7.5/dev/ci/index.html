@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -50,7 +50,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3286,9 +3286,9 @@
 <li><code>phpunit.xml</code> also forces the database to <code>ixp_ci</code>. <strong>The tests wipe and reseed this database</strong>, so use it only for testing.</li>
 </ul>
 <p>The tests automatically migrate the database schema and seed it with the known good sample data. <code>.env.ci</code> connects to MySQL on <code>127.0.0.1</code> as user <code>ixp_ci</code> with password <code>ixp_ci</code>, and these are the credentials CI uses. Don't run the tests as <code>root</code>. As an administrative MySQL user, create the database and a user that can only access it:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;ixp_ci&#39;</span><span class="nv">@&#39;localhost&#39;</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;ixp_ci&#39;</span><span class="p">;</span>
-<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;ixp_ci&#39;</span><span class="nv">@&#39;localhost&#39;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="k">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'ixp_ci'</span><span class="nv">@'localhost'</span><span class="w"> </span><span class="k">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'ixp_ci'</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n n-Quoted">`ixp_ci`</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'ixp_ci'</span><span class="nv">@'localhost'</span><span class="p">;</span>
 </code></pre></div>
 <p>One migration creates a trigger. If binary logging is enabled on your MySQL server (the default in MySQL 8, but not in Laravel Herd), a user without global privileges can only create triggers once <code>log_bin_trust_function_creators</code> is enabled:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">PERSIST</span><span class="w"> </span><span class="n">log_bin_trust_function_creators</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
@@ -3310,19 +3310,20 @@
 <span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 composer<span class="w"> </span>install<span class="w"> </span>--dev
 
-<span class="c1"># install Chromium:</span>
-./artisan<span class="w"> </span>dusk:install
-
-<span class="c1"># or update it:</span>
-./artisan<span class="w"> </span>dusk:update
+<span class="c1"># install the ChromeDriver version that matches your installed Chrome / Chromium,</span>
+<span class="c1"># and again whenever the browser is updated:</span>
+php<span class="w"> </span>artisan<span class="w"> </span>dusk:chrome-driver<span class="w"> </span>--detect
 </code></pre></div>
-<p>Dusk tests drive a browser against the application served by <code>php artisan serve</code>, which reads <code>.env</code>, and some Dusk tests modify <code>.env</code> while they run. So Dusk tests only run when <code>.env</code> is a copy of <code>.env.ci</code>, and they are skipped otherwise. Back up your own <code>.env</code> first:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env<span class="w"> </span>.env.mine
-cp<span class="w"> </span>.env.ci<span class="w"> </span>.env
-<span class="c1"># ... run the Dusk tests ...</span>
-mv<span class="w"> </span>.env.mine<span class="w"> </span>.env
+<p>Then run any browser test like any other test:</p>
+<div class="highlight"><pre><span></span><code>./vendor/bin/phpunit<span class="w"> </span>tests/Browser/VlanControllerTest.php
 </code></pre></div>
-<p><code>APP_URL</code> in <code>.env.ci</code> is <code>http://127.0.0.1:8000</code>, matching <code>php artisan serve</code>.</p>
+<p>There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use <code>.env.testing</code> and the <code>ixp_ci</code> database, and never use or change your own <code>.env</code>. They start ChromeDriver and their own web server (<code>php artisan serve --env=testing</code>), and stop them when they finish.</p>
+<ul>
+<li>The web server uses <code>http://127.0.0.1:8000</code>, which is <code>APP_URL</code> in <code>.env.ci</code>. If something else is using that port, such as your own <code>php artisan serve</code>, the tests stop with an error rather than risk testing your development environment. Stop the other server first. If a test run was killed, its web server may still be running: <code>lsof -i :8000</code> shows it.</li>
+<li>The web server only reads <code>.env.testing</code>, so database credentials set as shell environment variables (see above) do not apply to the Dusk tests.</li>
+<li>Don't run the Dusk tests at the same time as other tests. They share the database and <code>.env.testing</code>.</li>
+<li><code>php artisan dusk</code> reads your own <code>.env</code> first and passes its settings on to the tests, which then refuse to run. Use <code>./vendor/bin/phpunit</code>, or <code>php artisan dusk --env=testing</code>.</li>
+</ul>
 <h2 id="test-database-users-passwords-and-api-keys">Test Database - Users, Passwords and API Keys<a class="headerlink" href="#test-database-users-passwords-and-api-keys" title="Permanent link"></a></h2>
 <table>
 <thead>
@@ -3376,79 +3377,65 @@ mv<span class="w"> </span>.env.mine<span class="w"> </span>.env
 <li><strong>Test at the right level.</strong> Test controllers and APIs with HTTP tests for each relevant privilege level. Compare generated configuration and exports with the files in <code>data/ci/known-good/</code>. Test UI create, edit and delete flows with the Dusk tests in <code>tests/Browser</code>.</li>
 </ul>
 <h2 id="running-unit-tests">Running Unit Tests<a class="headerlink" href="#running-unit-tests" title="Permanent link"></a></h2>
-<p>To run the tests, run PHPUnit from the root directory of IXP Manager. Unless <code>.env</code> is a copy of <code>.env.ci</code> (see <em>Setting Up Laravel Dusk</em> above), the Dusk / browser tests are skipped:</p>
+<p>To run the tests, run PHPUnit from the root directory of IXP Manager. This runs everything except the Dusk / browser tests, which are slower and need ChromeDriver (see <em>Setting Up Laravel Dusk</em> above):</p>
 <div class="highlight"><pre><span></span><code>❯<span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 ❯<span class="w"> </span>./vendor/bin/phpunit
-PHPUnit<span class="w"> </span><span class="m">11</span>.5.33<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
+PHPUnit<span class="w"> </span><span class="m">12</span>.5.50<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
 
-Runtime:<span class="w">       </span>PHP<span class="w"> </span><span class="m">8</span>.4.11
+Runtime:<span class="w">       </span>PHP<span class="w"> </span><span class="m">8</span>.4.29
 Configuration:<span class="w"> </span>/Users/barryo/dev/ixpm-inex/phpunit.xml
 
-...............................................................<span class="w">  </span><span class="m">63</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">16</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">126</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">33</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">189</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">50</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">252</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">67</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">315</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">84</span>%<span class="o">)</span>
-........................................................<span class="w">        </span><span class="m">371</span><span class="w"> </span>/<span class="w"> </span><span class="m">371</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
+.............................................................<span class="w">   </span><span class="m">61</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w">  </span><span class="m">5</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">122</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">11</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">183</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">17</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">244</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">23</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">305</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">28</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">366</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">34</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">427</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">40</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">488</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">46</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">549</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">52</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">610</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">57</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">671</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">63</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">732</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">69</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">793</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">75</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">854</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">81</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">915</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">86</span>%<span class="o">)</span>
+.............................................................<span class="w">  </span><span class="m">976</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">92</span>%<span class="o">)</span>
+.............................................................<span class="w"> </span><span class="m">1037</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">98</span>%<span class="o">)</span>
+.................<span class="w">                                             </span><span class="m">1054</span><span class="w"> </span>/<span class="w"> </span><span class="m">1054</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
 
-Time:<span class="w"> </span><span class="m">02</span>:48.456,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">96</span>.50<span class="w"> </span>MB
+Time:<span class="w"> </span><span class="m">01</span>:25.406,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">159</span>.00<span class="w"> </span>MB
 
-OK<span class="w"> </span><span class="o">(</span><span class="m">371</span><span class="w"> </span>tests,<span class="w"> </span><span class="m">3071</span><span class="w"> </span>assertions<span class="o">)</span>
+OK<span class="w"> </span><span class="o">(</span><span class="m">1054</span><span class="w"> </span>tests,<span class="w"> </span><span class="m">4979</span><span class="w"> </span>assertions<span class="o">)</span>
 </code></pre></div>
-<p>To include the Dusk tests, with <code>.env</code> copied from <code>.env.ci</code>, start the artisan / Laravel web server in one console session:</p>
-<div class="highlight"><pre><span></span><code>php<span class="w"> </span>artisan<span class="w"> </span>serve
-</code></pre></div>
-<p>And the Chromium driver in another. For example:</p>
-<div class="highlight"><pre><span></span><code>./vendor/laravel/dusk/bin/chromedriver-mac-arm<span class="w"> </span>--port<span class="o">=</span><span class="m">9515</span>
-</code></pre></div>
-<p>Then run <code>./vendor/bin/phpunit</code> as above to run all the tests. If you only want to run Laravel Dusk / browser tests, run the following (shown with sample output):</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>dusk
+<p>To run the Dusk / browser tests:</p>
+<div class="highlight"><pre><span></span><code>❯<span class="w"> </span>./vendor/bin/phpunit<span class="w"> </span>--testsuite<span class="w"> </span><span class="s1">'Dusk / Browser Test Suite'</span>
+PHPUnit<span class="w"> </span><span class="m">12</span>.5.50<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
 
-<span class="w">   </span>PASS<span class="w">  </span>Tests<span class="se">\B</span>rowser<span class="se">\A</span>piKeyControllerTest
-
-<span class="w">   </span>PASS<span class="w">  </span>Tests<span class="se">\B</span>rowser<span class="se">\C</span>abinetControllerTest
-<span class="w">   </span>✓<span class="w"> </span>cabinet
-
-<span class="w">   </span>...
-
-<span class="w">   </span>PASS<span class="w">  </span>Tests<span class="se">\B</span>rowser<span class="se">\V</span>lanControllerTest
-<span class="w">   </span>✓<span class="w"> </span>add
-
-<span class="w">  </span>Tests:<span class="w">    </span><span class="m">24</span><span class="w"> </span>passed<span class="w"> </span><span class="o">(</span><span class="m">2259</span><span class="w"> </span>assertions<span class="o">)</span>
-<span class="w">  </span>Duration:<span class="w"> </span><span class="m">117</span>.17s
-</code></pre></div>
-<p>If you want to exclude the browser based tests, just exclude that directory as follows:</p>
-<div class="highlight"><pre><span></span><code>$<span class="w"> </span>./vendor/bin/phpunit<span class="w"> </span>--filter<span class="w"> </span><span class="s1">&#39;/^((?!Tests\\Browser).)*$/&#39;</span>
-PHPUnit<span class="w"> </span><span class="m">11</span>.5.34<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
-
-Runtime:<span class="w">       </span>PHP<span class="w"> </span><span class="m">8</span>.4.11
+Runtime:<span class="w">       </span>PHP<span class="w"> </span><span class="m">8</span>.4.29
 Configuration:<span class="w"> </span>/Users/barryo/dev/ixpm-inex/phpunit.xml
 
-...............................................................<span class="w">  </span><span class="m">63</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">16</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">126</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">33</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">189</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">50</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">252</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">67</span>%<span class="o">)</span>
-...............................................................<span class="w"> </span><span class="m">315</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="m">84</span>%<span class="o">)</span>
-.........................................................<span class="w">       </span><span class="m">372</span><span class="w"> </span>/<span class="w"> </span><span class="m">372</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
+.................................................................<span class="w"> </span><span class="m">65</span><span class="w"> </span>/<span class="w"> </span><span class="m">65</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
 
-Time:<span class="w"> </span><span class="m">02</span>:57.036,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">98</span>.50<span class="w"> </span>MB
 
-OK<span class="w"> </span><span class="o">(</span><span class="m">372</span><span class="w"> </span>tests,<span class="w"> </span><span class="m">3081</span><span class="w"> </span>assertions<span class="o">)</span>
+Time:<span class="w"> </span><span class="m">04</span>:57.597,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">81</span>.00<span class="w"> </span>MB
+
+OK<span class="w"> </span><span class="o">(</span><span class="m">65</span><span class="w"> </span>tests,<span class="w"> </span><span class="m">2812</span><span class="w"> </span>assertions<span class="o">)</span>
 </code></pre></div>
 <p>You can also limit tests to specific test suites:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --testsuite &#39;Dusk / Browser Test Suite&#39;
-$ ./vendor/bin/phpunit --testsuite &#39;Docstore Test Suite&#39;
-$ ./vendor/bin/phpunit --testsuite &#39;IXP Manager Test Suite&#39;
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --testsuite 'Docstore Test Suite'
+$ ./vendor/bin/phpunit --testsuite 'IXP Manager Test Suite'
 </code></pre></div>
 <p>Or specific test directories:</p>
 <div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit tests/API
 $ ./vendor/bin/phpunit tests/Utils
 </code></pre></div>
-<p>Or a specific class:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter &#39;ApiKeyControllerTest&#39;
+<p>Or a specific class (for a Dusk test, give its path, as <code>--filter</code> alone does not look in <code>tests/Browser</code>):</p>
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter 'MrtgTest'
+$ ./vendor/bin/phpunit tests/Browser/ApiKeyControllerTest.php
 </code></pre></div>
 <p>Or a specific test method:</p>
-<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter &#39;MrtgTest::testMrtgConfigurationGeneration&#39;
+<div class="highlight"><pre><span></span><code>$ ./vendor/bin/phpunit --filter 'MrtgTest::testMrtgConfigurationGeneration'
 </code></pre></div>
 <h2 id="running-psalm-static-code-analysis">Running Psalm Static Code Analysis<a class="headerlink" href="#running-psalm-static-code-analysis" title="Permanent link"></a></h2>
 <p>This is very easy if you've following the above <code>composer install --dev</code> step:</p>
@@ -3481,7 +3468,7 @@ Analyzing<span class="w"> </span>files...
 <ul>
 <li>Drop and recreate the database:
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="k">DROP</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="p">;</span>
-<span class="w">    </span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4&#39;</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;utf8mb4_unicode_ci&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">ixp_ci</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4'</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'utf8mb4_unicode_ci'</span><span class="p">;</span>
 </code></pre></div></li>
 <li>Run the old migrations
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>./artisan<span class="w"> </span>migrate<span class="w"> </span>--env<span class="o">=</span>ci
@@ -3518,7 +3505,7 @@ Analyzing<span class="w"> </span>files...
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 11:41:35 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 12:31:15 UTC">December 30, 2026</span>
   </span>
 
     
@@ -3610,10 +3597,10 @@ Analyzing<span class="w"> </span>files...
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
