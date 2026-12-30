@@ -37,16 +37,11 @@ There are typically three types of branches on [IXP Manager's GitHub repository]
 8. Update any necessary documentation on https://docs.ixpmanager.org/. Also update the current and development tags so that the versioned documenation will default to the new release major.minor if necessary.
 9.  Run the full suite of PHPUnit tests and Pslam static code analysis:
    ```sh
-   # in one tab:
-   php artisan serve
-
-   # in another:
-   ./vendor/laravel/dusk/bin/chromedriver-mac-arm --port=9515
-
-   # and then run the tests, including the Dusk tests, which need .env to
-   # be a copy of .env.ci (back up your own .env first):
-   cp .env.ci .env
    ./vendor/bin/phpunit
+
+   # the Dusk / browser tests (port 8000 must be free):
+   php artisan dusk:chrome-driver --detect
+   ./vendor/bin/phpunit --testsuite 'Dusk / Browser Test Suite'
 
    # static code analysis:
    ./vendor/bin/psalm --clear-cache

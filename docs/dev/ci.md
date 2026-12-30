@@ -72,23 +72,23 @@ You need to ensure the development packages for IXP Manager are installed via:
 cd $IXPROOT
 composer install --dev
 
-# install Chromium:
-./artisan dusk:install
-
-# or update it:
-./artisan dusk:update
+# install the ChromeDriver version that matches your installed Chrome / Chromium,
+# and again whenever the browser is updated:
+php artisan dusk:chrome-driver --detect
 ```
 
-Dusk tests drive a browser against the application served by `php artisan serve`, which reads `.env`, and some Dusk tests modify `.env` while they run. So Dusk tests only run when `.env` is a copy of `.env.ci`, and they are skipped otherwise. Back up your own `.env` first:
+Then run any browser test like any other test:
 
 ```sh
-cp .env .env.mine
-cp .env.ci .env
-# ... run the Dusk tests ...
-mv .env.mine .env
+./vendor/bin/phpunit tests/Browser/VlanControllerTest.php
 ```
 
-`APP_URL` in `.env.ci` is `http://127.0.0.1:8000`, matching `php artisan serve`.
+There is nothing else to start and no configuration to change. Like all the other tests, the Dusk tests use `.env.testing` and the `ixp_ci` database, and never use or change your own `.env`. They start ChromeDriver and their own web server (`php artisan serve --env=testing`), and stop them when they finish.
+
+* The web server uses `http://127.0.0.1:8000`, which is `APP_URL` in `.env.ci`. If something else is using that port, such as your own `php artisan serve`, the tests stop with an error rather than risk testing your development environment. Stop the other server first. If a test run was killed, its web server may still be running: `lsof -i :8000` shows it.
+* The web server only reads `.env.testing`, so database credentials set as shell environment variables (see above) do not apply to the Dusk tests.
+* Don't run the Dusk tests at the same time as other tests. They share the database and `.env.testing`.
+* `php artisan dusk` reads your own `.env` first and passes its settings on to the tests, which then refuse to run. Use `./vendor/bin/phpunit`, or `php artisan dusk --env=testing`.
 
 ## Test Database - Users, Passwords and API Keys
 
@@ -113,84 +113,60 @@ New and changed tests must fit into the existing test suite. We will ask for cha
 
 ## Running Unit Tests
 
-To run the tests, run PHPUnit from the root directory of IXP Manager. Unless `.env` is a copy of `.env.ci` (see *Setting Up Laravel Dusk* above), the Dusk / browser tests are skipped:
+To run the tests, run PHPUnit from the root directory of IXP Manager. This runs everything except the Dusk / browser tests, which are slower and need ChromeDriver (see *Setting Up Laravel Dusk* above):
 
 ```sh
 ❯ cd $IXPROOT
 ❯ ./vendor/bin/phpunit
-PHPUnit 11.5.33 by Sebastian Bergmann and contributors.
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
 
-Runtime:       PHP 8.4.11
+Runtime:       PHP 8.4.29
 Configuration: /Users/barryo/dev/ixpm-inex/phpunit.xml
 
-...............................................................  63 / 371 ( 16%)
-............................................................... 126 / 371 ( 33%)
-............................................................... 189 / 371 ( 50%)
-............................................................... 252 / 371 ( 67%)
-............................................................... 315 / 371 ( 84%)
-........................................................        371 / 371 (100%)
+.............................................................   61 / 1054 (  5%)
+.............................................................  122 / 1054 ( 11%)
+.............................................................  183 / 1054 ( 17%)
+.............................................................  244 / 1054 ( 23%)
+.............................................................  305 / 1054 ( 28%)
+.............................................................  366 / 1054 ( 34%)
+.............................................................  427 / 1054 ( 40%)
+.............................................................  488 / 1054 ( 46%)
+.............................................................  549 / 1054 ( 52%)
+.............................................................  610 / 1054 ( 57%)
+.............................................................  671 / 1054 ( 63%)
+.............................................................  732 / 1054 ( 69%)
+.............................................................  793 / 1054 ( 75%)
+.............................................................  854 / 1054 ( 81%)
+.............................................................  915 / 1054 ( 86%)
+.............................................................  976 / 1054 ( 92%)
+............................................................. 1037 / 1054 ( 98%)
+.................                                             1054 / 1054 (100%)
 
-Time: 02:48.456, Memory: 96.50 MB
+Time: 01:25.406, Memory: 159.00 MB
 
-OK (371 tests, 3071 assertions)
+OK (1054 tests, 4979 assertions)
 ```
 
-To include the Dusk tests, with `.env` copied from `.env.ci`, start the artisan / Laravel web server in one console session:
+To run the Dusk / browser tests:
 
 ```sh
-php artisan serve
-```
+❯ ./vendor/bin/phpunit --testsuite 'Dusk / Browser Test Suite'
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
 
-And the Chromium driver in another. For example:
-
-```sh
-./vendor/laravel/dusk/bin/chromedriver-mac-arm --port=9515
-```
-
-Then run `./vendor/bin/phpunit` as above to run all the tests. If you only want to run Laravel Dusk / browser tests, run the following (shown with sample output):
-
-```sh
-$ php artisan dusk
-
-   PASS  Tests\Browser\ApiKeyControllerTest
-
-   PASS  Tests\Browser\CabinetControllerTest
-   ✓ cabinet
- 
-   ...
-
-   PASS  Tests\Browser\VlanControllerTest
-   ✓ add
-
-  Tests:    24 passed (2259 assertions)
-  Duration: 117.17s
-```
-
-If you want to exclude the browser based tests, just exclude that directory as follows:
-
-```sh
-$ ./vendor/bin/phpunit --filter '/^((?!Tests\\Browser).)*$/'
-PHPUnit 11.5.34 by Sebastian Bergmann and contributors.
-
-Runtime:       PHP 8.4.11
+Runtime:       PHP 8.4.29
 Configuration: /Users/barryo/dev/ixpm-inex/phpunit.xml
 
-...............................................................  63 / 372 ( 16%)
-............................................................... 126 / 372 ( 33%)
-............................................................... 189 / 372 ( 50%)
-............................................................... 252 / 372 ( 67%)
-............................................................... 315 / 372 ( 84%)
-.........................................................       372 / 372 (100%)
+................................................................. 65 / 65 (100%)
 
-Time: 02:57.036, Memory: 98.50 MB
 
-OK (372 tests, 3081 assertions)
+Time: 04:57.597, Memory: 81.00 MB
+
+OK (65 tests, 2812 assertions)
 ```
 
 You can also limit tests to specific test suites:
 
 ```
-$ ./vendor/bin/phpunit --testsuite 'Dusk / Browser Test Suite'
 $ ./vendor/bin/phpunit --testsuite 'Docstore Test Suite'
 $ ./vendor/bin/phpunit --testsuite 'IXP Manager Test Suite'
 ```
@@ -202,10 +178,11 @@ $ ./vendor/bin/phpunit tests/API
 $ ./vendor/bin/phpunit tests/Utils
 ```
 
-Or a specific class:
+Or a specific class (for a Dusk test, give its path, as `--filter` alone does not look in `tests/Browser`):
 
 ```
-$ ./vendor/bin/phpunit --filter 'ApiKeyControllerTest'
+$ ./vendor/bin/phpunit --filter 'MrtgTest'
+$ ./vendor/bin/phpunit tests/Browser/ApiKeyControllerTest.php
 ```
 
 Or a specific test method:
