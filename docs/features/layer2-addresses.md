@@ -146,6 +146,11 @@ IXP_FE_LAYER2_ADDRESSES_CUST_PARAMS_MIN_ADDRESSES=1
 IXP_FE_LAYER2_ADDRESSES_CUST_PARAMS_MAX_ADDRESSES=2
 ```
 
+Users then get an *Edit* link beside the MAC addresses of each of their ports in the portal, which opens `/layer2-address/vlan-interface/<id>`.
+
+!!! note
+    In v7.5.0 and earlier, this page was under `/admin`, so users could not open it at IXPs that [restrict access to `/admin`](../install/security.md#securing-administrative-functions). If you added a web server exception for `/admin/layer2-address/vlan-interface/` to work around this, you can remove it after upgrading.
+
 When a MAC is added, a `IXP\Events\Layer2Address\Added` event is triggered and, similarly, when a MAC is deleted a `IXP\Events\Layer2Address\Deleted` event is triggered. We have created an event listener for these to fire off an email in both cases. To enable this listener, set the following `.env` settings:
 
 ```
