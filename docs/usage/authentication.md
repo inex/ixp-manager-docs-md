@@ -6,6 +6,8 @@ When a user is created on the system, their account is assigned a random passwor
 
 Administrative users are unable to set a user's password. Users can change their passwords via their *Profile* page, or reset them using the password reset feature.
 
+Either way, the user's other *Remember me* sessions are logged out.
+
 ### Password Hashing and Cost
 
 All passwords are stored as bcrypt hashes. In v7.3.0 the default bcrypt cost was increased to 13, keeping it in line with recommendations for hardware in 2026. The setting can be changed in the `.env` if desired:
