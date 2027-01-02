@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2761,7 +2789,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2790,6 +2818,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3155,31 +3239,31 @@
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/example/content/<span class="o">{</span><span class="m">0</span>,1,2,3<span class="o">}</span>
 </code></pre></div>
 <p>where the directories <code>0, 1, 2, 3</code> represent the <em>minimum required user privilege</em> to access the content. You can now create your content page as follows:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/content/0/example.foil.php<span class="w"> </span>resources/skins/example/content/0/misc-benefits.foil.php
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/content/0/example.blade.php<span class="w"> </span>resources/skins/example/content/0/misc-benefits.blade.php
 </code></pre></div>
 <p>and then edit that page.</p>
 <p>It can be accessed using a URL such as: <code>https://ixp.example.com/content/0/misc-benefits</code> where the route template is: <code>content/{priv}/{page}</code>.</p>
 <ul>
 <li><code>{priv}</code> is the <em>minimum required user privilege</em> required to access the page and is used first for testing the user's permissions and second as the directory to check for the file.</li>
-<li><code>{page}</code> is the name of the file to load (less <code>.foil.php</code>) and <strong>please be aware that this is normalised as follows:</strong>
+<li><code>{page}</code> is the name of the file to load (less <code>.blade.php</code>) and <strong>please be aware that this is normalised as follows:</strong>
 <div class="highlight"><pre><span></span><code><span class="x">preg_replace( '/[^a-z0-9\-_]/', '', strtolower( $page ) )</span>
 </code></pre></div>
 i.e. the file name can only contain characters from the class <code>[a-z0-9\-_]</code> and all lower case.</li>
 </ul>
-<p>The <code>example.foil.php</code> template copied above should provide the necessary structure for you. Essentially just replace the title and the content.</p>
+<p>The <code>example.blade.php</code> template copied above should provide the necessary structure for you. Essentially just replace the title and the content.</p>
 <p>For publicly accessible documents, there is an alias route:</p>
 <div class="highlight"><pre><span></span><code>/public-content/{page}  -&gt; treated as: /content/0/{page}
 </code></pre></div>
 <h2 id="support-contact-template">Support / Contact Template<a class="headerlink" href="#support-contact-template" title="Permanent link"></a></h2>
 <p>IXP Manager ships with a link to <em>Support</em> in the main title menu. You should copy and adjust this as necessary via skinning:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/content/0/support.foil.php<span class="w"> </span>resources/skins/example/content/0/support.foil.php
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/content/0/support.blade.php<span class="w"> </span>resources/skins/example/content/0/support.blade.php
 </code></pre></div>
 <h2 id="documentation-menu">Documentation Menu<a class="headerlink" href="#documentation-menu" title="Permanent link"></a></h2>
 <p>You can link to your own static contact pages using the <em>Documentation</em> menu by skinning this file:</p>
-<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/layouts/header-documentation.foil.php<span class="w"> </span>resources/skins/example/layouts/header-documentation.foil.php
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>resources/views/layouts/header-documentation.blade.php<span class="w"> </span>resources/skins/example/layouts/header-documentation.blade.php
 </code></pre></div>
 <p>The stock version includes a link to the example page and a external link to the IXP Manager website <em>(we would be much obliged if you left this in place!)</em>.</p>
-<p>INEX's own version of this can be found in the shipped <code>resources/skins/inex/header-documentation.foil.php</code> file which shows how we use it.</p>
+<p>INEX's own version of this can be found in the shipped <code>resources/skins/inex/header-documentation.blade.php</code> file which shows how we use it.</p>
 
 
 
@@ -3200,7 +3284,7 @@ i.e. the file name can only contain characters from the class <code>[a-z0-9\-_]<
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 21, 2024 12:34:10 UTC">September 21, 2024</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

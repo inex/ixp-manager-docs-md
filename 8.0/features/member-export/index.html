@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2739,7 +2767,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2768,6 +2796,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3110,20 +3194,20 @@
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/example/content/members/<span class="o">{</span><span class="m">0</span>,1,2,3<span class="o">}</span>
 </code></pre></div>
 <p>where the directories <code>0, 1, 2, 3</code> represent the <em>minimum required user privilege</em> to access the template. You can now create your export template page by creating a file:</p>
-<div class="highlight"><pre><span></span><code>resources/skins/example/content/members/0/lonap.foil.php
+<div class="highlight"><pre><span></span><code>resources/skins/example/content/members/0/lonap.blade.php
 </code></pre></div>
 <p>and then edit that page. In fact, we have bundled three examples in the following locations:</p>
 <ol>
-<li><code>resources/skins/example/content/members/3/lonap.foil.php</code>: a table that replicates how LONAP have traditionally listed their members (<a href="https://www.lonap.net/members.shtml">see here</a>). It would be accessed via: https://ixp.example.com/content/members/3/lonap</li>
-<li><code>resources/skins/example/content/members/3/json-example.foil.php</code>: a JSON example of the above. The HTTP response content type is set to JSON with <code>.json</code> is added to the URL. However you have to ensure your template outputs JSON also. This would be accessed via: https://ixp.example.com/content/members/3/json-example.json</li>
-<li><code>resources/skins/inex/content/members/0/list.foil.php</code>: what we at INEX use to generate <a href="https://www.inex.ie/about-us/inex-members/">this members list</a>. You can access the real data via: https://www.inex.ie/ixp/content/members/0/list.json (not that this is publicly accessible).</li>
+<li><code>resources/skins/example/content/members/3/lonap.blade.php</code>: a table that replicates how LONAP have traditionally listed their members (<a href="https://www.lonap.net/members.shtml">see here</a>). It would be accessed via: https://ixp.example.com/content/members/3/lonap</li>
+<li><code>resources/skins/example/content/members/3/json-example.blade.php</code>: a JSON example of the above. The HTTP response content type is set to JSON with <code>.json</code> is added to the URL. However you have to ensure your template outputs JSON also. This would be accessed via: https://ixp.example.com/content/members/3/json-example.json</li>
+<li><code>resources/skins/inex/content/members/0/list.blade.php</code>: what we at INEX use to generate <a href="https://www.inex.ie/about-us/inex-members/">this members list</a>. You can access the real data via: https://www.inex.ie/ixp/content/members/0/list.json (not that this is publicly accessible).</li>
 </ol>
 <p>The format of the URL to access these member export templates is:</p>
 <div class="highlight"><pre><span></span><code>https://ixp.example.com/content/members/{priv}/{page}[.json]
 </code></pre></div>
 <ul>
 <li><code>{priv}</code> is the <em>minimum required user privilege</em> required to access the page and is used first for testing the user's permissions and second as the directory to check for the file.</li>
-<li><code>{page}</code> is the name of the file to load (less <code>.foil.php</code>) and <strong>please be aware that this is normalised as follows:</strong>
+<li><code>{page}</code> is the name of the file to load (less <code>.blade.php</code>) and <strong>please be aware that this is normalised as follows:</strong>
 <div class="highlight"><pre><span></span><code><span class="x">preg_replace( '/[^a-z0-9\-_]/', '', strtolower( $page ) )</span>
 </code></pre></div>
 i.e. the file name can only contain characters from the class <code>[a-z0-9\-_]</code> and all lower case.</li>
@@ -3149,7 +3233,7 @@ i.e. the file name can only contain characters from the class <code>[a-z0-9\-_]<
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="April 9, 2026 13:51:02 UTC">April 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

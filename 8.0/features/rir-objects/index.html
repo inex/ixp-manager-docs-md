@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2828,7 +2856,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2857,6 +2885,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3337,7 +3421,7 @@ IXP_API_RIR_EMAIL_FROM=ixp@example.com
 </code></pre></div>
 <h2 id="objects-and-templates">Objects and Templates<a class="headerlink" href="#objects-and-templates" title="Permanent link"></a></h2>
 <p>There are a number of predefined objects available under <code>resources/views/api/v4/rir</code> and <a href="../skinning/">skinning</a> is the recommended way to add / edit these objects.</p>
-<p>You can copy an existing template or create a new one. For example, if you wanted a template called <code>my-as-set</code>, you would create it under <code>resources/skins/example/api/v4/rir/my-as-set.foil.php</code> and then specify it to the Artisan command as:</p>
+<p>You can copy an existing template or create a new one. For example, if you wanted a template called <code>my-as-set</code>, you would create it under <code>resources/skins/example/api/v4/rir/my-as-set.blade.php</code> and then specify it to the Artisan command as:</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>php<span class="w"> </span>artisan<span class="w"> </span>rir:generate-object<span class="w"> </span>my-as-set
 </code></pre></div>
 <p>The template name must be lowercase, and contain only the characters: <code>0-9 a-z _ -</code>.</p>
@@ -3357,7 +3441,7 @@ IXPM-KEY:       AS66500
 </ul>
 <h2 id="predefined-templates-objects">Predefined Templates / Objects<a class="headerlink" href="#predefined-templates-objects" title="Permanent link"></a></h2>
 <h3 id="autnum">autnum:<a class="headerlink" href="#autnum" title="Permanent link"></a></h3>
-<p>You'll find a standard template for an <code>autnum:</code> object at <code>resources/views/api/v4/rir/autnum.foil.php</code>; as well as INEX's own versions under resources/skins/inex/api/v4/rir/autnum-as2128.foil.php<code>and</code>autnum-as43760.foil.php` for the IXP route collector and and route servers respectively.</p>
+<p>You'll find a standard template for an <code>autnum:</code> object at <code>resources/views/api/v4/rir/autnum.blade.php</code>; as well as INEX's own versions under resources/skins/inex/api/v4/rir/autnum-as2128.blade.php<code>and</code>autnum-as43760.blade.php` for the IXP route collector and and route servers respectively.</p>
 <p>Just copy one of these to your own skin directory and edit as appropriate.</p>
 <h3 id="as-set-connected-asns">as-set: - Connected ASNs<a class="headerlink" href="#as-set-connected-asns" title="Permanent link"></a></h3>
 <p>You can create an AS-SET of connected ASNs / AS macros (see INEX's <a href="https://apps.db.ripe.net/db-web-ui/#/lookup?source=ripe&amp;key=AS-SET-INEX-CONNECTED&amp;type=as-set">AS-SET-INEX-CONNECTED</a> as an example) via the example template <code>as-set-ixp-connected</code>.</p>
@@ -3384,7 +3468,7 @@ IXPM-KEY:       AS66500
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="February 17, 2026 23:33:00 UTC">February 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

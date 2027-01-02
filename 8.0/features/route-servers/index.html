@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2805,7 +2833,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2834,6 +2862,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3263,7 +3347,7 @@
 <p>The BIRD v2 filtering algorithm is as follows:</p>
 <ol>
 <li>Filter small prefixes (default is &gt; /24 / /48 for ipv4 / ipv6).</li>
-<li>Filter martians / bogons prefixes (<a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/header.foil.php">see this template</a>).</li>
+<li>Filter martians / bogons prefixes (<a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/header.blade.php">see this template</a>).</li>
 <li>Sanity check - filter prefixes with no AS path or &gt; 64 ASNs in AS path.</li>
 <li>Sanity check to ensure peer AS is the same as first AS in the prefix’s AS path.</li>
 <li>Prevent next-hop hijacking. This occurs when a participant advertises a prefix with a next hop IP other than their own. An exception exists to allow participants with multiple connections advertise their other router (next-hop within the same AS).</li>
@@ -3297,8 +3381,8 @@
 <p>There are occasions where you may need to override the default filtering mechanism for some members. IXP Manager allows you to create custom Bird2 checks at the <strong>start</strong> of the standard import / export filters when using <strong>BIRD v2</strong> (not supported on the older Bird v1 configuration).</p>
 <p>To do this, you must <a href="../skinning/">create skinned files</a> named after the ASN. For example, let's assume your skin name is <code>example</code> and the ASN of the member you want to apply custom filtering to is <code>64511</code>; then you would an export and/or import filter in files named:</p>
 <ul>
-<li><code>$IXPROOT/resources/skins/example/api/v4/router/server/bird2/f_import_as64511.foil.php</code></li>
-<li><code>$IXPROOT/resources/skins/example/api/v4/router/server/bird2/f_export_as64511.foil.php</code></li>
+<li><code>$IXPROOT/resources/skins/example/api/v4/router/server/bird2/f_import_as64511.blade.php</code></li>
+<li><code>$IXPROOT/resources/skins/example/api/v4/router/server/bird2/f_export_as64511.blade.php</code></li>
 </ul>
 <p>You'll see <a href="https://github.com/inex/IXP-Manager/tree/main/resources/skins/inex/api/v4/router/server/bird2">real examples from INEX here</a>. Remember that these are placed at the <em>beginning of the standard filters</em> allowing you to explicitly <code>accept</code> or <code>reject</code> the prefix. However, remember that INEX <code>accepts</code> prefixes on import always but tags prefixes for filtering with large community <code>routerasn:1101:x</code> - please see the resources referenced above for details on this.</p>
 <h2 id="displaying-filtered-prefixes">Displaying Filtered Prefixes<a class="headerlink" href="#displaying-filtered-prefixes" title="Permanent link"></a></h2>
@@ -3437,7 +3521,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 12, 2026 11:23:00 UTC">August 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

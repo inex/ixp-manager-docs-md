@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2805,7 +2833,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2834,6 +2862,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3253,7 +3337,7 @@
 </ul>
 <h2 id="configuration-generation-overview">Configuration Generation Overview<a class="headerlink" href="#configuration-generation-overview" title="Permanent link"></a></h2>
 <p>The simplest configuration to generate is the route collector configuration. A route collector is an IXP router which serves only to <em>accept all routes and export no routes</em>. It is used for problem diagnosis, to aid customer monitoring and for looking glasses (see <a href="https://www.inex.ie/ixp/lg/rc1-lan1-ipv4">INEX's here</a>).</p>
-<p>Our <a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/collector/bird2/standard.foil.php">BIRD v2 configuration</a> implements the same secure-by-design approach as the route server filtering mechanism, <strong>but</strong> tags and accepts all routes for diagnosis.</p>
+<p>Our <a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/collector/bird2/standard.blade.php">BIRD v2 configuration</a> implements the same secure-by-design approach as the route server filtering mechanism, <strong>but</strong> tags and accepts all routes for diagnosis.</p>
 <p>When adding a router, you give it a <em>handle</em>. For example: <code>rc1-lan1-ipv4</code> which, for INEX, would mean a route collector on peering LAN1 using IPv4. Then - for the given router handle - the configuration can be generated and pulled using the API as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#! /bin/sh</span>
 
@@ -3405,7 +3489,7 @@ ALLOWED_HANDLES="as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6
 <h2 id="filtering-known-transit-networks">Filtering Known Transit Networks<a class="headerlink" href="#filtering-known-transit-networks" title="Permanent link"></a></h2>
 <p>We filter known transit networks as discussed here: <a href="https://bgpfilterguide.nlnog.net/guides/no_transit_leaks/">https://bgpfilterguide.nlnog.net/guides/no_transit_leaks/</a>.</p>
 <p>There are three configuration options available to allow you to change the default behaviour. These options exist to provide an easier path than skinning the template files directly.</p>
-<p>Exclude one of more AS numbers from the default list (see <a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/filter-transit-networks.foil.php">this file</a> on your own deployment of IXP Manager).</p>
+<p>Exclude one of more AS numbers from the default list (see <a href="https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/filter-transit-networks.blade.php">this file</a> on your own deployment of IXP Manager).</p>
 <p><strong>(1) Exclude Specific ASNs:</strong></p>
 <p>If you just want to exclude one or more ASNs from the default list, then using comma separation, set the following in your <code>.env</code> file:</p>
 <div class="highlight"><pre><span></span><code>IXP_NO_TRANSIT_ASNS_EXCLUDE=65501,65502
@@ -3438,7 +3522,7 @@ ALLOWED_HANDLES="as112-vix1-ipv4 as112-vix1-ipv6 as112-vix2-ipv4 as112-vix2-ipv6
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 27, 2026 10:14:53 UTC">May 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

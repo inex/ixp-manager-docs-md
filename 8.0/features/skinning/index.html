@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2778,7 +2806,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2807,6 +2835,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3187,7 +3271,15 @@
 <p>Skins should then be placed in the <code>resources/skins/example</code> directory (<code>example</code> should be substituted for whatever you want to call your own skin). The default templates can be found in <code>resources/views</code> directory. INEX bundles its own skinned templates in <code>resources/skins/inex</code> as an example.</p>
 <p>Once a skin is enabled from <code>.env</code>, then any templates found in the skin directory <em>(using the same directory structure as found under <code>resouces/views</code>)</em> will take precedence over the default template file. This means you do not need to recreate / copy all the default files - just replace the ones you want.</p>
 <p>In previous versions of <strong>IXP Manager</strong>, we used Smarty as the templating engine. This meant that if someone wanted to help improve <strong>IXP Manager</strong> then they would need to become familiar with PHP <em>and</em> Smarty. In v4 we dropped Smarty and, rather than using another compiled templating engine, we have decided to go with native PHP templates.</p>
-<p>For this, we are using <a href="http://www.foilphp.it/">Foil</a> - <em>Foil brings all the flexibility and power of modern template engines to native PHP templates. Write simple, clean and concise templates with nothing more than PHP.</em> Also, simultaneously supported are Laravel's own <a href="https://laravel.com/docs/12.x/blade">Blade templates</a> which we sometimes use for simple pages.</p>
+<p>Until V8, we used <a href="http://www.foilphp.it/">Foil</a>, whose templates have the extension <code>.foil.php</code>. Since V8, all of our templates are Laravel's own <a href="https://laravel.com/docs/13.x/blade">Blade templates</a>, with the extension <code>.blade.php</code>.</p>
+<p>!!! warning "Skins from before V8 need to be changed"
+    V8 also has a new version of Bootstrap and no jQuery, so web pages in an older skin will not look or work as they should. See <a href="../../install/upgrade-skins/">Upgrading Your Skin to V8</a>.</p>
+<p>A template in your skin takes precedence over the default one. Foil templates are still read, but write new ones in Blade, as support for Foil will be removed in a later release.</p>
+<p>When writing a Blade template that generates configuration rather than a web page:</p>
+<ul>
+<li>Use <code>{!! $value !!}</code> rather than <code>{{ $value }}</code>. The latter is for HTML, and would change characters such as <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> and quotes.</li>
+<li>Blank lines and spaces at the very start of a template are removed.</li>
+</ul>
 <h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link"></a></h3>
 <p>The <a href="../../grapher/introduction/">graphing</a> MRTG configuration generator allows for custom configuration content at the top and bottom of the file. In order to have your custom configuration enabled, you need to skin two files.</p>
 <p>Here's an example:</p>
@@ -3201,12 +3293,12 @@ mkdir resources/skins/example
 mkdir -p resources/skins/example/services/grapher/mrtg
 
 # copy over the customisation files:
-cp views/services/grapher/mrtg/custom-header.foil.php resources/skins/example/services/grapher/mrtg
-cp views/services/grapher/mrtg/custom-footer.foil.php resources/skins/example/services/grapher/mrtg
+cp resources/views/services/grapher/mrtg/custom-header.blade.php resources/skins/example/services/grapher/mrtg
+cp resources/views/services/grapher/mrtg/custom-footer.blade.php resources/skins/example/services/grapher/mrtg
 
 # edit the above files as required
-vi resources/skins/example/services/grapher/mrtg/custom-header.plates.php
-vi resources/skins/example/services/grapher/mrtg/custom-footer.plates.php
+vi resources/skins/example/services/grapher/mrtg/custom-header.blade.php
+vi resources/skins/example/services/grapher/mrtg/custom-footer.blade.php
 </code></pre></div>
 <p>Then, finally, edit <code>.env</code> and set the skin to use:</p>
 <div class="highlight"><pre><span></span><code>VIEW_SKIN="example"
@@ -3281,7 +3373,7 @@ vi resources/skins/example/services/grapher/mrtg/custom-footer.plates.php
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 23, 2026 14:56:35 UTC">June 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

@@ -444,6 +444,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../runtime/" class="md-nav__link">
         
   
@@ -666,6 +694,78 @@
     <span class="md-ellipsis">
       
         Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#content-security-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content Security Policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Content Security Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is Allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-your-own-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Your Own Scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-what-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding What is Blocked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-developing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Developing
       
     </span>
   </a>
@@ -2851,7 +2951,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2880,6 +2980,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3296,6 +3452,78 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#content-security-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content Security Policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Content Security Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is Allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-your-own-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Your Own Scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-what-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding What is Blocked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-developing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Developing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3329,6 +3557,9 @@
 </li>
 <li>
 <p><a href="./#http-headers">HTTP Headers</a></p>
+</li>
+<li>
+<p><a href="./#content-security-policy">Content Security Policy</a></p>
 </li>
 <li>
 <p><a href="./#securing-administrative-functions">Securing Administrative Functions</a></p>
@@ -3425,6 +3656,104 @@ same domain, protocol, and port.</p>
 <div class="highlight"><pre><span></span><code>Header always set Content-Security-Policy "frame-ancestors 'self';"
 Header always set X-Frame-Options SAMEORIGIN
 </code></pre></div>
+<p>From V8, IXP Manager sends a full <a href="#content-security-policy">content security policy</a> itself, which includes <code>frame-ancestors</code>. You can keep this header as well.</p>
+<h3 id="content-security-policy">Content Security Policy<a class="headerlink" href="#content-security-policy" title="Permanent link"></a></h3>
+<p>From V8, IXP Manager sends a <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP">content security policy</a> with every page. It tells the browser which scripts it may run, and where the page may load things from. If someone ever finds a way to put a script in a page, the browser refuses to run it.</p>
+<p><strong>Most IXPs do not have to do anything.</strong> Read on if your <a href="../../features/skinning/">skin</a> has scripts, or loads anything from another site.</p>
+<h4 id="what-is-allowed">What is Allowed<a class="headerlink" href="#what-is-allowed" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Scripts</td>
+<td style="text-align: left;">IXP Manager itself, and those in a template that have the <em>nonce</em> of the page (see below)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Requests that scripts make, fonts</td>
+<td style="text-align: left;">IXP Manager itself</td>
+</tr>
+<tr>
+<td style="text-align: left;">Styles</td>
+<td style="text-align: left;">IXP Manager itself, and <code>style="..."</code> in a page</td>
+</tr>
+<tr>
+<td style="text-align: left;">Images and frames</td>
+<td style="text-align: left;">Any site, as logos and weather maps are often elsewhere</td>
+</tr>
+<tr>
+<td style="text-align: left;">Forms</td>
+<td style="text-align: left;">Can only be sent to IXP Manager itself</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frames around IXP Manager</td>
+<td style="text-align: left;">Only on its own site</td>
+</tr>
+</tbody>
+</table>
+<p>Attributes such as <code>onclick="..."</code> never work, and there is no way to allow them.</p>
+<h4 id="adding-your-own-scripts">Adding Your Own Scripts<a class="headerlink" href="#adding-your-own-scripts" title="Permanent link"></a></h4>
+<p>For example, to add analytics, <a href="../../features/skinning/">skin</a> <code>layouts/footer-custom.blade.php</code>.</p>
+<ol>
+<li>
+<p>Put the nonce on each script. It is a random text that is different each time, so an attacker cannot know it:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">nonce</span><span class="o">=</span><span class="s">"{{ Vite::cspNonce() }}"</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://stats.example.com/stats.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">nonce</span><span class="o">=</span><span class="s">"{{ Vite::cspNonce() }}"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nx">startStatistics</span><span class="p">(</span><span class="w"> </span><span class="s1">'ixp'</span><span class="w"> </span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+</li>
+<li>
+<p>Allow the site that they send data to, or load anything more from, in your <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code>IXP_CSP_EXTRA_SOURCES="https://stats.example.com"
+</code></pre></div>
+</li>
+</ol>
+<h4 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link"></a></h4>
+<p>These are all in <code>.env</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>IXP_CSP_MODE</code></td>
+<td style="text-align: left;"><code>enforce</code> (the default), <code>report</code> or <code>off</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IXP_CSP_EXTRA_SOURCES</code></td>
+<td style="text-align: left;">Other sites that scripts, styles, fonts and requests may use, with spaces between them, such as <code>"https://stats.example.com https://*.example.net"</code>. A hash of a script (<code>'sha256-...'</code>) also works. Anything else is ignored</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>IXP_CSP_FRAME_ANCESTORS</code></td>
+<td style="text-align: left;">The sites that can show IXP Manager in a frame. The default is <code>"'self'"</code>. For example: <code>"'self' https://www.example.com"</code>, or <code>"'none'"</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="finding-what-is-blocked">Finding What is Blocked<a class="headerlink" href="#finding-what-is-blocked" title="Permanent link"></a></h4>
+<p>Open the page with your browser's developer tools open. Its console says what was refused, and why.</p>
+<p>If a page of your skin does not work after an upgrade, set <code>IXP_CSP_MODE=report</code>. Nothing is blocked then, and the console still says what would be. Once you have changed your skin, take the setting out again. <strong>We do not recommend <code>off</code>.</strong></p>
+<p>!!! note "If your web server also sets this header"
+    The example <a href="#x-frame-options-and-content-security-policy-frame-ancestors">above</a> sets <code>frame-ancestors</code>, as do those for <a href="securing-admin/">securing administrative functions</a>. Browsers apply both, and the stricter one wins. To check that both are sent, and that one does not replace the other:</p>
+<pre><code>```sh
+curl -sI https://ixp.example.com/login | grep -i content-security-policy
+```
+</code></pre>
+<h4 id="when-developing">When Developing<a class="headerlink" href="#when-developing" title="Permanent link"></a></h4>
+<ul>
+<li>Put scripts in <code>resources/js/pages</code>, and not in templates: see <a href="../../dev/frontend/#javascript">Frontend</a>. They then need nothing else.</li>
+<li><code>npm run dev</code> works: its server is allowed while it runs.</li>
+<li>Telescope and the debug bar have scripts of their own. Their own pages do not get the policy, and nor does Laravel's page for errors if <code>APP_DEBUG</code> is on.</li>
+<li>The tests fail if a page has a script without a nonce, or an attribute such as <code>onclick</code>, and if a browser blocks anything.</li>
+</ul>
 
 
 
@@ -3445,7 +3774,7 @@ Header always set X-Frame-Options SAMEORIGIN
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 28, 2026 11:40:57 UTC">September 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

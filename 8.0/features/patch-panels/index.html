@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -3109,7 +3137,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -3138,6 +3166,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3759,18 +3843,18 @@ post_max_size = 40M
 <p>Please search the internet for further help as this is outside the scope of IXP Manager documentation.</p>
 <p>The following features apply to file attachments:</p>
 <ul>
-<li>they are archived along with the port history when a cross connect is ceased.</li>
+<li>they are archived along with the port history when a cross connect is ceased. Before V8, private files were not, and stayed with the port: check your available ports for files of earlier customers.</li>
 <li>they are stored under <code>$IXPROOT/storage/files/ppp</code>.</li>
 <li>two files of the same name cannot be uploaded for a single patch panel port.</li>
-<li>they can be marked as public or private:</li>
+<li>they can be marked as public or private. Since V8, new files are private until you make them public:</li>
 <li>public files are accessible to the customer through their own dashboard.</li>
-<li>public files are attached to the <em>Email - Information</em> email.</li>
+<li>public files are attached to the <em>Email - Information</em> and <em>Email - Cease</em> emails.</li>
 </ul>
 <h2 id="loa-generation">LoA Generation<a class="headerlink" href="#loa-generation" title="Permanent link"></a></h2>
 <p>Many co-location providers will not accept a cross connect order without a LoA <em>(Letter of Agency/Authority)</em> from the party to whom the cross connect is to be delivered (typically the IXP).</p>
 <p>IXP Manager will generate a PDF LoA to download or include in the emails it generates for you. Here is an example:</p>
 <p><img alt="LoA Example" src="../img/ppp-loa.png" /></p>
-<p>You will need to <a href="../skinning/">skin</a> this yourself to change the legalese, address and contact details and potentially add a logo. See the version INEX uses <a href="https://github.com/inex/IXP-Manager/blob/main/resources/skins/inex/patch-panel-port/loa.foil.php">here</a> (which includes and embedded PNG logo).</p>
+<p>You will need to <a href="../skinning/">skin</a> this yourself to change the legalese, address and contact details and potentially add a logo. See the version INEX uses <a href="https://github.com/inex/IXP-Manager/blob/main/resources/skins/inex/patch-panel-port/loa.blade.php">here</a> (which includes and embedded PNG logo).</p>
 <p>Note that <a href="https://github.com/dompdf/dompdf">Dompdf</a> is used to turn the HTML template into a PDF and it has some restrictions.</p>
 <p>You have two options for generating LoAs (without having IXP Manager email them):</p>
 <ul>
@@ -3828,7 +3912,7 @@ post_max_size = 40M
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 26, 2025 10:45:03 UTC">August 26, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     

@@ -442,6 +442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../install/upgrade-skins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading Your Skin to V8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../install/runtime/" class="md-nav__link">
         
   
@@ -2862,7 +2890,7 @@
   <span class="md-ellipsis">
     
   
-    Foil
+    Foil (Old Skins)
   
 
     
@@ -2891,6 +2919,62 @@
     
   
     Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev/coming-from-jquery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend: Coming from jQuery
   
 
     
@@ -3464,7 +3548,7 @@ define service {
 <p>Let's say you wanted to add your own template called <code>mytemplate1</code> and your skin is named <code>myskin</code>. The best way to proceed is to copy the bundled example:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/myskin/api/v4/nagios/customers
-cp<span class="w"> </span>resources/views/api/v4/nagios/customers/default.foil.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/customers/mytemplate1.foil.php
+cp<span class="w"> </span>resources/views/api/v4/nagios/customers/default.blade.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/customers/mytemplate1.blade.php
 </code></pre></div>
 <p>You can now edit this template as required. The only constraint on the template name is it can only contain characters from the classes <code>a-z, 0-9, -</code>. <strong>NB:</strong> do not use uppercase characters.</p>
 <p>You can then elect to use this template by tacking the name onto the API request:</p>
@@ -3506,7 +3590,7 @@ define host {
 <p>Let's say you wanted to add your own template called <code>myswtemplate1</code> and your skin is named <code>myskin</code>. The best way to proceed is to copy the bundled example:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/myskin/api/v4/nagios/switches
-cp<span class="w"> </span>resources/views/api/v4/nagios/switches/default.foil.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/switches/myswtemplate1.foil.php
+cp<span class="w"> </span>resources/views/api/v4/nagios/switches/default.blade.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/switches/myswtemplate1.blade.php
 </code></pre></div>
 <p>You can then elect to use this template by tacking the name onto the API request:</p>
 <div class="highlight"><pre><span></span><code>https://ixp.example.com/admin/api/v4/nagios/switches/{infraid}/{template}
@@ -3586,7 +3670,7 @@ https://ixp.example.com/admin/api/v4/nagios/birdseye-daemons/{template}/{vlanid}
 <p>Let's say you wanted to add your own template called <code>mybetemplate1</code> and your skin is named <code>myskin</code>. The best way to proceed is to copy the bundled example:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-daemons
-cp<span class="w"> </span>resources/views/api/v4/nagios/birdseye-daemons/default.foil.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-daemons/mybetemplate1.foil.php
+cp<span class="w"> </span>resources/views/api/v4/nagios/birdseye-daemons/default.blade.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-daemons/mybetemplate1.blade.php
 </code></pre></div>
 <p>You can then elect to use this template by tacking the name onto the API request:</p>
 <div class="highlight"><pre><span></span><code>https://ixp.example.com/admin/api/v4/nagios/birdseye-daemons/{template}
@@ -3673,7 +3757,7 @@ https://ixp.example.com/admin/api/v4/nagios/birdseye-bgp-sessions/{vlanid}/{prot
 <p>Let's say you wanted to add your own template called <code>myrstemplate1</code> and your skin is named <code>myskin</code>. The best way to proceed is to copy the bundled example:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions
-cp<span class="w"> </span>resources/views/api/v4/nagios/birdseye-bgp-sessions/default.foil.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions/myrstemplate1.foil.php
+cp<span class="w"> </span>resources/views/api/v4/nagios/birdseye-bgp-sessions/default.blade.php<span class="w"> </span>resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions/myrstemplate1.blade.php
 </code></pre></div>
 <p>You can then elect to use this template by tacking the name onto the API request:</p>
 <div class="highlight"><pre><span></span><code>https://ixp.example.com/admin/api/v4/nagios/birdseye-bgp-sessions/{vlanid}/{protocol}/{type}/{template}
@@ -3729,7 +3813,7 @@ define command{
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 15, 2026 16:47:13 UTC">July 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
   </span>
 
     
