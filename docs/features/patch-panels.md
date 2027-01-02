@@ -150,12 +150,12 @@ Please search the internet for further help as this is outside the scope of IXP 
 
 The following features apply to file attachments:
 
-* they are archived along with the port history when a cross connect is ceased.
+* they are archived along with the port history when a cross connect is ceased. Before V8, private files were not, and stayed with the port: check your available ports for files of earlier customers.
 * they are stored under `$IXPROOT/storage/files/ppp`.
 * two files of the same name cannot be uploaded for a single patch panel port.
-* they can be marked as public or private:
+* they can be marked as public or private. Since V8, new files are private until you make them public:
   * public files are accessible to the customer through their own dashboard.
-  * public files are attached to the *Email - Information* email.
+  * public files are attached to the *Email - Information* and *Email - Cease* emails.
 
 ## LoA Generation
 
@@ -165,7 +165,7 @@ IXP Manager will generate a PDF LoA to download or include in the emails it gene
 
 ![LoA Example](img/ppp-loa.png)
 
-You will need to [skin](skinning.md) this yourself to change the legalese, address and contact details and potentially add a logo. See the version INEX uses [here](https://github.com/inex/IXP-Manager/blob/main/resources/skins/inex/patch-panel-port/loa.foil.php) (which includes and embedded PNG logo).
+You will need to [skin](skinning.md) this yourself to change the legalese, address and contact details and potentially add a logo. See the version INEX uses [here](https://github.com/inex/IXP-Manager/blob/main/resources/skins/inex/patch-panel-port/loa.blade.php) (which includes and embedded PNG logo).
 
 Note that [Dompdf](https://github.com/dompdf/dompdf) is used to turn the HTML template into a PDF and it has some restrictions.
 

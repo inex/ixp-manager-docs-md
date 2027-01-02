@@ -4,7 +4,7 @@ Various helpers we use within IXP Manager.
 
 ## Alerts
 
-To show Bootstrap-styled alerts on view (Foil) templates, add them in your controllers as follows:
+To show Bootstrap-styled alerts on pages, add them in your controllers as follows:
 
 ```php
 <?php
@@ -18,10 +18,10 @@ To show Bootstrap-styled alerts on view (Foil) templates, add them in your contr
 
 where the types available are: `SUCCESS, INFO (default), DANGER, WARNING`.
 
-To then display (all) the alerts, in your foil template add:
+To then display (all) the alerts, in your Blade template add:
 
 ```php
-<?= $t->alerts() ?>
+{!! AlertContainer::html() !!}
 ```
 
 These alerts are HTML-safe as they display the message using HTML Purifier's ''clean()''.

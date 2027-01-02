@@ -63,12 +63,12 @@ Let's say you wanted to add your own template called `mytemplate1` and your skin
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/user/formatted
-cp resources/views/api/v4/user/formatted/default.foil.php resources/skins/myskin/api/v4/user/formatted/mytemplate1.foil.php
+cp resources/views/api/v4/user/formatted/default.blade.php resources/skins/myskin/api/v4/user/formatted/mytemplate1.blade.php
 ```
 
 You can now edit this template as required. The only constraint on the template name is it can only contain characters from the classes `a-z, 0-9, -`. **NB:** do not use uppercase characters.
 
-All variables available in the template can be [seen in the default template](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/user/formatted/default.foil.php).
+All variables available in the template can be [seen in the default template](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/user/formatted/default.blade.php).
 
 
 ## Setting Up TACACS

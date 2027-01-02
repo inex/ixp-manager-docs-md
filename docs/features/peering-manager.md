@@ -33,7 +33,7 @@ IDENTITY_...
 IDENTITY_DEFAULT_VLAN=1
 ```
 
-The default peering request email template can be found at `resources/views/peering-manager/peering-message.foil.php`. You can [skin](skinning.md) this if you wish but it is generic enough to use as is.
+The default peering request email template can be found at `resources/views/peering-manager/peering-message.blade.php`. You can [skin](skinning.md) this if you wish but it is generic enough to use as is.
 
 ## Disabling the Peering Manager
 

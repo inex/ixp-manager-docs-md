@@ -18,8 +18,17 @@ Once a skin is enabled from `.env`, then any templates found in the skin directo
 
 In previous versions of **IXP Manager**, we used Smarty as the templating engine. This meant that if someone wanted to help improve **IXP Manager** then they would need to become familiar with PHP *and* Smarty. In v4 we dropped Smarty and, rather than using another compiled templating engine, we have decided to go with native PHP templates.
 
-For this, we are using [Foil](http://www.foilphp.it/) - *Foil brings all the flexibility and power of modern template engines to native PHP templates. Write simple, clean and concise templates with nothing more than PHP.* Also, simultaneously supported are Laravel's own [Blade templates](https://laravel.com/docs/12.x/blade) which we sometimes use for simple pages.
+Until V8, we used [Foil](http://www.foilphp.it/), whose templates have the extension `.foil.php`. Since V8, all of our templates are Laravel's own [Blade templates](https://laravel.com/docs/13.x/blade), with the extension `.blade.php`.
 
+!!! warning "Skins from before V8 need to be changed"
+    V8 also has a new version of Bootstrap and no jQuery, so web pages in an older skin will not look or work as they should. See [Upgrading Your Skin to V8](../install/upgrade-skins.md).
+
+A template in your skin takes precedence over the default one. Foil templates are still read, but write new ones in Blade, as support for Foil will be removed in a later release.
+
+When writing a Blade template that generates configuration rather than a web page:
+
+* Use `{!! $value !!}` rather than `{{ $value }}`. The latter is for HTML, and would change characters such as `<`, `>`, `&` and quotes.
+* Blank lines and spaces at the very start of a template are removed.
 
 ### Example
 
@@ -38,12 +47,12 @@ mkdir resources/skins/example
 mkdir -p resources/skins/example/services/grapher/mrtg
 
 # copy over the customisation files:
-cp views/services/grapher/mrtg/custom-header.foil.php resources/skins/example/services/grapher/mrtg
-cp views/services/grapher/mrtg/custom-footer.foil.php resources/skins/example/services/grapher/mrtg
+cp resources/views/services/grapher/mrtg/custom-header.blade.php resources/skins/example/services/grapher/mrtg
+cp resources/views/services/grapher/mrtg/custom-footer.blade.php resources/skins/example/services/grapher/mrtg
 
 # edit the above files as required
-vi resources/skins/example/services/grapher/mrtg/custom-header.plates.php
-vi resources/skins/example/services/grapher/mrtg/custom-footer.plates.php
+vi resources/skins/example/services/grapher/mrtg/custom-header.blade.php
+vi resources/skins/example/services/grapher/mrtg/custom-footer.blade.php
 ```
 
 Then, finally, edit `.env` and set the skin to use:

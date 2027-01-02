@@ -52,12 +52,13 @@ There are typically three types of branches on [IXP Manager's GitHub repository]
 11. Ensure the GitHub Action's runner completes cleanly (GitHub runs of PHPUnit and psalm). If there are issues, address them.
 12. Update the version details and tag the GitHub release.
     ```sh
-    joe version.php
+    joe version.php   # for a new major.minor version, also update DOCUMENTATION_VERSION
     git tag vx.y.z
     git commit -am 'Tagging release vx.y.z'
     git push
     git push --tags
     ```
+    All links to the documentation in IXP Manager use `DOCUMENTATION_VERSION`, so that version of the documentation must have been published.
 13. Update the draft release notes to reference the tag.
 14. Complete internal INEX change management procedures to approve the new release.
 15. Publish the new release on GitHub.

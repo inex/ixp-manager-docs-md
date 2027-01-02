@@ -151,7 +151,7 @@ Let's say you wanted to add your own template called `mytemplate1` and your skin
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/nagios/customers
-cp resources/views/api/v4/nagios/customers/default.foil.php resources/skins/myskin/api/v4/nagios/customers/mytemplate1.foil.php
+cp resources/views/api/v4/nagios/customers/default.blade.php resources/skins/myskin/api/v4/nagios/customers/mytemplate1.blade.php
 ```
 
 You can now edit this template as required. The only constraint on the template name is it can only contain characters from the classes `a-z, 0-9, -`. **NB:** do not use uppercase characters.
@@ -213,7 +213,7 @@ Let's say you wanted to add your own template called `myswtemplate1` and your sk
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/nagios/switches
-cp resources/views/api/v4/nagios/switches/default.foil.php resources/skins/myskin/api/v4/nagios/switches/myswtemplate1.foil.php
+cp resources/views/api/v4/nagios/switches/default.blade.php resources/skins/myskin/api/v4/nagios/switches/myswtemplate1.blade.php
 ```
 
 You can then elect to use this template by tacking the name onto the API request:
@@ -323,7 +323,7 @@ Let's say you wanted to add your own template called `mybetemplate1` and your sk
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/nagios/birdseye-daemons
-cp resources/views/api/v4/nagios/birdseye-daemons/default.foil.php resources/skins/myskin/api/v4/nagios/birdseye-daemons/mybetemplate1.foil.php
+cp resources/views/api/v4/nagios/birdseye-daemons/default.blade.php resources/skins/myskin/api/v4/nagios/birdseye-daemons/mybetemplate1.blade.php
 ```
 
 You can then elect to use this template by tacking the name onto the API request:
@@ -438,7 +438,7 @@ Let's say you wanted to add your own template called `myrstemplate1` and your sk
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions
-cp resources/views/api/v4/nagios/birdseye-bgp-sessions/default.foil.php resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions/myrstemplate1.foil.php
+cp resources/views/api/v4/nagios/birdseye-bgp-sessions/default.blade.php resources/skins/myskin/api/v4/nagios/birdseye-bgp-sessions/myrstemplate1.blade.php
 ```
 
 You can then elect to use this template by tacking the name onto the API request:

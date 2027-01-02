@@ -6,6 +6,8 @@ This document provides security guidance on various parts of IXP Manager install
 
  - [HTTP Headers](./security.md#http-headers)
 
+ - [Content Security Policy](./security.md#content-security-policy)
+
  - [Securing Administrative Functions](./security.md#securing-administrative-functions)
 
  - [Accepting API Keys though GET Parameters](./security.md#api-key-as-get-parameter)
@@ -145,3 +147,74 @@ same domain, protocol, and port.
 Header always set Content-Security-Policy "frame-ancestors 'self';"
 Header always set X-Frame-Options SAMEORIGIN
 ```
+
+From V8, IXP Manager sends a full [content security policy](#content-security-policy) itself, which includes `frame-ancestors`. You can keep this header as well.
+
+### Content Security Policy
+
+From V8, IXP Manager sends a [content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) with every page. It tells the browser which scripts it may run, and where the page may load things from. If someone ever finds a way to put a script in a page, the browser refuses to run it.
+
+**Most IXPs do not have to do anything.** Read on if your [skin](../features/skinning.md) has scripts, or loads anything from another site.
+
+#### What is Allowed
+
+| | From |
+|:--|:--|
+| Scripts | IXP Manager itself, and those in a template that have the *nonce* of the page (see below) |
+| Requests that scripts make, fonts | IXP Manager itself |
+| Styles | IXP Manager itself, and `style="..."` in a page |
+| Images and frames | Any site, as logos and weather maps are often elsewhere |
+| Forms | Can only be sent to IXP Manager itself |
+| Frames around IXP Manager | Only on its own site |
+
+Attributes such as `onclick="..."` never work, and there is no way to allow them.
+
+#### Adding Your Own Scripts
+
+For example, to add analytics, [skin](../features/skinning.md) `layouts/footer-custom.blade.php`.
+
+1. Put the nonce on each script. It is a random text that is different each time, so an attacker cannot know it:
+
+    ```html
+    <script nonce="{{ Vite::cspNonce() }}" src="https://stats.example.com/stats.js"></script>
+
+    <script nonce="{{ Vite::cspNonce() }}">
+        startStatistics( 'ixp' );
+    </script>
+    ```
+
+2. Allow the site that they send data to, or load anything more from, in your `.env`:
+
+    ```
+    IXP_CSP_EXTRA_SOURCES="https://stats.example.com"
+    ```
+
+#### Settings
+
+These are all in `.env`:
+
+| Setting | |
+|:--|:--|
+| `IXP_CSP_MODE` | `enforce` (the default), `report` or `off` |
+| `IXP_CSP_EXTRA_SOURCES` | Other sites that scripts, styles, fonts and requests may use, with spaces between them, such as `"https://stats.example.com https://*.example.net"`. A hash of a script (`'sha256-...'`) also works. Anything else is ignored |
+| `IXP_CSP_FRAME_ANCESTORS` | The sites that can show IXP Manager in a frame. The default is `"'self'"`. For example: `"'self' https://www.example.com"`, or `"'none'"` |
+
+#### Finding What is Blocked
+
+Open the page with your browser's developer tools open. Its console says what was refused, and why.
+
+If a page of your skin does not work after an upgrade, set `IXP_CSP_MODE=report`. Nothing is blocked then, and the console still says what would be. Once you have changed your skin, take the setting out again. **We do not recommend `off`.**
+
+!!! note "If your web server also sets this header"
+    The example [above](#x-frame-options-and-content-security-policy-frame-ancestors) sets `frame-ancestors`, as do those for [securing administrative functions](./security/securing-admin.md). Browsers apply both, and the stricter one wins. To check that both are sent, and that one does not replace the other:
+
+    ```sh
+    curl -sI https://ixp.example.com/login | grep -i content-security-policy
+    ```
+
+#### When Developing
+
+- Put scripts in `resources/js/pages`, and not in templates: see [Frontend](../dev/frontend.md#javascript). They then need nothing else.
+- `npm run dev` works: its server is allowed while it runs.
+- Telescope and the debug bar have scripts of their own. Their own pages do not get the policy, and nor does Laravel's page for errors if `APP_DEBUG` is on.
+- The tests fail if a page has a script without a nonce, or an attribute such as `onclick`, and if a browser blocks anything.

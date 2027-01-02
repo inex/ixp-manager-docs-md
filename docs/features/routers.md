@@ -31,7 +31,7 @@ From the router management page, you can:
 
 The simplest configuration to generate is the route collector configuration. A route collector is an IXP router which serves only to *accept all routes and export no routes*. It is used for problem diagnosis, to aid customer monitoring and for looking glasses (see [INEX's here](https://www.inex.ie/ixp/lg/rc1-lan1-ipv4)).
 
-Our [BIRD v2 configuration](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/collector/bird2/standard.foil.php) implements the same secure-by-design approach as the route server filtering mechanism, **but** tags and accepts all routes for diagnosis.
+Our [BIRD v2 configuration](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/collector/bird2/standard.blade.php) implements the same secure-by-design approach as the route server filtering mechanism, **but** tags and accepts all routes for diagnosis.
 
 When adding a router, you give it a *handle*. For example: `rc1-lan1-ipv4` which, for INEX, would mean a route collector on peering LAN1 using IPv4. Then - for the given router handle - the configuration can be generated and pulled using the API as follows:
 
@@ -221,7 +221,7 @@ We filter known transit networks as discussed here: [https://bgpfilterguide.nlno
 
 There are three configuration options available to allow you to change the default behaviour. These options exist to provide an easier path than skinning the template files directly.
 
-Exclude one of more AS numbers from the default list (see [this file](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/filter-transit-networks.foil.php) on your own deployment of IXP Manager).
+Exclude one of more AS numbers from the default list (see [this file](https://github.com/inex/IXP-Manager/blob/main/resources/views/api/v4/router/server/bird2/filter-transit-networks.blade.php) on your own deployment of IXP Manager).
 
 **(1) Exclude Specific ASNs:**
 

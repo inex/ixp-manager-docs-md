@@ -24,14 +24,14 @@ mkdir -p resources/skins/example/content/members/{0,1,2,3}
 where the directories `0, 1, 2, 3` represent the *minimum required user privilege* to access the template. You can now create your export template page by creating a file:
 
 ```sh
-resources/skins/example/content/members/0/lonap.foil.php
+resources/skins/example/content/members/0/lonap.blade.php
 ```
 
 and then edit that page. In fact, we have bundled three examples in the following locations:
 
-1. `resources/skins/example/content/members/3/lonap.foil.php`: a table that replicates how LONAP have traditionally listed their members ([see here](https://www.lonap.net/members.shtml)). It would be accessed via: https://ixp.example.com/content/members/3/lonap
-1. `resources/skins/example/content/members/3/json-example.foil.php`: a JSON example of the above. The HTTP response content type is set to JSON with `.json` is added to the URL. However you have to ensure your template outputs JSON also. This would be accessed via: https://ixp.example.com/content/members/3/json-example.json
-1. `resources/skins/inex/content/members/0/list.foil.php`: what we at INEX use to generate [this members list](https://www.inex.ie/about-us/inex-members/). You can access the real data via: https://www.inex.ie/ixp/content/members/0/list.json (not that this is publicly accessible).
+1. `resources/skins/example/content/members/3/lonap.blade.php`: a table that replicates how LONAP have traditionally listed their members ([see here](https://www.lonap.net/members.shtml)). It would be accessed via: https://ixp.example.com/content/members/3/lonap
+1. `resources/skins/example/content/members/3/json-example.blade.php`: a JSON example of the above. The HTTP response content type is set to JSON with `.json` is added to the URL. However you have to ensure your template outputs JSON also. This would be accessed via: https://ixp.example.com/content/members/3/json-example.json
+1. `resources/skins/inex/content/members/0/list.blade.php`: what we at INEX use to generate [this members list](https://www.inex.ie/about-us/inex-members/). You can access the real data via: https://www.inex.ie/ixp/content/members/0/list.json (not that this is publicly accessible).
 
 The format of the URL to access these member export templates is:
 
@@ -40,7 +40,7 @@ https://ixp.example.com/content/members/{priv}/{page}[.json]
 ```
 
 * `{priv}` is the *minimum required user privilege* required to access the page and is used first for testing the user's permissions and second as the directory to check for the file.
-* `{page}` is the name of the file to load (less `.foil.php`) and **please be aware that this is normalised as follows:**
+* `{page}` is the name of the file to load (less `.blade.php`) and **please be aware that this is normalised as follows:**
 ```php
 preg_replace( '/[^a-z0-9\-_]/', '', strtolower( $page ) )
 ```

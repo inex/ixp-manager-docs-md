@@ -21,7 +21,7 @@ mkdir -p resources/skins/example/content/{0,1,2,3}
 where the directories `0, 1, 2, 3` represent the *minimum required user privilege* to access the content. You can now create your content page as follows:
 
 ```sh
-cp resources/views/content/0/example.foil.php resources/skins/example/content/0/misc-benefits.foil.php
+cp resources/views/content/0/example.blade.php resources/skins/example/content/0/misc-benefits.blade.php
 ```
 
 and then edit that page.
@@ -29,14 +29,14 @@ and then edit that page.
 It can be accessed using a URL such as: `https://ixp.example.com/content/0/misc-benefits` where the route template is: `content/{priv}/{page}`.
 
 * `{priv}` is the *minimum required user privilege* required to access the page and is used first for testing the user's permissions and second as the directory to check for the file.
-* `{page}` is the name of the file to load (less `.foil.php`) and **please be aware that this is normalised as follows:**
+* `{page}` is the name of the file to load (less `.blade.php`) and **please be aware that this is normalised as follows:**
 ```php
 preg_replace( '/[^a-z0-9\-_]/', '', strtolower( $page ) )
 ```
 i.e. the file name can only contain characters from the class `[a-z0-9\-_]` and all lower case.
 
 
-The `example.foil.php` template copied above should provide the necessary structure for you. Essentially just replace the title and the content.
+The `example.blade.php` template copied above should provide the necessary structure for you. Essentially just replace the title and the content.
 
 For publicly accessible documents, there is an alias route:
 
@@ -49,7 +49,7 @@ For publicly accessible documents, there is an alias route:
 IXP Manager ships with a link to *Support* in the main title menu. You should copy and adjust this as necessary via skinning:
 
 ```sh
-cp resources/views/content/0/support.foil.php resources/skins/example/content/0/support.foil.php
+cp resources/views/content/0/support.blade.php resources/skins/example/content/0/support.blade.php
 ```
 
 ## Documentation Menu
@@ -57,9 +57,9 @@ cp resources/views/content/0/support.foil.php resources/skins/example/content/0/
 You can link to your own static contact pages using the *Documentation* menu by skinning this file:
 
 ```sh
-cp resources/views/layouts/header-documentation.foil.php resources/skins/example/layouts/header-documentation.foil.php
+cp resources/views/layouts/header-documentation.blade.php resources/skins/example/layouts/header-documentation.blade.php
 ```
 
 The stock version includes a link to the example page and a external link to the IXP Manager website *(we would be much obliged if you left this in place!)*.
 
-INEX's own version of this can be found in the shipped `resources/skins/inex/header-documentation.foil.php` file which shows how we use it.
+INEX's own version of this can be found in the shipped `resources/skins/inex/header-documentation.blade.php` file which shows how we use it.

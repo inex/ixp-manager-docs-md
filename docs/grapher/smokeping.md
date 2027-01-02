@@ -71,8 +71,8 @@ Let's say you wanted to add your own template called `mytemplate1` and your skin
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/services/grapher/smokeping
-cp resources/views/services/grapher/smokeping/default.foil.php \
-    resources/skins/myskin/services/grapher/smokeping/mytemplate1.foil.php
+cp resources/views/services/grapher/smokeping/default.blade.php \
+    resources/skins/myskin/services/grapher/smokeping/mytemplate1.blade.php
 ```
 
 You can now edit this template as required. The only constraint on the template name is it can only contain characters from the classes `a-z, 0-9, -`. **NB:** do not use uppercase characters.

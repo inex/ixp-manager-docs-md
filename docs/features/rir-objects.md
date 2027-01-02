@@ -81,7 +81,7 @@ IXP_API_RIR_EMAIL_FROM=ixp@example.com
 
 There are a number of predefined objects available under `resources/views/api/v4/rir` and [skinning](skinning.md) is the recommended way to add / edit these objects.
 
-You can copy an existing template or create a new one. For example, if you wanted a template called `my-as-set`, you would create it under `resources/skins/example/api/v4/rir/my-as-set.foil.php` and then specify it to the Artisan command as:
+You can copy an existing template or create a new one. For example, if you wanted a template called `my-as-set`, you would create it under `resources/skins/example/api/v4/rir/my-as-set.blade.php` and then specify it to the Artisan command as:
 
 ```sh
 $ php artisan rir:generate-object my-as-set
@@ -112,7 +112,7 @@ This is already in the sample objects, and INEX's production objects in `resourc
 
 ### autnum:
 
-You'll find a standard template for an `autnum:` object at `resources/views/api/v4/rir/autnum.foil.php`; as well as INEX's own versions under resources/skins/inex/api/v4/rir/autnum-as2128.foil.php` and `autnum-as43760.foil.php` for the IXP route collector and and route servers respectively.
+You'll find a standard template for an `autnum:` object at `resources/views/api/v4/rir/autnum.blade.php`; as well as INEX's own versions under resources/skins/inex/api/v4/rir/autnum-as2128.blade.php` and `autnum-as43760.blade.php` for the IXP route collector and and route servers respectively.
 
 Just copy one of these to your own skin directory and edit as appropriate.
 

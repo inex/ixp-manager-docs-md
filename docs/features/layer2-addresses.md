@@ -149,7 +149,7 @@ IXP_FE_LAYER2_ADDRESSES_CUST_PARAMS_MAX_ADDRESSES=2
 Users then get an *Edit* link beside the MAC addresses of each of their ports in the portal, which opens `/layer2-address/vlan-interface/<id>`.
 
 !!! note
-    In v7.5.0 and earlier, this page was under `/admin`, so users could not open it at IXPs that [restrict access to `/admin`](../install/security.md#securing-administrative-functions). If you added a web server exception for `/admin/layer2-address/vlan-interface/` to work around this, you can remove it after upgrading.
+    In v7.6 and earlier, this page was under `/admin`, so users could not open it at IXPs that [restrict access to `/admin`](../install/security.md#securing-administrative-functions). If you added a web server exception for `/admin/layer2-address/vlan-interface/` to work around this, you can remove it after upgrading.
 
 When a MAC is added, a `IXP\Events\Layer2Address\Added` event is triggered and, similarly, when a MAC is deleted a `IXP\Events\Layer2Address\Deleted` event is triggered. We have created an event listener for these to fire off an email in both cases. To enable this listener, set the following `.env` settings:
 
@@ -167,4 +167,4 @@ IXP_FE_LAYER2_ADDRESSES_EMAIL_ON_CHANGE_DEST=ops@ixp.example.net
 There are two files you can consider [skinning](skinning.md) with this functionality:
 
 1. `resources/views/layer2-address/emails/changed.blade.php` - the email which is sent when a MAC is added / removed.
-2. `resources/views/layer2-address/customer-edit-msg.foil.php` - an informational alert box that is shown to the customer on the MAC add/delete page to set their expectations on time to complete on the IXP end.
+2. `resources/views/layer2-address/customer-edit-msg.blade.php` - an informational alert box that is shown to the customer on the MAC add/delete page to set their expectations on time to complete on the IXP end.

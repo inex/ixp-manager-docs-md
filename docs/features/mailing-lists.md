@@ -78,11 +78,13 @@ There are three steps to performing the synchronisation **for each list** which 
 
 ### CLI Interface Overview
 
-1. The execution of the `artisan mailing-list:init` script which is really for new IXP Manager users (or initial set up of the mailing list feature). This script is piped the full subscribers list from Mailman (via `list_members`). This function will iterate through all users and, if they have no preference set for subscription to this list, will either add a "not subscribed" preference if their email address is not in the provided list of subscribers or a "subscribed" preference if it is.
+1. The execution of the `artisan mailing-list:init` script, which updates IXP Manager from Mailman. This script is piped the full subscribers list from Mailman (via `list_members`). It records which users are subscribed, and so finds new users whose email address was already on the list, and people who have joined or left the list in Mailman itself. If a user has changed their subscription in IXP Manager, and the list does not match it yet, their choice is kept. If it is given no subscribers, it does nothing.
 
-2. The execution of the `artisan mailing-list:get-subscribers` action which lists all users who are subscribed to the given mailing list based on their user preferences. This is piped to the `add_members` Mailman script.
+2. The execution of the `artisan mailing-list:get-subscribers` action which lists the users who chose to subscribe to the given mailing list in IXP Manager. This is piped to the `add_members` Mailman script.
 
-3. The execution of the `artisan mailing-list:get-subscribers --unsubscribed` action which lists all users who are unsubscribed to the given mailing list based on their user preferences. This is piped to the `remove_members` Mailman script.
+3. The execution of the `artisan mailing-list:get-subscribers --unsubscribed` action which lists the users who chose to unsubscribe from the given mailing list in IXP Manager. This is piped to the `remove_members` Mailman script.
+
+Once the list matches what a user chose, the next `mailing-list:init` notes this, and the user is no longer listed by steps 2 and 3. From then on, their subscription follows Mailman until they change it in IXP Manager again.
 
 ### API V4 Interface Overview
 
@@ -93,7 +95,7 @@ If you wish to use the API version, proceed as follows where:
 * `members` is an example mailing list handle as defined above in `$IXPROOT/config/mailinglists.php`.
 
 
-Use the initialisation function for new IXP Manager users (or initial set up of the mailing list feature) which updates IXP Manager with all currently subscribed mailing list members:
+Use the initialisation function to update IXP Manager with all currently subscribed mailing list members:
 
 ```sh
 /path/to/mailman/bin/list_members members >/tmp/ml-members.txt
@@ -103,7 +105,7 @@ curl -f --data-urlencode addresses@/tmp/ml-members.txt \
 rm /tmp/ml-members.txt
 ```
 
-Pipe all subscribed users to the `add_members` Mailman script:
+Pipe the users who chose to subscribe to the `add_members` Mailman script:
 
 ```sh
 curl -f -H "X-IXP-Manager-API-Key: $KEY" -X GET \
@@ -111,7 +113,7 @@ curl -f -H "X-IXP-Manager-API-Key: $KEY" -X GET \
     /path/to/mailman/bin/add_members -r - -w n -a n members >/dev/null
 ```
 
-Pipe all users who are unsubscribed to the `remove_members` Mailman script:
+Pipe the users who chose to unsubscribe to the `remove_members` Mailman script:
 
 ```sh
 curl -f -H "X-IXP-Manager-API-Key: $KEY" -X GET \
@@ -137,7 +139,7 @@ Or the following for the API V4 version **(and make sure to update the assignmen
 artisan mailing-list:sync-script
 ```
 
-This generates a script which performs each of the above four steps for each configured mailing list. If your mailing list configuration does not change, you will not need to rerun this.
+This generates a script which performs each of the above three steps, in that order, for each configured mailing list. If your mailing list configuration does not change, you will not need to rerun this.
 
 You should now put this script into crontab on the appropriate server (same server for CLI!) and run as often as you feel is necessary. The current *success* message for a user updating their subscriptions says *within 12 hours* so we'd recommend at least running twice a day.
 

@@ -126,7 +126,7 @@ Let's say you wanted to add your own template called `mytemplate1` and your skin
 ```sh
 cd $IXPROOT
 mkdir -p resources/skins/myskin/api/v4/dns
-cp resources/views/api/v4/dns/bind.foil.php resources/skins/myskin/api/v4/dns/mytemplate1.foil.php
+cp resources/views/api/v4/dns/bind.blade.php resources/skins/myskin/api/v4/dns/mytemplate1.blade.php
 ```
 
 You can now edit this template as required. The only constraint on the template name is it can only contain characters from the classes `a-z, 0-9, -`. **NB:** do not use uppercase characters.
