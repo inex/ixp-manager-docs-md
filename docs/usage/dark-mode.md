@@ -10,18 +10,18 @@ Graphs and logos have a white background in dark mode, as most are made for a wh
 
 ## Your Logo
 
-The logo on the login page is `IDENTITY_BIGLOGO`. You can have another one for dark mode, which is then shown without the white background. Set it in `.env`, or under *Identity* in the [settings](settings.md):
+The logo on the login page is `IDENTITY_BIGLOGO`. You can have another one for dark mode, which is then shown without the white background. Set it in `.env`, or under *IXP Identity* in the [settings](../features/settings.md):
 
 ```
 IDENTITY_BIGLOGO=https://www.example.com/logo.png
 IDENTITY_BIGLOGO_DARK=https://www.example.com/logo-for-dark-mode.png
 ```
 
-The bar at the top of each page is dark in both modes, so the small logo in it needs only one version. To use your own, [skin](skinning.md) `layouts/ixp-logo-header.blade.php`.
+The bar at the top of each page is dark in both modes, so the small logo in it needs only one version. To use your own, [skin](../features/skinning.md) `layouts/ixp-logo-header.blade.php`.
 
 ## In Your Own Skin
 
-If your [skin](skinning.md) uses Bootstrap's classes, it mostly works by itself. To check, choose Dark and open each page that you have skinned.
+If your [skin](../features/skinning.md) uses Bootstrap's classes, it mostly works by itself. To check, choose Dark and open each page that you have skinned.
 
 Colours of your own stay the same in both, which can make text hard to read. Instead of them, use:
 

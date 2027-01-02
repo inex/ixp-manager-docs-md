@@ -181,7 +181,7 @@ Templates in `js/` directories, such as `customer/js/edit`, are mostly gone. If 
 
 **The footer** (`layouts/footer-content`) is now a `<footer class="ixp-footer mt-auto p-3 bg-dark text-light text-center">`, with no `navbar` in it.
 
-**Dark mode:** pages can now be [dark](../features/dark-mode.md#in-your-own-skin), so replace fixed colours in your skin, such as `style="color: black"`.
+**Dark mode:** pages can now be [dark](../usage/dark-mode.md#in-your-own-skin), so replace fixed colours in your skin, such as `style="color: black"`.
 
 ## Check Your Work
 

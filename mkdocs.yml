@@ -48,6 +48,7 @@ nav:
     - 'Customer Notes': 'usage/customer-notes.md'
     - 'Customer Tags': 'usage/customer-tags.md'
     - 'Customer Connections': 'usage/interfaces.md'
+    - 'Dark Mode': 'usage/dark-mode.md'
     - 'Database Logging': 'usage/dblogs.md'
     - 'Email': 'usage/email.md'
     - 'Operational Notes': 'usage/operational-notes.md'
