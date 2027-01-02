@@ -13,7 +13,7 @@ IXP Manager V8 has a new frontend:
 
 If you do, convert every template in it. The paths and names of the templates have not changed, other than `.foil.php` becoming `.blade.php`, and neither have the variables that they are given.
 
-!!! warning "Start with your generated configuration"
+???+ warning "Start with your generated configuration"
     A skin can change the configuration of your route servers, monitoring and more, and not only web pages. Do those templates first, and compare what they generate before and after the upgrade (see [below](#generated-configuration)).
 
 ## Before You Start
@@ -180,6 +180,8 @@ Templates in `js/` directories, such as `customer/js/edit`, are mostly gone. If 
 **Diagnostics:** `diagnostics/results` is gone. Both diagnostics pages use `diagnostics/newresults`.
 
 **The footer** (`layouts/footer-content`) is now a `<footer class="ixp-footer mt-auto p-3 bg-dark text-light text-center">`, with no `navbar` in it.
+
+**Dark mode:** pages can now be [dark](../features/dark-mode.md#in-your-own-skin), so replace fixed colours in your skin, such as `style="color: black"`.
 
 ## Check Your Work
 

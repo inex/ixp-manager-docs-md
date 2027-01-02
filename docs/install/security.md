@@ -205,7 +205,7 @@ Open the page with your browser's developer tools open. Its console says what wa
 
 If a page of your skin does not work after an upgrade, set `IXP_CSP_MODE=report`. Nothing is blocked then, and the console still says what would be. Once you have changed your skin, take the setting out again. **We do not recommend `off`.**
 
-!!! note "If your web server also sets this header"
+???+ note "If your web server also sets this header"
     The example [above](#x-frame-options-and-content-security-policy-frame-ancestors) sets `frame-ancestors`, as do those for [securing administrative functions](./security/securing-admin.md). Browsers apply both, and the stricter one wins. To check that both are sent, and that one does not replace the other:
 
     ```sh

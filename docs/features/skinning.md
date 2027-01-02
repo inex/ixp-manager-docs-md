@@ -20,7 +20,7 @@ In previous versions of **IXP Manager**, we used Smarty as the templating engine
 
 Until V8, we used [Foil](http://www.foilphp.it/), whose templates have the extension `.foil.php`. Since V8, all of our templates are Laravel's own [Blade templates](https://laravel.com/docs/13.x/blade), with the extension `.blade.php`.
 
-!!! warning "Skins from before V8 need to be changed"
+???+ warning "Skins from before V8 need to be changed"
     V8 also has a new version of Bootstrap and no jQuery, so web pages in an older skin will not look or work as they should. See [Upgrading Your Skin to V8](../install/upgrade-skins.md).
 
 A template in your skin takes precedence over the default one. Foil templates are still read, but write new ones in Blade, as support for Foil will be removed in a later release.

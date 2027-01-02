@@ -16,7 +16,7 @@
 
 
 
-!!! warning "Skins need to be changed for V8"
+???+ warning "Skins need to be changed for V8"
     If you have a [skin](../features/skinning.md), its templates need to be converted for V8: see [Upgrading Your Skin to V8](upgrade-skins.md) before you start.
 
 ### Video Tutorial
