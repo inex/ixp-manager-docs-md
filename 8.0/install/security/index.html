@@ -1550,6 +1550,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/dark-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dark Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/dns-arpa/" class="md-nav__link">
         
   
@@ -3741,12 +3769,12 @@ Header always set X-Frame-Options SAMEORIGIN
 <h4 id="finding-what-is-blocked">Finding What is Blocked<a class="headerlink" href="#finding-what-is-blocked" title="Permanent link"></a></h4>
 <p>Open the page with your browser's developer tools open. Its console says what was refused, and why.</p>
 <p>If a page of your skin does not work after an upgrade, set <code>IXP_CSP_MODE=report</code>. Nothing is blocked then, and the console still says what would be. Once you have changed your skin, take the setting out again. <strong>We do not recommend <code>off</code>.</strong></p>
-<p>!!! note "If your web server also sets this header"
-    The example <a href="#x-frame-options-and-content-security-policy-frame-ancestors">above</a> sets <code>frame-ancestors</code>, as do those for <a href="securing-admin/">securing administrative functions</a>. Browsers apply both, and the stricter one wins. To check that both are sent, and that one does not replace the other:</p>
-<pre><code>```sh
-curl -sI https://ixp.example.com/login | grep -i content-security-policy
-```
-</code></pre>
+<details class="note" open="open">
+<summary>If your web server also sets this header</summary>
+<p>The example <a href="#x-frame-options-and-content-security-policy-frame-ancestors">above</a> sets <code>frame-ancestors</code>, as do those for <a href="securing-admin/">securing administrative functions</a>. Browsers apply both, and the stricter one wins. To check that both are sent, and that one does not replace the other:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>https://ixp.example.com/login<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>content-security-policy
+</code></pre></div>
+</details>
 <h4 id="when-developing">When Developing<a class="headerlink" href="#when-developing" title="Permanent link"></a></h4>
 <ul>
 <li>Put scripts in <code>resources/js/pages</code>, and not in templates: see <a href="../../dev/frontend/#javascript">Frontend</a>. They then need nothing else.</li>
@@ -3774,7 +3802,7 @@ curl -sI https://ixp.example.com/login | grep -i content-security-policy
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:23:31 UTC">January 2, 2027</span>
   </span>
 
     

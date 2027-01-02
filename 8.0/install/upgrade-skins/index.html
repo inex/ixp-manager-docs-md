@@ -1488,6 +1488,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/dark-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dark Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/dns-arpa/" class="md-nav__link">
         
   
@@ -3460,8 +3488,10 @@
 </table>
 <p><strong>If you do not have a <a href="../../features/skinning/">skin</a></strong> (<code>VIEW_SKIN</code> is not set in your <code>.env</code>), there is nothing for you to do here.</p>
 <p>If you do, convert every template in it. The paths and names of the templates have not changed, other than <code>.foil.php</code> becoming <code>.blade.php</code>, and neither have the variables that they are given.</p>
-<p>!!! warning "Start with your generated configuration"
-    A skin can change the configuration of your route servers, monitoring and more, and not only web pages. Do those templates first, and compare what they generate before and after the upgrade (see <a href="#generated-configuration">below</a>).</p>
+<details class="warning" open="open">
+<summary>Start with your generated configuration</summary>
+<p>A skin can change the configuration of your route servers, monitoring and more, and not only web pages. Do those templates first, and compare what they generate before and after the upgrade (see <a href="#generated-configuration">below</a>).</p>
+</details>
 <h2 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Permanent link"></a></h2>
 <p>List what you have:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$IXPROOT</span>
@@ -3749,6 +3779,7 @@ find<span class="w"> </span>resources/skins/example<span class="w"> </span>-name
 <p><strong>The layout and menus.</strong> If you have your own <code>layouts/ixpv4</code>, <code>layouts/menu</code>, or any of <code>layouts/menus/*</code>, start again from the new defaults. Their structure is different: the side menu opens from the edge on small screens. To add links, skin <code>layouts/header-documentation</code> or <code>layouts/staff-links</code> instead, which are small and rarely change.</p>
 <p><strong>Diagnostics:</strong> <code>diagnostics/results</code> is gone. Both diagnostics pages use <code>diagnostics/newresults</code>.</p>
 <p><strong>The footer</strong> (<code>layouts/footer-content</code>) is now a <code>&lt;footer class="ixp-footer mt-auto p-3 bg-dark text-light text-center"&gt;</code>, with no <code>navbar</code> in it.</p>
+<p><strong>Dark mode:</strong> pages can now be <a href="../../features/dark-mode/#in-your-own-skin">dark</a>, so replace fixed colours in your skin, such as <code>style="color: black"</code>.</p>
 <h2 id="check-your-work">Check Your Work<a class="headerlink" href="#check-your-work" title="Permanent link"></a></h2>
 <ol>
 <li>Clear the compiled templates: <code>php artisan view:clear</code>.</li>
@@ -3776,7 +3807,7 @@ find<span class="w"> </span>resources/skins/example<span class="w"> </span>-name
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:18:12 UTC">January 2, 2027</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 2, 2027 12:23:31 UTC">January 2, 2027</span>
   </span>
 
     
